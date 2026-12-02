@@ -86,6 +86,56 @@ ssh-keygen -Y verify -f /path/to/allowed_signers -I qum-release -n qum-release \
 sha256sum --strict --check SHA256SUMS
 ```
 
+## crates.io package
+
+The crate includes the library and CLI sources, the lockfile, the README, the
+license, the changelog and the security policy. It ships the four vector
+files used by library unit tests. Integration tests, BINSEC probes, Lean
+proofs and other verification tools live in the source repository. Docs.rs
+builds for x86-64 Linux with all features. [Package manifest](../Cargo.toml) · [Docs.rs build configuration](https://docs.rs/about/metadata)
+
+### First publication
+
+For the first `qum` upload, use a clean checkout of the 0.9.0 commit that
+contains the registry metadata. The `v0.9.0` Git tag identifies the GitHub
+release artifacts. Inspect the package and verify its build before uploading.
+
+```sh
+cargo package --list
+cargo publish --dry-run --locked --registry crates-io
+```
+
+Sign in to crates.io with GitHub and verify the account email. Create a
+short-lived API token with only the `publish-new` scope and the exact crate
+name `qum`. Run the following in Bash and paste the token at the prompt.
+Revoke the token on crates.io after the upload. [API token settings](https://crates.io/settings/tokens) · [Cargo publishing guide](https://doc.rust-lang.org/cargo/reference/publishing.html)
+
+```bash
+(
+    set -e
+    read -rs -p 'crates.io publish-new token: ' CARGO_REGISTRY_TOKEN
+    printf '\n'
+    export CARGO_REGISTRY_TOKEN
+    cargo publish --locked --registry crates-io
+)
+```
+
+Treat uploaded versions as permanent. Yank a version to withdraw it from new
+dependency resolution. Existing lockfiles can still use a yanked version.
+Publish any replacement under a new version. [Cargo yank](https://doc.rust-lang.org/cargo/commands/cargo-yank.html)
+
+### Trusted Publishing
+
+After the first upload, open the `qum` crate's **Settings**, select
+**Trusted Publishing**, and add a GitHub publisher with repository owner
+`vaderyang`, repository name `qum` and workflow filename `publish.yml`.
+Leave the optional environment field blank. [crates.io Trusted Publishing documentation](https://crates.io/docs/trusted-publishing)
+
+For a subsequent release, the `v*` tag must match `v` followed by the
+`Cargo.toml` version. The workflow runs `cargo publish --dry-run --locked`
+at the tagged commit, exchanges a GitHub OIDC credential for a short-lived
+crates.io token and uses that token to publish. [Publishing workflow](../.github/workflows/publish.yml)
+
 ## Dependency checks
 
 The manually triggered **Supply chain** workflow runs these checks in

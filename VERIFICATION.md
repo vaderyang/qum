@@ -28,6 +28,15 @@ protection. The source inventory includes the standalone Rust APIs,
 including FrodoKEM-1344-SHAKE and its SHAKE128 and SHAKE256 uses.
 [Core release procedure](docs/RELEASE.md) · [V3 registry](src/keys/wire.rs)
 
+The crates.io package contains the Rust sources, the CLI lockfile, crate
+documentation and the four fixtures used by library unit tests. The
+registry workflow verifies that the tag matches the manifest version and
+builds the packaged source in a locked dry run before it requests an OIDC
+publishing token. Docs.rs builds the library for x86-64 Linux with all
+features. This configuration enables the standard-library APIs and compiles
+the runtime SIMD dispatch.
+[Crates.io release procedure](docs/RELEASE.md#cratesio-package)
+
 The four Cargo Vet stores keep imported audits and version-specific
 exemptions. Locked checks use the committed imports and support offline
 execution with cached Cargo metadata. The production dependency review
