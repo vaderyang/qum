@@ -1,0 +1,159 @@
+
+# cargo-vet config file
+
+[cargo-vet]
+version = "0.10"
+
+[imports.bytecode-alliance]
+url = "https://raw.githubusercontent.com/bytecodealliance/wasmtime/main/supply-chain/audits.toml"
+
+[imports.embark-studios]
+url = "https://raw.githubusercontent.com/EmbarkStudios/rust-ecosystem/main/audits.toml"
+
+[imports.google]
+url = "https://raw.githubusercontent.com/google/supply-chain/main/audits.toml"
+
+[imports.isrg]
+url = "https://raw.githubusercontent.com/divviup/libprio-rs/main/supply-chain/audits.toml"
+
+[imports.mozilla]
+url = "https://raw.githubusercontent.com/mozilla/supply-chain/main/audits.toml"
+
+[imports.zcash]
+url = "https://raw.githubusercontent.com/zcash/rust-ecosystem/main/supply-chain/audits.toml"
+
+[policy.qum-fuzz]
+criteria = "safe-to-run"
+dependency-criteria = { qum = "safe-to-deploy" }
+
+[[exemptions.aead]]
+version = "0.6.1"
+criteria = "safe-to-run"
+
+[[exemptions.arbitrary]]
+version = "1.5.0"
+criteria = "safe-to-run"
+
+[[exemptions.block-buffer]]
+version = "0.12.1"
+criteria = "safe-to-run"
+
+[[exemptions.cc]]
+version = "1.12.0"
+criteria = "safe-to-run"
+
+[[exemptions.cfg-if]]
+version = "1.0.5"
+criteria = "safe-to-deploy"
+
+[[exemptions.chacha20poly1305]]
+version = "0.11.0"
+criteria = "safe-to-run"
+
+[[exemptions.cipher]]
+version = "0.5.2"
+criteria = "safe-to-run"
+
+[[exemptions.cmov]]
+version = "0.5.4"
+criteria = "safe-to-run"
+
+[[exemptions.const-oid]]
+version = "0.10.3"
+criteria = "safe-to-run"
+
+[[exemptions.crypto-common]]
+version = "0.2.2"
+criteria = "safe-to-run"
+
+[[exemptions.ctutils]]
+version = "0.4.8"
+criteria = "safe-to-run"
+
+[[exemptions.curve25519-dalek]]
+version = "5.0.0"
+criteria = "safe-to-run"
+
+[[exemptions.curve25519-dalek-derive]]
+version = "0.1.1"
+criteria = "safe-to-run"
+
+[[exemptions.digest]]
+version = "0.11.3"
+criteria = "safe-to-run"
+
+[[exemptions.find-msvc-tools]]
+version = "0.1.16"
+criteria = "safe-to-run"
+
+[[exemptions.getrandom]]
+version = "0.4.3"
+criteria = "safe-to-deploy"
+
+[[exemptions.hybrid-array]]
+version = "0.4.15"
+criteria = "safe-to-run"
+
+[[exemptions.inout]]
+version = "0.2.6"
+criteria = "safe-to-run"
+
+[[exemptions.jobserver]]
+version = "0.1.35"
+criteria = "safe-to-run"
+
+[[exemptions.keccak]]
+version = "0.2.2"
+criteria = "safe-to-run"
+
+[[exemptions.libc]]
+version = "0.2.191"
+criteria = "safe-to-deploy"
+
+[[exemptions.libfuzzer-sys]]
+version = "0.4.13"
+criteria = "safe-to-run"
+
+[[exemptions.poly1305]]
+version = "0.9.1"
+criteria = "safe-to-run"
+
+[[exemptions.proc-macro2]]
+version = "1.0.107"
+criteria = "safe-to-run"
+
+[[exemptions.r-efi]]
+version = "6.0.0"
+criteria = "safe-to-deploy"
+
+[[exemptions.sha3]]
+version = "0.12.0"
+criteria = "safe-to-run"
+
+[[exemptions.sponge-cursor]]
+version = "0.1.0"
+criteria = "safe-to-run"
+
+[[exemptions.syn]]
+version = "2.0.119"
+criteria = "safe-to-run"
+
+[[exemptions.typenum]]
+version = "1.20.1"
+criteria = "safe-to-run"
+
+[[exemptions.unicode-ident]]
+version = "1.0.27"
+criteria = "safe-to-run"
+
+[[exemptions.universal-hash]]
+version = "0.6.1"
+criteria = "safe-to-run"
+
+[[exemptions.x25519-dalek]]
+version = "3.0.0"
+criteria = "safe-to-run"
+
+[[exemptions.zeroize]]
+version = "1.9.2"
+criteria = "safe-to-deploy"

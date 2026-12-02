@@ -1,0 +1,58 @@
+import Qum.Funs
+open Aeneas Aeneas.Std Result
+
+namespace TagTrace
+noncomputable section
+
+inductive Event where
+  | guard (taken : Bool)
+  | tagRead (offset : Nat)
+  | inputRead (offset : Nat)
+
+-- INSERT TRACED DEFINITION
+
+/-- Chronological list of source observations, including the final false guard. -/
+def schedule (i : Nat) (seen : List Event) : List Event :=
+  if i < 16 then
+    schedule (i + 1) (.inputRead i :: .tagRead i :: .guard true :: seen)
+  else (.guard false :: seen).reverse
+termination_by 16 - i
+
+private theorem returns {m : Result α} {p : α → Prop} (h : WP.spec m p) :
+    ∃ x, m = ok x ∧ p x := by
+  cases m <;> simp_all
+
+/-- The traced execution terminates, preserves the generated loop's result, and
+    emits precisely the public schedule. The accumulator and both tags may vary. -/
+theorem loop_spec (t : Array U8 16#usize) (s : Slice U8) (hs : s.length = 16)
+    (d : U8) (i : Usize) (seen : List Event) :
+    ∃ v, qum.chacha.valid_tag_loop t s d i = ok v ∧
+      traceLoop t s d i seen = ok (v, schedule i.val seen) := by
+  rw [qum.chacha.valid_tag_loop, traceLoop, schedule]
+  by_cases hi : i < 16#usize
+  · have hn : i.val < 16 := by scalar_tac
+    obtain ⟨x, hx, _⟩ := returns (Array.index_usize_spec t i (by scalar_tac))
+    obtain ⟨y, hy, _⟩ := returns (Slice.index_usize_spec s i (by scalar_tac))
+    obtain ⟨j, hj, hval, _⟩ := returns (Usize.add_bv_spec (x := i) (y := 1#usize) (by scalar_tac))
+    simp only [ite_eq_left hi, ite_eq_left hn, hx, hy, hj, lift, bind_ok]
+    have hnext : j.val = i.val + 1 := hval
+    rw [← hnext]
+    exact loop_spec t s hs _ j _
+  · have hn : ¬i.val < 16 := by scalar_tac
+    simp [hi, hn]
+termination_by 16 - i.val
+decreasing_by scalar_decr_tac
+
+/-- Two arbitrary 16-byte comparisons have identical observations through exit. -/
+theorem noninterference (a b : Array U8 16#usize) (s t : Slice U8)
+    (hs : s.length = 16) (ht : t.length = 16) :
+    ∃ v w tr, traceLoop a s 0#u8 0#usize [] = ok (v, tr) ∧
+              traceLoop b t 0#u8 0#usize [] = ok (w, tr) := by
+  obtain ⟨v, _, hv⟩ := loop_spec a s hs 0#u8 0#usize []
+  obtain ⟨w, _, hw⟩ := loop_spec b t ht 0#u8 0#usize []
+  exact ⟨v, w, _, hv, hw⟩
+
+#print axioms loop_spec
+#print axioms noninterference
+end
+end TagTrace

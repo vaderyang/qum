@@ -1,0 +1,94 @@
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -43,7 +43,7 @@
+ #[cfg(feature = "std")]
+ #[forbid(unsafe_code)]
+ pub mod stream;
+-#[cfg(feature = "std")]
++#[cfg(feature = "alloc")]
+ #[forbid(unsafe_code)]
+ mod stream_core;
+ #[forbid(unsafe_code)]
+@@ -52,6 +52,7 @@
+ /// In-memory file operations with a caller-supplied allocator.
+ #[cfg(all(feature = "alloc", not(feature = "std")))]
+ pub mod stream {
++    pub use crate::stream_core::{Device, ReadStep, decrypt, encrypt_derand};
+     pub use crate::format::{CHUNK_LEN, MAGIC, decrypt_bytes, encrypt_bytes_derand};
+     #[cfg(feature = "rng")]
+     pub use crate::format::encrypt_bytes;
+@@ -87,6 +88,8 @@
+     Rng,
+     #[cfg(feature = "std")]
+     Io(std::io::Error),
++    #[cfg(all(feature = "alloc", not(feature = "std")))]
++    Io(u32),
+ }
+
+ impl core::fmt::Display for Error {
+@@ -96,7 +99,7 @@
+             Error::Format => write!(f, "not a QUM-encrypted file"),
+             Error::Decryption => write!(f, "decryption failed (wrong key or corrupted data)"),
+             Error::Rng => write!(f, "system random number generator failed"),
+-            #[cfg(feature = "std")]
++            #[cfg(feature = "alloc")]
+             Error::Io(e) => write!(f, "I/O error: {e}"),
+         }
+     }
+--- a/src/stream_core.rs
++++ b/src/stream_core.rs
+@@ -6,16 +6,25 @@
+ use crate::hybrid::{self, CIPHERTEXT_LEN, PublicKey, SecretKey};
+ use crate::keccak::h;
+ use crate::kpke::{bytes_eq, copy_bytes};
+-use crate::primitives::{random_fill, wipe_bytes, wipe_vec, wipe32};
++#[cfg(feature = "rng")]
++use crate::primitives::{random_fill, wipe_bytes};
++use crate::primitives::{wipe_vec, wipe32};
++use alloc::{vec, vec::Vec};
++#[cfg(feature = "std")]
+ use std::io;
++#[cfg(not(feature = "std"))]
++mod io {
++    pub type Error = u32;
++    pub type Result<T> = core::result::Result<T, Error>;
++}
+
+-pub(crate) enum ReadStep {
++pub enum ReadStep {
+     Count(usize),
+     Interrupted,
+     Failed(io::Error),
+ }
+
+-pub(crate) trait Device {
++pub trait Device {
+     fn read(&mut self, dst: &mut [u8]) -> ReadStep;
+     fn write(&mut self, src: &[u8]) -> io::Result<()>;
+     fn flush(&mut self) -> io::Result<()>;
+@@ -98,7 +107,7 @@
+     res
+ }
+
+-pub(crate) fn encrypt_derand<D: Device>(
++pub fn encrypt_derand<D: Device>(
+     pk: &PublicKey,
+     eseed: &[u8; 64],
+     io: &mut D,
+@@ -119,6 +128,7 @@
+     res
+ }
+
++#[cfg(feature = "rng")]
+ pub(crate) fn encrypt<D: Device>(pk: &PublicKey, io: &mut D) -> Result<(), Error> {
+     let mut eseed = [0u8; 64];
+     let res = if random_fill(&mut eseed) {
+@@ -130,7 +140,7 @@
+     res
+ }
+
+-pub(crate) fn decrypt<D: Device>(sk: &SecretKey, io: &mut D) -> Result<(), Error> {
++pub fn decrypt<D: Device>(sk: &SecretKey, io: &mut D) -> Result<(), Error> {
+     let mut header = [0u8; HEADER_LEN];
+     match read_full(io, &mut header) {
+         Err(e) => return Err(Error::Io(e)),

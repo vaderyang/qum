@@ -1,0 +1,83 @@
+# Changelog
+
+## 0.9.0 (2026-12-02)
+
+### Added
+
+- The MIT-licensed Rust library and Linux x86-64 CLI provide ML-KEM-768,
+  X-Wing draft-11 and STREAM encryption. Standalone ML-KEM-1024 shares the
+  const-generic K-PKE implementation with ML-KEM-768. Deterministic KEM
+  and signature entry points support heap-free `no_std`, and `alloc`
+  enables in-memory file APIs.
+- Standalone salted FrodoKEM-1344-SHAKE supports deterministic heap-free
+  operation with caller workspace and heap-backed `alloc` and `rng`
+  adapters. It has 46 Lean results, shared C-reference fixtures, Rust
+  differential tests and dedicated constant-time checks. The release
+  CBOM lists it in the source archive inventory. [Verification](VERIFICATION.md#frodokem-1344-shake)
+- Standalone FIPS 204 ML-DSA-44/65/87 and all six pure FIPS 205
+  SLH-DSA-SHAKE parameter sets support deterministic and caller-hedged
+  signing and optional system randomness.
+- V3 suite 1 supports up to 32 X-Wing or ML-KEM-1024 recipients, an
+  encrypted audience, a file-key commitment, HMAC-SHA3-512 and
+  length-prefixed STREAM records. Optional signatures cover the entire
+  header and ciphertext transcript. The signing registry includes
+  ML-DSA-65 and -87, SLH-DSA-SHAKE-128s, -192s and -256s, and an AND
+  composite of ML-DSA-87 and SLH-DSA-SHAKE-256s.
+- Canonical QPKs and Argon2id-protected QSKs support key enrollment,
+  explicit v2 key import and passphrase rotation. Rust and the CLI support
+  pinned senders, version policies and private staged publication.
+- Byte-exact v2 and independent v3 interoperability and rejection
+  fixtures, shared NIST and RFC vectors, Lean specifications and
+  refinements, 12 core Kani harnesses, five fuzz targets, Memcheck and
+  separate release-binary checks.
+- Reproducible CLI and source archives, SHA-256 manifests with optional
+  OpenSSH signatures, MIT notices, CycloneDX inventories, and locked
+  dependency checksum, yank and cargo-vet checks. The C and Wasm packages
+  have separate releases and checks. [QUM bindings](https://github.com/vaderyang/qum-bindings)
+
+### Changed
+
+- The CLI writes v3. V2 decryption requires `--allow-v2` and an unsigned
+  input policy. The v2 library and binding APIs remain available.
+- CLI `qum keygen --sign`, C `qum_v3_generate_seed(0, …)` and Wasm
+  `generateSeedV3()` default to ML-DSA-87. Explicit ML-DSA-65 remains
+  available. V3 file and key fingerprint encodings are tied to their
+  registered IDs.
+- Core SHA-3/SHAKE, X25519 and ChaCha20-Poly1305 have Lean refinements.
+  x86-64 runtime dispatch covers batched ChaCha20, Poly1305 and NTT-domain
+  multiplication.
+
+### Security
+
+- Any enrolled pin requires a valid signature under that pin set,
+  including when `require_signature` is false. Enrolled pins reject
+  unsigned v3 and all v2 files. An explicit signature requirement with
+  no pins rejects every input. `Policy::require_sender` constructs a
+  pinned policy.
+- The suite-1 writer enforces the header cap before allocation and
+  checks registered and actual encapsulation widths. The reader rejects
+  unsupported or disallowed IDs in every stanza before lookup.
+- Exclusive output creation preserves existing paths. CLI key generation
+  synchronizes both files and removes the files it creates on failure.
+  Oversized read counts return an I/O error and unrepresentable Wasm
+  allocations raise JavaScript errors.
+- QUM wipes named key-generation, hash, X25519 and AEAD state and
+  preallocates whole-file decryption output to avoid reallocating
+  plaintext during growth. Compiler copies remain outside the guarantee.
+- The library's only `unsafe` sites are the two guarded calls in
+  `src/simd.rs`. The Memcheck harness owns the Valgrind client requests,
+  and verification checks the library's unsafe inventory.
+
+### Known limitations
+
+- V3 awaits independent review before wire-format freeze. Full Rust
+  parser, signed reader and writer composition, and end-to-end QSK
+  unlocking remain open proofs. Windows runtime behavior is untested
+  in the release qualification. [Verification report](VERIFICATION.md)
+- AVX-512 symbolic checking stops at an unsupported instruction.
+  Shared-host dudect timing signals await dedicated-host follow-up.
+  Argon2id uses data-dependent addresses, ML-DSA signing exposes its
+  retry count and Thumb signing has secret-dependent predication outside
+  the reviewed bodies. [Timing coverage](VERIFICATION.md#3-constant-time-ctcheck-valgrind-ctgrind-method)
+- FrodoKEM is available through the standalone Rust API. A v3 recipient
+  profile and the clause-by-clause ISO review remain open. [Design](docs/FRODOKEM-DESIGN.md)

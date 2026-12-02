@@ -1,0 +1,402 @@
+
+# cargo-vet config file
+
+[cargo-vet]
+version = "0.10"
+
+[imports.bytecode-alliance]
+url = "https://raw.githubusercontent.com/bytecodealliance/wasmtime/main/supply-chain/audits.toml"
+
+[imports.embark-studios]
+url = "https://raw.githubusercontent.com/EmbarkStudios/rust-ecosystem/main/audits.toml"
+
+[imports.google]
+url = "https://raw.githubusercontent.com/google/supply-chain/main/audits.toml"
+
+[imports.isrg]
+url = "https://raw.githubusercontent.com/divviup/libprio-rs/main/supply-chain/audits.toml"
+
+[imports.mozilla]
+url = "https://raw.githubusercontent.com/mozilla/supply-chain/main/audits.toml"
+
+[imports.zcash]
+url = "https://raw.githubusercontent.com/zcash/rust-ecosystem/main/supply-chain/audits.toml"
+
+[policy.qum-compare]
+criteria = "safe-to-run"
+dependency-criteria = { qum = "safe-to-deploy" }
+
+[policy."zeroize:1.9.2"]
+dependency-criteria = { zeroize_derive = "safe-to-run" }
+
+[[exemptions.aho-corasick]]
+version = "1.1.5"
+criteria = "safe-to-run"
+
+[[exemptions.autocfg]]
+version = "1.5.1"
+criteria = "safe-to-run"
+
+[[exemptions.aws-lc-rs]]
+version = "1.19.0"
+criteria = "safe-to-run"
+
+[[exemptions.aws-lc-sys]]
+version = "0.47.0"
+criteria = "safe-to-run"
+
+[[exemptions.base64ct]]
+version = "1.8.3"
+criteria = "safe-to-run"
+
+[[exemptions.bindgen]]
+version = "0.73.2"
+criteria = "safe-to-run"
+
+[[exemptions.bitflags]]
+version = "2.13.2"
+criteria = "safe-to-run"
+
+[[exemptions.cc]]
+version = "1.12.0"
+criteria = "safe-to-run"
+
+[[exemptions.cfg-if]]
+version = "1.0.5"
+criteria = "safe-to-deploy"
+
+[[exemptions.clang-sys]]
+version = "1.9.1"
+criteria = "safe-to-run"
+
+[[exemptions.cmake]]
+version = "0.1.58"
+criteria = "safe-to-run"
+
+[[exemptions.cmov]]
+version = "0.5.4"
+criteria = "safe-to-run"
+
+[[exemptions.const-oid]]
+version = "0.10.3"
+criteria = "safe-to-run"
+
+[[exemptions.core-models]]
+version = "0.0.7"
+criteria = "safe-to-run"
+
+[[exemptions.crabgrind]]
+version = "0.4.0"
+criteria = "safe-to-run"
+
+[[exemptions.crypto-common]]
+version = "0.1.7"
+criteria = "safe-to-run"
+
+[[exemptions.crypto-common]]
+version = "0.2.2"
+criteria = "safe-to-run"
+
+[[exemptions.ctutils]]
+version = "0.4.8"
+criteria = "safe-to-run"
+
+[[exemptions.der]]
+version = "0.8.3"
+criteria = "safe-to-run"
+
+[[exemptions.digest]]
+version = "0.10.7"
+criteria = "safe-to-run"
+
+[[exemptions.digest]]
+version = "0.11.3"
+criteria = "safe-to-run"
+
+[[exemptions.find-msvc-tools]]
+version = "0.1.16"
+criteria = "safe-to-run"
+
+[[exemptions.fips203]]
+version = "0.5.0"
+criteria = "safe-to-run"
+
+[[exemptions.fs_extra]]
+version = "1.3.0"
+criteria = "safe-to-run"
+
+[[exemptions.getrandom]]
+version = "0.4.3"
+criteria = "safe-to-deploy"
+
+[[exemptions.glob]]
+version = "0.3.4"
+criteria = "safe-to-run"
+
+[[exemptions.hax-lib]]
+version = "0.3.7"
+criteria = "safe-to-run"
+
+[[exemptions.hax-lib]]
+version = "0.4.2"
+criteria = "safe-to-run"
+
+[[exemptions.hax-lib-macros]]
+version = "0.3.7"
+criteria = "safe-to-run"
+
+[[exemptions.hax-lib-macros]]
+version = "0.4.2"
+criteria = "safe-to-run"
+
+[[exemptions.hax-lib-macros-types]]
+version = "0.3.7"
+criteria = "safe-to-run"
+
+[[exemptions.hax-lib-macros-types]]
+version = "0.4.2"
+criteria = "safe-to-run"
+
+[[exemptions.hybrid-array]]
+version = "0.4.15"
+criteria = "safe-to-run"
+
+[[exemptions.itoa]]
+version = "1.0.19"
+criteria = "safe-to-run"
+
+[[exemptions.jobserver]]
+version = "0.1.35"
+criteria = "safe-to-run"
+
+[[exemptions.js-sys]]
+version = "0.3.107"
+criteria = "safe-to-run"
+
+[[exemptions.keccak]]
+version = "0.2.2"
+criteria = "safe-to-run"
+
+[[exemptions.kem]]
+version = "0.3.0"
+criteria = "safe-to-run"
+
+[[exemptions.libc]]
+version = "0.2.191"
+criteria = "safe-to-deploy"
+
+[[exemptions.libcrux-intrinsics]]
+version = "0.0.10"
+criteria = "safe-to-run"
+
+[[exemptions.libcrux-ml-kem]]
+version = "0.0.12"
+criteria = "safe-to-run"
+
+[[exemptions.libcrux-platform]]
+version = "0.0.4"
+criteria = "safe-to-run"
+
+[[exemptions.libcrux-secrets]]
+version = "0.0.8"
+criteria = "safe-to-run"
+
+[[exemptions.libcrux-sha3]]
+version = "0.0.12"
+criteria = "safe-to-run"
+
+[[exemptions.libcrux-traits]]
+version = "0.0.10"
+criteria = "safe-to-run"
+
+[[exemptions.libloading]]
+version = "0.8.9"
+criteria = "safe-to-run"
+
+[[exemptions.log]]
+version = "0.4.35"
+criteria = "safe-to-run"
+
+[[exemptions.memchr]]
+version = "2.8.3"
+criteria = "safe-to-run"
+
+[[exemptions.ml-kem]]
+version = "0.3.4"
+criteria = "safe-to-run"
+
+[[exemptions.module-lattice]]
+version = "0.2.4"
+criteria = "safe-to-run"
+
+[[exemptions.num-bigint]]
+version = "0.4.8"
+criteria = "safe-to-run"
+
+[[exemptions.num-integer]]
+version = "0.1.47"
+criteria = "safe-to-run"
+
+[[exemptions.pin-project-lite]]
+version = "0.2.18"
+criteria = "safe-to-run"
+
+[[exemptions.pkcs8]]
+version = "0.11.0"
+criteria = "safe-to-run"
+
+[[exemptions.pqcrypto-internals]]
+version = "0.2.11"
+criteria = "safe-to-run"
+
+[[exemptions.pqcrypto-mlkem]]
+version = "0.1.1"
+criteria = "safe-to-run"
+
+[[exemptions.pqcrypto-traits]]
+version = "0.3.5"
+criteria = "safe-to-run"
+
+[[exemptions.prettyplease]]
+version = "0.3.0"
+criteria = "safe-to-run"
+
+[[exemptions.proc-macro2]]
+version = "1.0.107"
+criteria = "safe-to-run"
+
+[[exemptions.r-efi]]
+version = "5.3.0"
+criteria = "safe-to-run"
+
+[[exemptions.r-efi]]
+version = "6.0.0"
+criteria = "safe-to-deploy"
+
+[[exemptions.rand]]
+version = "0.10.4"
+criteria = "safe-to-run"
+
+[[exemptions.regex]]
+version = "1.13.2"
+criteria = "safe-to-run"
+
+[[exemptions.regex-automata]]
+version = "0.4.19"
+criteria = "safe-to-run"
+
+[[exemptions.regex-syntax]]
+version = "0.8.12"
+criteria = "safe-to-run"
+
+[[exemptions.rustc-hash]]
+version = "2.1.3"
+criteria = "safe-to-run"
+
+[[exemptions.rustversion]]
+version = "1.0.23"
+criteria = "safe-to-run"
+
+[[exemptions.serde]]
+version = "1.0.229"
+criteria = "safe-to-run"
+
+[[exemptions.serde_core]]
+version = "1.0.229"
+criteria = "safe-to-run"
+
+[[exemptions.serde_derive]]
+version = "1.0.229"
+criteria = "safe-to-run"
+
+[[exemptions.serde_json]]
+version = "1.0.154"
+criteria = "safe-to-run"
+
+[[exemptions.sha3]]
+version = "0.10.9"
+criteria = "safe-to-run"
+
+[[exemptions.sha3]]
+version = "0.12.0"
+criteria = "safe-to-run"
+
+[[exemptions.shake]]
+version = "0.1.0"
+criteria = "safe-to-run"
+
+[[exemptions.slab]]
+version = "0.4.12"
+criteria = "safe-to-run"
+
+[[exemptions.spki]]
+version = "0.8.1"
+criteria = "safe-to-run"
+
+[[exemptions.sponge-cursor]]
+version = "0.1.0"
+criteria = "safe-to-run"
+
+[[exemptions.syn]]
+version = "2.0.119"
+criteria = "safe-to-run"
+
+[[exemptions.syn]]
+version = "3.0.10"
+criteria = "safe-to-run"
+
+[[exemptions.tls_codec]]
+version = "0.5.0"
+criteria = "safe-to-run"
+
+[[exemptions.tls_codec_derive]]
+version = "0.5.0"
+criteria = "safe-to-run"
+
+[[exemptions.typenum]]
+version = "1.20.1"
+criteria = "safe-to-run"
+
+[[exemptions.unicode-ident]]
+version = "1.0.27"
+criteria = "safe-to-run"
+
+[[exemptions.uuid]]
+version = "1.29.3"
+criteria = "safe-to-run"
+
+[[exemptions.version_check]]
+version = "0.9.5"
+criteria = "safe-to-run"
+
+[[exemptions.wasi]]
+version = "0.11.1+wasi-snapshot-preview1"
+criteria = "safe-to-run"
+
+[[exemptions.wasm-bindgen]]
+version = "0.2.130"
+criteria = "safe-to-run"
+
+[[exemptions.wasm-bindgen-macro]]
+version = "0.2.130"
+criteria = "safe-to-run"
+
+[[exemptions.wasm-bindgen-macro-support]]
+version = "0.2.130"
+criteria = "safe-to-run"
+
+[[exemptions.wasm-bindgen-shared]]
+version = "0.2.130"
+criteria = "safe-to-run"
+
+[[exemptions.zeroize]]
+version = "1.9.2"
+criteria = "safe-to-deploy"
+
+[[exemptions.zeroize_derive]]
+version = "1.5.0"
+criteria = "safe-to-run"
+
+[[exemptions.zmij]]
+version = "1.0.23"
+criteria = "safe-to-run"

@@ -1,0 +1,48 @@
+[package]
+name = "qum"
+version = "0.9.0"
+edition = "2024"
+license = "MIT"
+
+[features]
+default = ["std"]
+std = ["alloc", "rng"]
+alloc = ["zeroize/alloc"]
+rng = ["dep:getrandom"]
+
+[[bin]]
+name = "qum"
+path = "src/main.rs"
+required-features = ["std"]
+
+[dependencies]
+getrandom = { version = "0.4", optional = true }
+zeroize = { version = "1", default-features = false }
+
+[dev-dependencies]
+argon2 = { version = "0.5", default-features = false, features = ["alloc", "zeroize"] }
+blake2 = { version = "0.10", default-features = false }
+ml-kem = { version = "0.3", default-features = false, features = ["hazmat"] }
+getrandom = "0.4"
+chacha20poly1305 = "0.11"
+fips204 = { version = "0.5", default-features = false, features = ["ml-dsa-44", "ml-dsa-65", "ml-dsa-87"] }
+frodo-kem-rs = { version = "=0.10.0", default-features = false, features = ["frodo1344shake"] }
+x25519-dalek = { version = "3", features = ["static_secrets"] }
+sha3 = "0.12"
+shake = "0.1.0"
+slh-dsa = { version = "=0.2.0-rc.5", default-features = false }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)', 'cfg(qum_ctgrind)', 'cfg(qum_simd_test)', 'cfg(fuzzing)'] }
+
+[[example]]
+name = "binsec_mlkem1024"
+path = "ctcheck/binsec/mlkem1024.rs"
+
+[[example]]
+name = "binsec_mldsa"
+path = "ctcheck/binsec/mldsa.rs"
+
+[[example]]
+name = "binsec_frodokem"
+path = "ctcheck/binsec/frodokem.rs"

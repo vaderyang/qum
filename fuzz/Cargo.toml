@@ -1,0 +1,53 @@
+[package]
+name = "qum-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+license = "MIT"
+
+[package.metadata]
+cargo-fuzz = true
+
+[workspace]
+
+[dependencies]
+chacha20poly1305 = "0.11"
+libfuzzer-sys = "0.4"
+qum = { path = ".." }
+sha3 = "0.12"
+x25519-dalek = "3"
+
+[[bin]]
+name = "decrypt"
+path = "fuzz_targets/decrypt.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "encrypt"
+path = "fuzz_targets/encrypt.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "mlkem"
+path = "fuzz_targets/mlkem.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "xwing"
+path = "fuzz_targets/xwing.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "format_v3"
+path = "fuzz_targets/format_v3.rs"
+test = false
+doc = false
+bench = false

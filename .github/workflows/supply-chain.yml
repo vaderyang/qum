@@ -1,0 +1,36 @@
+name: Supply chain
+
+on: [workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  checksums:
+    name: Check locked checksums and yanks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - run: ./scripts/depcheck.py
+
+  vet:
+    name: Cargo vet (${{ matrix.workspace }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        workspace: [., ctcheck, compare, fuzz]
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Install pinned Rust and Cargo Vet
+        run: |
+          rustup toolchain install "$(sed -n 's/^channel = "\(.*\)"/\1/p' rust-toolchain.toml)" --profile minimal
+          cargo install --locked --version 0.10.3 cargo-vet
+      - run: cargo vet check --locked
+        working-directory: ${{ matrix.workspace }}

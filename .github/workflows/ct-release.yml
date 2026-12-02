@@ -1,0 +1,52 @@
+name: Release binary constant-time checks
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  binary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      CARGO_BUILD_JOBS: 2
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/cache@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          path: |
+            ctcheck/binsec/.work/opam
+            ctcheck/binsec/.work/src
+          key: ct-linux-x64-noble-${{ hashFiles('ctcheck/binsec/install.sh', 'rust-toolchain.toml', '.github/workflows/ct-release.yml') }}
+      - name: Install release compiler and checker
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential libgmp-dev m4 pkg-config rsync unzip
+          rustup toolchain install "$(sed -n 's/^channel = "\(.*\)"/\1/p' rust-toolchain.toml)" --profile minimal
+          tools="$RUNNER_TEMP/qum-binsec/bin"
+          mkdir -p "$tools"
+          curl -fsSL --retry 3 https://github.com/ocaml/opam/releases/download/2.4.1/opam-2.4.1-x86_64-linux -o "$tools/opam"
+          printf '30da8eb20c8f4cfd3818db867d85f26df1ca5ca27cb25910c0235c5a02e12d3b  %s\n' "$tools/opam" | sha256sum -c -
+          chmod +x "$tools/opam"
+          export PATH="$tools:$PATH"
+          echo "$tools" >> "$GITHUB_PATH"
+          test ! -L ctcheck/binsec/.work
+          ctcheck/binsec/install.sh
+      - name: Check release code, controls and baseline
+        run: |
+          ctcheck/binsec/run.py --out ctcheck/binsec/.work/release-run
+          ctcheck/binsec/compare.py ctcheck/binsec/.work/release-run/results.json
+      - name: Archive ELF, inputs and results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ct-x86_64-${{ github.sha }}-${{ github.run_attempt }}
+          path: ctcheck/binsec/.work/release-run
+          if-no-files-found: error
+          include-hidden-files: true

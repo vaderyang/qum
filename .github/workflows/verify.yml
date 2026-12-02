@@ -1,0 +1,80 @@
+name: Verification
+
+on: [push, pull_request, merge_group, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    name: Rust tests, Kani and Memcheck
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      CARGO_BUILD_JOBS: 2
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Install Rust, Kani and Valgrind
+        run: |
+          rustup toolchain install "$(sed -n 's/^channel = "\(.*\)"/\1/p' rust-toolchain.toml)" --profile minimal
+          cargo install --locked --version 0.68.0 kani-verifier
+          cargo kani setup
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential valgrind
+      - run: ./scripts/verify-native.sh
+
+  verify:
+    name: Full verification
+    # Cold translator and Mathlib provisioning uses most of a runner's disk.
+    # Run the full suite locally for each release or request this job manually.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      CARGO_BUILD_JOBS: 2
+    # Ubuntu 24.04 with git for checkout. Pin the amd64 image, including its base packages.
+    container: buildpack-deps:noble-scm@sha256:e21d776328470d7644c861bcae8dca1d52447f25bb2164172cc3a7d3bada20fb
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - run: ./scripts/setup-toolchain.sh --system-deps
+      - name: Cache translators and their Lean dependencies
+        uses: actions/cache@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          # Keep Mathlib's compressed per-module archives. Restoring both the
+          # archives and the expanded Mathlib tree costs several extra GiB.
+          path: |
+            target/toolchain/aeneas/bin
+            target/toolchain/aeneas/charon/bin
+            target/toolchain/aeneas/backends/lean/.lake/build
+            target/toolchain/cache/charon
+            target/toolchain/cache/mathlib
+          key: noble-amd64-${{ hashFiles('.github/workflows/verify.yml', 'scripts/*toolchain*.sh', 'rust-toolchain.toml', 'proofs/lean/AENEAS_COMMIT', 'proofs/lean/lean-toolchain', 'proofs/lean/lake-manifest.json') }}
+      - name: Install pinned Lean and translators
+        run: QUM_TOOLCHAIN="$PWD/target/toolchain" ./scripts/setup-toolchain.sh
+      - name: Verify Rust, re-extract Lean and check proof axioms
+        run: |
+          export QUM_TOOLCHAIN="$PWD/target/toolchain"
+          . ./scripts/toolchain-env.sh
+          ./verify.sh
+          git diff --exit-code HEAD -- proofs/lean/Qum/Funs.lean proofs/lean/Qum/Types.lean
+
+  target-code:
+    name: Cross-target release control flow
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CARGO_BUILD_JOBS: 2
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Install disassembler and release targets
+        run: |
+          rustup toolchain install "$(sed -n 's/^channel = "\(.*\)"/\1/p' rust-toolchain.toml)" --profile minimal
+          rustup component add llvm-tools
+          rustup target add wasm32-unknown-unknown thumbv7em-none-eabihf riscv32imac-unknown-none-elf
+      - run: ./ctcheck/targets.sh

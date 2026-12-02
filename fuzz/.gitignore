@@ -1,0 +1,10 @@
+/artifacts/
+/coverage/
+/fuzz-*.log
+/corpus/*/*
+!/corpus/encrypt/short.seed
+!/corpus/decrypt/short.seed
+!/corpus/mlkem/encaps.seed
+!/corpus/mlkem/decaps.seed
+!/corpus/xwing/public.seed
+!/corpus/xwing/secret.seed

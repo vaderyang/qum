@@ -1,0 +1,35 @@
+# Each row replaces bytes in the mixed-short envelope or in an ML-DSA-87 key container.
+# Object, decimal offset, hexadecimal replacement.
+qum 3 04
+qum 4 0000
+qum 4 0002
+qum 12 0001
+qum 12 0100
+qum 12 0107
+qum 12 01ff
+qum 12 0200
+qum 174 0000
+qum 174 0101
+qum 1346 0003
+qum 1346 00ff
+qum 1346 0100
+qum 1346 0102
+qum 1346 0200
+qum 1346 ffff
+qpk 3 00
+qpk 3 02
+qpk 4 0000
+qpk 4 0003
+qpk 4 0100
+qpk 4 0107
+qpk 4 ffff
+qsk 3 00
+qsk 3 02
+qsk 4 0000
+qsk 4 0003
+qsk 4 0100
+qsk 4 0107
+qsk 4 ffff
+qsk 6 0000
+qsk 6 0002
+qsk 8 00000014

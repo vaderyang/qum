@@ -1,0 +1,3 @@
+# Match cargo-fuzz when building the deterministic stream target with plain Cargo.
+[build]
+rustflags = ["--cfg", "fuzzing"]

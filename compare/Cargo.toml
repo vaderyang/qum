@@ -1,0 +1,19 @@
+[package]
+name = "qum-compare"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[dependencies]
+aws-lc-rs = "1"
+fips203 = "0.5"
+libcrux-ml-kem = { version = "0.0.12", features = ["simd256"] }
+ml-kem = { version = "0.3", features = ["hazmat"] }
+pqcrypto-mlkem = "0.1"
+pqcrypto-traits = "0.3.5"
+qum = { version = "0.9.0", path = ".." }
+
+[workspace]
+
+[profile.release]
+debug = false
