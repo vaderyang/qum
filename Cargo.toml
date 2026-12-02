@@ -2,7 +2,34 @@
 name = "qum"
 version = "0.9.0"
 edition = "2024"
+rust-version = "1.96.0"
 license = "MIT"
+description = "Post-quantum file encryption library and command-line tool supporting X-Wing and ML-KEM-1024 recipients."
+repository = "https://github.com/vaderyang/qum"
+homepage = "https://github.com/vaderyang/qum"
+documentation = "https://docs.rs/qum"
+readme = "README.md"
+keywords = ["post-quantum", "encryption", "ml-kem", "x-wing", "streaming"]
+categories = ["cryptography", "command-line-utilities", "no-std"]
+include = [
+    "/src/**",
+    "/Cargo.toml",
+    "/Cargo.lock",
+    "/README.md",
+    "/LICENSE",
+    "/CHANGELOG.md",
+    "/SECURITY.md",
+    "/tests/data/argon2id.txt",
+    "/tests/data/blake2b.txt",
+    "/tests/data/hmac-sha3-512.txt",
+    "/tests/data/rfc8439.txt",
+]
+
+[package.metadata.docs.rs]
+all-features = true
+default-target = "x86_64-unknown-linux-gnu"
+targets = []
+rustdoc-args = ["-D", "rustdoc::broken_intra_doc_links"]
 
 [features]
 default = ["std"]
