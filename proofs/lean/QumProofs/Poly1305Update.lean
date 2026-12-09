@@ -52,51 +52,54 @@ set_option maxHeartbeats 2400000 in
   simp only [Nat.add_assoc] at cx cy cz
   have cast64 (v : U128) (hv : v.val < 2^64) : (UScalar.cast .U64 v).val = v.val := by
     simp [UScalar.cast_val_eq, UScalarTy.numBits]; omega
-  have below (v : U128) : v.val % radix < 2^64 :=
-    lt_trans (Nat.mod_lt _ (by decide)) (by decide)
   unfold update
   simp only [wide.add128]
   step* -grind by simp
+  all_goals simp only [UScalar.val_and, Nat.shiftRight_eq_div_pow] at *
   all_goals try
     clear heq
-    simp [*, Nat.add_assoc, Nat.shiftLeft_eq, U128.size, U128.numBits,
+    simp [*, and_mask, radix, Nat.add_assoc, Nat.shiftLeft_eq, U128.size, U128.numBits,
       U128.max, U64.max, U64.numBits, UScalarTy.numBits]
     omega
   all_goals
-    have highCarry : i35.val < 2^51 := by
-      simp [*, Nat.add_assoc, Nat.shiftLeft_eq, U128.size, U128.numBits, UScalarTy.numBits]
+    have highCarry : i33.val < 2^51 := by
+      simp [*, and_mask, radix, Nat.add_assoc, Nat.shiftLeft_eq, U128.size, U128.numBits, UScalarTy.numBits]
       omega
-    have w32 := cast64 i32 (by rw [i32_post, i1_post]; exact below d0)
-    have w35 := cast64 i35 (lt_trans highCarry (by decide))
-    have lowDigit : i32.val < radix := by rw [i32_post, i1_post]; exact Nat.mod_lt _ (by decide)
-  · rw [i36_post, w35]
+    have lowDigit : i31.val = d0.val % radix := by simp [i31_post, i1_post, and_mask]
+    have w31 := cast64 i31 (by rw [lowDigit]; exact lt_trans (Nat.mod_lt _ (by decide)) (by decide))
+    have w33 := cast64 i33 (lt_trans highCarry (by decide))
+  · rw [i34_post, w33]
     simp [U64.max, U64.numBits, UScalarTy.numBits]; omega
-  · rw [i37_post, i33_post, i36_post, w32, w35]
-    dsimp [radix] at lowDigit
+  · rw [i35_post, i32_post, i34_post, w31, w33, lowDigit]
+    dsimp [radix]
     simp [U64.max, U64.numBits, UScalarTy.numBits]; omega
-  have w40 := cast64 i40 (by rw [i40_post, i1_post]; exact below d1)
+  have midDigit : i38.val = d1.val % radix := by simp [i38_post, i1_post, and_mask]
+  have w38 := cast64 i38 (by rw [midDigit]; exact lt_trans (Nat.mod_lt _ (by decide)) (by decide))
   have hlo : low.val < 2^54 := by
-    rw [low_post, i37_post, i33_post, i36_post, w32, w35]
-    dsimp [radix] at lowDigit
+    rw [low_post, i35_post, i32_post, i34_post, w31, w33, lowDigit]
+    dsimp [radix]
     omega
-  have lo : i39.val < radix := by rw [i39_post, i38_post, i1_post]; exact Nat.mod_lt _ (by decide)
-  have mid : i44.val < 2*radix := by
-    rw [i44_post, i41_post, w40, i40_post, i43_post, i42_post, i1_post]
+  have loVal : i37.val = low.val % radix := by simp [i37_post, i36_post, i1_post, and_mask]
+  have lo : i37.val < radix := by rw [loVal]; exact Nat.mod_lt _ (by decide)
+  have mid : i41.val < 2*radix := by
+    rw [i41_post, i39_post, w38, midDigit, i40_post]
     change d1.val % 17592186044416 + low.val / 17592186044416 < 35184372088832
     omega
-  have hi : i45.val < top := by rw [i45_post, i34_post]; exact Nat.mod_lt _ (by decide)
-  have w45 := cast64 i45 (by dsimp [top] at hi; omega)
-  have limb0 : h'.val[0]!.val = i39.val := by
+  have hiVal : i43.val = d2.val % top := by simp [i43_post, i42_post, and_top_mask]
+  have hi : i43.val < top := by rw [hiVal]; exact Nat.mod_lt _ (by decide)
+  have w43 := cast64 i43 (by dsimp [top] at hi; omega)
+  have limb0 : h'.val[0]!.val = i37.val := by
     simp [h'_post, h2_post, h1_post, Array.set_val_eq]
-  have limb1 : h'.val[1]!.val = i44.val := by
+  have limb1 : h'.val[1]!.val = i41.val := by
     simp [h'_post, h2_post, h1_post, Array.set_val_eq]
-  have limb2 : h'.val[2]!.val = i45.val := by
-    simp [h'_post, h2_post, h1_post, Array.set_val_eq, i46_post, w45]
+  have limb2 : h'.val[2]!.val = i43.val := by
+    simp [h'_post, h2_post, h1_post, Array.set_val_eq, i44_post, w43]
   constructor
   · simpa only [Bounded, limb, limb0, limb1, limb2] using And.intro lo (And.intro mid hi)
   · rw [limb0, limb1, limb2]
-    rw [i39_post, i44_post, i43_post, low_post, i37_post, i33_post, i36_post, i41_post,
-      w32, w35, w40]
-    simpa [*, Nat.add_assoc, Nat.shiftLeft_eq, U128.size, U128.numBits, UScalarTy.numBits] using heq
+    rw [loVal, hiVal, i41_post, i40_post, low_post, i35_post, i32_post, i34_post, i39_post,
+      w31, w33, w38, lowDigit, midDigit]
+    simpa [*, and_mask, radix, top, Nat.add_assoc, Nat.shiftLeft_eq, U128.size, U128.numBits,
+      UScalarTy.numBits] using heq
 
 end qum.poly1305

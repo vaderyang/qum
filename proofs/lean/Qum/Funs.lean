@@ -1095,18 +1095,8 @@ def wide.add128 (a : Std.U128) (b : Std.U128) : Result Std.U128 := do
 def wide.wrapping_add128 (a : Std.U128) (b : Std.U128) : Result Std.U128 := do
   ok (core.num.U128.wrapping_add a b)
 
-/-- [qum::poly1305::TOP]
-    Source: 'src/poly1305.rs', lines 8:0-8:26 -/
-@[global_simps, irreducible]
-def poly1305.TOP : Result Std.U128 := 1#u128 <<< 42#i32
-
-/-- [qum::poly1305::B]
-    Source: 'src/poly1305.rs', lines 7:0-7:24 -/
-@[global_simps, irreducible]
-def poly1305.B : Result Std.U128 := 1#u128 <<< 44#i32
-
 /-- [qum::poly1305::finish]:
-    Source: 'src/poly1305.rs', lines 62:0-72:1 -/
+    Source: 'src/poly1305.rs', lines 66:0-76:1 -/
 def poly1305.finish
   (h : Array Std.U64 3#usize) (s : Std.U128) :
   Result (Array Std.U8 16#usize)
@@ -1118,99 +1108,109 @@ def poly1305.finish
   let i2 ← Array.index_usize h 2#usize
   let c ← lift (UScalar.cast .U128 i2)
   let i3 ← wide.add128 a 5#u128
-  let i4 ← poly1305.B
-  let i5 ← i3 / i4
-  let i6 ← wide.add128 b i5
-  let i7 ← i6 / i4
-  let i8 ← wide.add128 c i7
-  let i9 ← poly1305.TOP
-  let carry ← i8 / i9
-  let i10 ← lift (core.num.U128.wrapping_sub 0#u128 carry)
-  let correction ← lift (5#u128 &&& i10)
-  let i11 ← b <<< 44#i32
-  let i12 ← wide.wrapping_add128 a i11
-  let i13 ← c <<< 88#i32
-  let low ← wide.wrapping_add128 i12 i13
-  let i14 ← wide.wrapping_add128 low correction
-  let i15 ← wide.wrapping_add128 i14 s
-  ok (core.num.U128.to_le_bytes i15)
+  let i4 ← i3 >>> 44#i32
+  let i5 ← wide.add128 b i4
+  let i6 ← i5 >>> 44#i32
+  let i7 ← wide.add128 c i6
+  let carry ← i7 >>> 42#i32
+  let i8 ← lift (core.num.U128.wrapping_sub 0#u128 carry)
+  let correction ← lift (5#u128 &&& i8)
+  let i9 ← b <<< 44#i32
+  let i10 ← wide.wrapping_add128 a i9
+  let i11 ← c <<< 88#i32
+  let low ← wide.wrapping_add128 i10 i11
+  let i12 ← wide.wrapping_add128 low correction
+  let i13 ← wide.wrapping_add128 i12 s
+  ok (core.num.U128.to_le_bytes i13)
 
 /-- [qum::poly1305::add_digit]:
-    Source: 'src/poly1305.rs', lines 28:0-30:1 -/
+    Source: 'src/poly1305.rs', lines 32:0-34:1 -/
 def poly1305.add_digit
   (limb : Std.U64) (digit : Std.U128) : Result Std.U128 := do
   let i ← lift (UScalar.cast .U64 digit)
   let i1 ← limb + i
   ok (UScalar.cast .U128 i1)
 
+/-- [qum::poly1305::TOP_MASK]
+    Source: 'src/poly1305.rs', lines 8:0-8:37 -/
+@[global_simps, irreducible]
+def poly1305.TOP_MASK : Result Std.U128 := do
+  let i ← 1#u128 <<< 42#i32
+  i - 1#u128
+
+/-- [qum::poly1305::MASK]
+    Source: 'src/poly1305.rs', lines 7:0-7:33 -/
+@[global_simps, irreducible]
+def poly1305.MASK : Result Std.U128 := do
+  let i ← 1#u128 <<< 44#i32
+  i - 1#u128
+
 /-- [qum::poly1305::update]:
-    Source: 'src/poly1305.rs', lines 32:0-50:1 -/
+    Source: 'src/poly1305.rs', lines 36:0-54:1 -/
 def poly1305.update
   (h : Array Std.U64 3#usize) (r : Array Std.U64 3#usize) (word : Std.U128) :
   Result (Array Std.U64 3#usize)
   := do
   let i ← Array.index_usize h 0#usize
-  let i1 ← poly1305.B
-  let i2 ← word % i1
+  let i1 ← poly1305.MASK
+  let i2 ← lift (word &&& i1)
   let a ← poly1305.add_digit i i2
   let i3 ← Array.index_usize h 1#usize
-  let i4 ← word / i1
-  let i5 ← i4 % i1
+  let i4 ← word >>> 44#i32
+  let i5 ← lift (i4 &&& i1)
   let b ← poly1305.add_digit i3 i5
   let i6 ← Array.index_usize h 2#usize
-  let i7 ← i1 * i1
-  let i8 ← word / i7
-  let i9 ← 1#u128 <<< 40#i32
-  let i10 ← i8 + i9
-  let c ← poly1305.add_digit i6 i10
-  let i11 ← Array.index_usize r 0#usize
-  let x ← lift (UScalar.cast .U128 i11)
-  let i12 ← Array.index_usize r 1#usize
-  let y ← lift (UScalar.cast .U128 i12)
-  let i13 ← Array.index_usize r 2#usize
-  let z ← lift (UScalar.cast .U128 i13)
+  let i7 ← word >>> 88#i32
+  let i8 ← 1#u128 <<< 40#i32
+  let i9 ← i7 + i8
+  let c ← poly1305.add_digit i6 i9
+  let i10 ← Array.index_usize r 0#usize
+  let x ← lift (UScalar.cast .U128 i10)
+  let i11 ← Array.index_usize r 1#usize
+  let y ← lift (UScalar.cast .U128 i11)
+  let i12 ← Array.index_usize r 2#usize
+  let z ← lift (UScalar.cast .U128 i12)
+  let i13 ← 20#u64 * i11
+  let y20 ← lift (UScalar.cast .U128 i13)
   let i14 ← 20#u64 * i12
-  let y20 ← lift (UScalar.cast .U128 i14)
-  let i15 ← 20#u64 * i13
-  let z20 ← lift (UScalar.cast .U128 i15)
-  let i16 ← a * x
-  let i17 ← b * z20
-  let i18 ← wide.add128 i16 i17
-  let i19 ← c * y20
-  let d0 ← wide.add128 i18 i19
-  let i20 ← a * y
-  let i21 ← b * x
-  let i22 ← wide.add128 i20 i21
-  let i23 ← c * z20
-  let i24 ← wide.add128 i22 i23
-  let i25 ← d0 / i1
-  let d1 ← wide.add128 i24 i25
-  let i26 ← a * z
-  let i27 ← b * y
-  let i28 ← wide.add128 i26 i27
-  let i29 ← c * x
-  let i30 ← wide.add128 i28 i29
-  let i31 ← d1 / i1
-  let d2 ← wide.add128 i30 i31
-  let i32 ← d0 % i1
-  let i33 ← lift (UScalar.cast .U64 i32)
-  let i34 ← poly1305.TOP
-  let i35 ← d2 / i34
-  let i36 ← lift (UScalar.cast .U64 i35)
-  let i37 ← 5#u64 * i36
-  let low ← i33 + i37
-  let i38 ← lift (UScalar.cast .U64 i1)
-  let i39 ← low % i38
-  let h1 ← Array.update h 0#usize i39
-  let i40 ← d1 % i1
-  let i41 ← lift (UScalar.cast .U64 i40)
-  let i42 ← lift (UScalar.cast .U64 i1)
-  let i43 ← low / i42
-  let i44 ← i41 + i43
-  let h2 ← Array.update h1 1#usize i44
-  let i45 ← d2 % i34
-  let i46 ← lift (UScalar.cast .U64 i45)
-  Array.update h2 2#usize i46
+  let z20 ← lift (UScalar.cast .U128 i14)
+  let i15 ← a * x
+  let i16 ← b * z20
+  let i17 ← wide.add128 i15 i16
+  let i18 ← c * y20
+  let d0 ← wide.add128 i17 i18
+  let i19 ← a * y
+  let i20 ← b * x
+  let i21 ← wide.add128 i19 i20
+  let i22 ← c * z20
+  let i23 ← wide.add128 i21 i22
+  let i24 ← d0 >>> 44#i32
+  let d1 ← wide.add128 i23 i24
+  let i25 ← a * z
+  let i26 ← b * y
+  let i27 ← wide.add128 i25 i26
+  let i28 ← c * x
+  let i29 ← wide.add128 i27 i28
+  let i30 ← d1 >>> 44#i32
+  let d2 ← wide.add128 i29 i30
+  let i31 ← lift (d0 &&& i1)
+  let i32 ← lift (UScalar.cast .U64 i31)
+  let i33 ← d2 >>> 42#i32
+  let i34 ← lift (UScalar.cast .U64 i33)
+  let i35 ← 5#u64 * i34
+  let low ← i32 + i35
+  let i36 ← lift (UScalar.cast .U64 i1)
+  let i37 ← lift (low &&& i36)
+  let h1 ← Array.update h 0#usize i37
+  let i38 ← lift (d1 &&& i1)
+  let i39 ← lift (UScalar.cast .U64 i38)
+  let i40 ← low >>> 44#i32
+  let i41 ← i39 + i40
+  let h2 ← Array.update h1 1#usize i41
+  let i42 ← poly1305.TOP_MASK
+  let i43 ← lift (d2 &&& i42)
+  let i44 ← lift (UScalar.cast .U64 i43)
+  Array.update h2 2#usize i44
 
 /-- [qum::kpke::copy_bytes]: loop 0:
     Source: 'src/kpke.rs', lines 32:4-35:5 -/
@@ -1256,7 +1256,7 @@ def poly1305.load (input : Slice Std.U8) : Result Std.U128 := do
     ok value
 
 /-- [qum::poly1305::padded]: loop 0:
-    Source: 'src/poly1305.rs', lines 55:4-59:5 -/
+    Source: 'src/poly1305.rs', lines 59:4-63:5 -/
 @[rust_loop]
 def poly1305.padded_loop
   (h : Array Std.U64 3#usize) (r : Array Std.U64 3#usize)
@@ -1280,7 +1280,7 @@ def poly1305.padded_loop
 partial_fixpoint
 
 /-- [qum::poly1305::padded]:
-    Source: 'src/poly1305.rs', lines 53:0-60:1 -/
+    Source: 'src/poly1305.rs', lines 57:0-64:1 -/
 @[reducible]
 def poly1305.padded
   (h : Array Std.U64 3#usize) (r : Array Std.U64 3#usize)
@@ -1290,18 +1290,17 @@ def poly1305.padded
   poly1305.padded_loop h r input 0#usize
 
 /-- [qum::poly1305::limbs]:
-    Source: 'src/poly1305.rs', lines 22:0-24:1 -/
+    Source: 'src/poly1305.rs', lines 22:0-28:1 -/
 def poly1305.limbs (x : Std.U128) : Result (Array Std.U64 3#usize) := do
-  let i ← poly1305.B
-  let i1 ← x % i
+  let i ← poly1305.MASK
+  let i1 ← lift (x &&& i)
   let i2 ← lift (UScalar.cast .U64 i1)
-  let i3 ← x / i
-  let i4 ← i3 % i
+  let i3 ← x >>> 44#i32
+  let i4 ← lift (i3 &&& i)
   let i5 ← lift (UScalar.cast .U64 i4)
-  let i6 ← i * i
-  let i7 ← x / i6
-  let i8 ← lift (UScalar.cast .U64 i7)
-  ok (Array.make 3#usize [ i2, i5, i8 ])
+  let i6 ← x >>> 88#i32
+  let i7 ← lift (UScalar.cast .U64 i6)
+  ok (Array.make 3#usize [ i2, i5, i7 ])
 
 /-- [qum::poly1305::CLAMP]
     Source: 'src/poly1305.rs', lines 9:0-9:58 -/
@@ -1309,7 +1308,7 @@ def poly1305.limbs (x : Std.U128) : Result (Array Std.U64 3#usize) := do
 def poly1305.CLAMP : Std.U128 := 21267647620597763993911028882763415551#u128
 
 /-- [qum::poly1305::authenticate]:
-    Source: 'src/poly1305.rs', lines 77:0-88:1 -/
+    Source: 'src/poly1305.rs', lines 81:0-92:1 -/
 def poly1305.authenticate
   (otk : Array Std.U8 64#usize) (aad : Slice Std.U8) (c : Slice Std.U8) :
   Result (Array Std.U8 16#usize)
@@ -3607,7 +3606,7 @@ def keys.wire.PublicKey.raw
     self.encoded { start := 8#usize }
 
 /-- [qum::x25519::clamp]:
-    Source: 'src/x25519.rs', lines 243:0-246:1 -/
+    Source: 'src/x25519.rs', lines 250:0-253:1 -/
 def x25519.clamp
   (k : Array Std.U8 32#usize) : Result (Array Std.U8 32#usize) := do
   let i ← Array.index_usize k 0#usize
@@ -3619,52 +3618,54 @@ def x25519.clamp
   Array.update k1 31#usize i4
 
 /-- [qum::x25519::product]:
-    Source: 'src/x25519.rs', lines 57:0-59:1 -/
+    Source: 'src/x25519.rs', lines 58:0-60:1 -/
 def x25519.product (a : Std.U64) (b : Std.U64) : Result Std.U128 := do
   let i ← lift (UScalar.cast .U128 a)
   let i1 ← lift (UScalar.cast .U128 b)
   i * i1
 
-/-- [qum::x25519::RADIX]
-    Source: 'src/x25519.rs', lines 9:0-9:28 -/
+/-- [qum::x25519::RADIX_MASK]
+    Source: 'src/x25519.rs', lines 9:0-9:39 -/
 @[global_simps, irreducible]
-def x25519.RADIX : Result Std.U128 := 1#u128 <<< 51#i32
+def x25519.RADIX_MASK : Result Std.U128 := do
+  let i ← 1#u128 <<< 51#i32
+  i - 1#u128
 
 /-- [qum::x25519::carry]:
-    Source: 'src/x25519.rs', lines 16:0-29:1 -/
+    Source: 'src/x25519.rs', lines 17:0-30:1 -/
 def x25519.carry
   (a : Std.U128) (b : Std.U128) (c : Std.U128) (d : Std.U128) (e : Std.U128) :
   Result (Array Std.U64 5#usize)
   := do
-  let i ← x25519.RADIX
-  let i1 ← a / i
-  let b1 ← wide.add128 b i1
-  let i2 ← b1 / i
-  let c1 ← wide.add128 c i2
-  let i3 ← c1 / i
-  let d1 ← wide.add128 d i3
-  let i4 ← d1 / i
-  let e1 ← wide.add128 e i4
-  let i5 ← a % i
-  let i6 ← e1 / i
+  let i ← a >>> 51#i32
+  let b1 ← wide.add128 b i
+  let i1 ← b1 >>> 51#i32
+  let c1 ← wide.add128 c i1
+  let i2 ← c1 >>> 51#i32
+  let d1 ← wide.add128 d i2
+  let i3 ← d1 >>> 51#i32
+  let e1 ← wide.add128 e i3
+  let i4 ← x25519.RADIX_MASK
+  let i5 ← lift (a &&& i4)
+  let i6 ← e1 >>> 51#i32
   let i7 ← 19#u128 * i6
   let a1 ← wide.add128 i5 i7
-  let i8 ← a1 % i
+  let i8 ← lift (a1 &&& i4)
   let i9 ← lift (UScalar.cast .U64 i8)
-  let i10 ← b1 % i
-  let i11 ← a1 / i
+  let i10 ← lift (b1 &&& i4)
+  let i11 ← a1 >>> 51#i32
   let i12 ← wide.add128 i10 i11
   let i13 ← lift (UScalar.cast .U64 i12)
-  let i14 ← c1 % i
+  let i14 ← lift (c1 &&& i4)
   let i15 ← lift (UScalar.cast .U64 i14)
-  let i16 ← d1 % i
+  let i16 ← lift (d1 &&& i4)
   let i17 ← lift (UScalar.cast .U64 i16)
-  let i18 ← e1 % i
+  let i18 ← lift (e1 &&& i4)
   let i19 ← lift (UScalar.cast .U64 i18)
   ok (Array.make 5#usize [ i9, i13, i15, i17, i19 ])
 
 /-- [qum::x25519::mul]:
-    Source: 'src/x25519.rs', lines 62:0-103:1 -/
+    Source: 'src/x25519.rs', lines 63:0-104:1 -/
 def x25519.mul
   (x : Array Std.U64 5#usize) (y : Array Std.U64 5#usize) :
   Result (Array Std.U64 5#usize)
@@ -3731,13 +3732,13 @@ def x25519.mul
   x25519.carry i10 i20 i30 i40 i49
 
 /-- [qum::x25519::square]:
-    Source: 'src/x25519.rs', lines 106:0-108:1 -/
+    Source: 'src/x25519.rs', lines 107:0-109:1 -/
 def x25519.square
   (x : Array Std.U64 5#usize) : Result (Array Std.U64 5#usize) := do
   x25519.mul x x
 
 /-- [qum::x25519::squares]: loop 0:
-    Source: 'src/x25519.rs', lines 201:4-204:5 -/
+    Source: 'src/x25519.rs', lines 208:4-211:5 -/
 @[rust_loop]
 def x25519.squares_loop
   (n : Std.Usize) (r : Array Std.U64 5#usize) (i : Std.Usize) :
@@ -3752,7 +3753,7 @@ def x25519.squares_loop
 partial_fixpoint
 
 /-- [qum::x25519::squares]:
-    Source: 'src/x25519.rs', lines 198:0-206:1 -/
+    Source: 'src/x25519.rs', lines 205:0-213:1 -/
 @[reducible]
 def x25519.squares
   (x : Array Std.U64 5#usize) (n : Std.Usize) :
@@ -3761,7 +3762,7 @@ def x25519.squares
   x25519.squares_loop n x 0#usize
 
 /-- [qum::x25519::extend]:
-    Source: 'src/x25519.rs', lines 209:0-214:1 -/
+    Source: 'src/x25519.rs', lines 216:0-221:1 -/
 def x25519.extend
   (x : Array Std.U64 5#usize) (n : Std.Usize) (y : Array Std.U64 5#usize) :
   Result (Array Std.U64 5#usize)
@@ -3772,7 +3773,7 @@ def x25519.extend
   ok r
 
 /-- [qum::x25519::invert]:
-    Source: 'src/x25519.rs', lines 216:0-241:1 -/
+    Source: 'src/x25519.rs', lines 223:0-248:1 -/
 def x25519.invert
   (z : Array Std.U64 5#usize) : Result (Array Std.U64 5#usize) := do
   let z2 ← x25519.square z
@@ -3805,7 +3806,7 @@ def x25519.invert
 @[global_simps, irreducible] def x25519.B : Result Std.U64 := 1#u64 <<< 51#i32
 
 /-- [qum::x25519::sub]:
-    Source: 'src/x25519.rs', lines 43:0-54:1 -/
+    Source: 'src/x25519.rs', lines 44:0-55:1 -/
 def x25519.sub
   (a : Array Std.U64 5#usize) (b : Array Std.U64 5#usize) :
   Result (Array Std.U64 5#usize)
@@ -3843,7 +3844,7 @@ def x25519.sub
   x25519.carry i7 i12 i17 i22 i27
 
 /-- [qum::x25519::add]:
-    Source: 'src/x25519.rs', lines 32:0-40:1 -/
+    Source: 'src/x25519.rs', lines 33:0-41:1 -/
 def x25519.add
   (a : Array Std.U64 5#usize) (b : Array Std.U64 5#usize) :
   Result (Array Std.U64 5#usize)
@@ -3871,7 +3872,7 @@ def x25519.add
   x25519.carry i3 i7 i11 i15 i19
 
 /-- [qum::x25519::ladder_step]:
-    Source: 'src/x25519.rs', lines 163:0-196:1 -/
+    Source: 'src/x25519.rs', lines 170:0-203:1 -/
 def x25519.ladder_step
   (x : Array Std.U64 5#usize) (x2 : Array Std.U64 5#usize)
   (z2 : Array Std.U64 5#usize) (x3 : Array Std.U64 5#usize)
@@ -3916,7 +3917,7 @@ def x25519.ladder_step
   ok (x21, z21, x31, z31)
 
 /-- [qum::x25519::cswap]: loop 0:
-    Source: 'src/x25519.rs', lines 153:4-158:5 -/
+    Source: 'src/x25519.rs', lines 160:4-165:5 -/
 @[rust_loop]
 def x25519.cswap_loop
   (a : Array Std.U64 5#usize) (b : Array Std.U64 5#usize) (mask : Std.U64)
@@ -3939,7 +3940,7 @@ def x25519.cswap_loop
 partial_fixpoint
 
 /-- [qum::x25519::cswap]:
-    Source: 'src/x25519.rs', lines 150:0-159:1 -/
+    Source: 'src/x25519.rs', lines 157:0-166:1 -/
 def x25519.cswap
   (a : Array Std.U64 5#usize) (b : Array Std.U64 5#usize) (bit : Std.U8) :
   Result ((Array Std.U64 5#usize) × (Array Std.U64 5#usize))
@@ -3948,8 +3949,14 @@ def x25519.cswap
   let mask ← lift (core.num.U64.wrapping_sub 0#u64 i)
   x25519.cswap_loop a b mask 0#usize
 
+/-- [qum::x25519::LIMB_MASK]
+    Source: 'src/x25519.rs', lines 10:0-10:29 -/
+@[global_simps, irreducible]
+def x25519.LIMB_MASK : Result Std.U64 := do let i ← x25519.B
+                                            i - 1#u64
+
 /-- [qum::x25519::canonical]:
-    Source: 'src/x25519.rs', lines 110:0-124:1 -/
+    Source: 'src/x25519.rs', lines 111:0-131:1 -/
 def x25519.canonical
   (x : Array Std.U64 5#usize) : Result (Array Std.U64 5#usize) := do
   let a ← Array.index_usize x 0#usize
@@ -3958,35 +3965,35 @@ def x25519.canonical
   let d ← Array.index_usize x 3#usize
   let e ← Array.index_usize x 4#usize
   let i ← a + 19#u64
-  let i1 ← x25519.B
-  let q ← i / i1
-  let i2 ← b + q
-  let q1 ← i2 / i1
-  let i3 ← c + q1
-  let q2 ← i3 / i1
-  let i4 ← d + q2
-  let q3 ← i4 / i1
-  let i5 ← e + q3
-  let q4 ← i5 / i1
-  let i6 ← 19#u64 * q4
-  let a1 ← a + i6
-  let i7 ← a1 / i1
-  let b1 ← b + i7
-  let i8 ← b1 / i1
-  let c1 ← c + i8
-  let i9 ← c1 / i1
-  let d1 ← d + i9
-  let i10 ← d1 / i1
-  let e1 ← e + i10
-  let i11 ← a1 % i1
-  let i12 ← b1 % i1
-  let i13 ← c1 % i1
-  let i14 ← d1 % i1
-  let i15 ← e1 % i1
+  let q ← i >>> 51#i32
+  let i1 ← b + q
+  let q1 ← i1 >>> 51#i32
+  let i2 ← c + q1
+  let q2 ← i2 >>> 51#i32
+  let i3 ← d + q2
+  let q3 ← i3 >>> 51#i32
+  let i4 ← e + q3
+  let q4 ← i4 >>> 51#i32
+  let i5 ← 19#u64 * q4
+  let a1 ← a + i5
+  let i6 ← a1 >>> 51#i32
+  let b1 ← b + i6
+  let i7 ← b1 >>> 51#i32
+  let c1 ← c + i7
+  let i8 ← c1 >>> 51#i32
+  let d1 ← d + i8
+  let i9 ← d1 >>> 51#i32
+  let e1 ← e + i9
+  let i10 ← x25519.LIMB_MASK
+  let i11 ← lift (a1 &&& i10)
+  let i12 ← lift (b1 &&& i10)
+  let i13 ← lift (c1 &&& i10)
+  let i14 ← lift (d1 &&& i10)
+  let i15 ← lift (e1 &&& i10)
   ok (Array.make 5#usize [ i11, i12, i13, i14, i15 ])
 
 /-- [qum::x25519::encode]: loop 0:
-    Source: 'src/x25519.rs', lines 141:4-145:5 -/
+    Source: 'src/x25519.rs', lines 148:4-152:5 -/
 @[rust_loop]
 def x25519.encode_loop
   (limbs : Array Std.U64 5#usize) (u : Array Std.U8 32#usize) (i : Std.Usize) :
@@ -4012,7 +4019,7 @@ def x25519.encode_loop
 partial_fixpoint
 
 /-- [qum::x25519::encode]:
-    Source: 'src/x25519.rs', lines 137:0-148:1 -/
+    Source: 'src/x25519.rs', lines 144:0-155:1 -/
 def x25519.encode
   (x : Array Std.U64 5#usize) : Result (Array Std.U8 32#usize) := do
   let limbs ← x25519.canonical x
@@ -4022,7 +4029,7 @@ def x25519.encode
   ok u1
 
 /-- [qum::x25519::decode]: loop 0:
-    Source: 'src/x25519.rs', lines 129:4-133:5 -/
+    Source: 'src/x25519.rs', lines 136:4-140:5 -/
 @[rust_loop]
 def x25519.decode_loop
   (u : Array Std.U8 32#usize) (x : Array Std.U64 5#usize) (i : Std.Usize) :
@@ -4048,20 +4055,20 @@ def x25519.decode_loop
 partial_fixpoint
 
 /-- [qum::x25519::decode]:
-    Source: 'src/x25519.rs', lines 126:0-135:1 -/
+    Source: 'src/x25519.rs', lines 133:0-142:1 -/
 def x25519.decode
   (u : Array Std.U8 32#usize) : Result (Array Std.U64 5#usize) := do
   let x := Array.repeat 5#usize 0#u64
   x25519.decode_loop u x 0#usize
 
 /-- [qum::x25519::ONE]
-    Source: 'src/x25519.rs', lines 10:0-10:32 -/
+    Source: 'src/x25519.rs', lines 11:0-11:32 -/
 @[global_simps, irreducible]
 def x25519.ONE : Array Std.U64 5#usize :=
   Array.make 5#usize [ 1#u64, 0#u64, 0#u64, 0#u64, 0#u64 ]
 
 /-- [qum::x25519::x25519]: loop 0:
-    Source: 'src/x25519.rs', lines 258:4-265:5 -/
+    Source: 'src/x25519.rs', lines 265:4-272:5 -/
 @[rust_loop]
 def x25519.x25519_loop
   (k : Array Std.U8 32#usize) (x : Array Std.U64 5#usize)
@@ -4089,7 +4096,7 @@ def x25519.x25519_loop
 partial_fixpoint
 
 /-- [qum::x25519::x25519]:
-    Source: 'src/x25519.rs', lines 248:0-280:1 -/
+    Source: 'src/x25519.rs', lines 255:0-287:1 -/
 def x25519.x25519
   (scalar : Array Std.U8 32#usize) (u : Array Std.U8 32#usize) :
   Result (Array Std.U8 32#usize)
@@ -4115,7 +4122,7 @@ def x25519.x25519
   ok out
 
 /-- [qum::x25519::x25519_base]:
-    Source: 'src/x25519.rs', lines 284:0-288:1 -/
+    Source: 'src/x25519.rs', lines 291:0-295:1 -/
 def x25519.x25519_base
   (k : Array Std.U8 32#usize) : Result (Array Std.U8 32#usize) := do
   let base := Array.repeat 32#usize 0#u8
@@ -8338,11 +8345,23 @@ def kdf.algorithm.independent_word
   let i2 ← Array.index_usize addresses1 i1
   ok (i2, addresses1)
 
+/-- [qum::kdf::algorithm::reduce_index]:
+    Source: 'src/kdf/algorithm.rs', lines 229:0-232:1 -/
+def kdf.algorithm.reduce_index
+  (x : Std.U64) (modulus : Std.U32) : Result Std.U32 := do
+  let i ← lift (UScalar.cast .U64 modulus)
+  let reduced ← lift (core.num.U64.wrapping_sub x i)
+  let i1 ← reduced >>> 63#i32
+  let i2 ← lift (UScalar.cast .U64 modulus)
+  let i3 ← i1 * i2
+  let i4 ← lift (core.num.U64.wrapping_add reduced i3)
+  ok (UScalar.cast .U32 i4)
+
 /-- [qum::kdf::algorithm::reference_lane]:
-    Source: 'src/kdf/algorithm.rs', lines 227:0-233:1 -/
+    Source: 'src/kdf/algorithm.rs', lines 234:0-244:1 -/
 def kdf.algorithm.reference_lane
   (rand : Std.U64) (pass : Std.U32) (slice : Std.U32) (lane : Std.U32)
-  (lanes : Std.U32) :
+  (lanes : Std.U32) (reciprocal : Std.U32) :
   Result Std.U32
   := do
   if pass = 0#u32
@@ -8350,16 +8369,26 @@ def kdf.algorithm.reference_lane
     if slice = 0#u32
     then ok lane
     else
-      let i ← rand >>> 32#i32
-      let i1 ← lift (UScalar.cast .U32 i)
-      i1 % lanes
+      let j2 ← rand >>> 32#i32
+      let i ← lift (UScalar.cast .U64 reciprocal)
+      let i1 ← j2 * i
+      let quotient ← i1 >>> 32#i32
+      let i2 ← lift (UScalar.cast .U64 lanes)
+      let i3 ← quotient * i2
+      let i4 ← j2 - i3
+      kdf.algorithm.reduce_index i4 lanes
   else
-    let i ← rand >>> 32#i32
-    let i1 ← lift (UScalar.cast .U32 i)
-    i1 % lanes
+    let j2 ← rand >>> 32#i32
+    let i ← lift (UScalar.cast .U64 reciprocal)
+    let i1 ← j2 * i
+    let quotient ← i1 >>> 32#i32
+    let i2 ← lift (UScalar.cast .U64 lanes)
+    let i3 ← quotient * i2
+    let i4 ← j2 - i3
+    kdf.algorithm.reduce_index i4 lanes
 
 /-- [qum::kdf::algorithm::reference_column]:
-    Source: 'src/kdf/algorithm.rs', lines 235:0-254:1 -/
+    Source: 'src/kdf/algorithm.rs', lines 246:0-265:1 -/
 def kdf.algorithm.reference_column
   (j1 : Std.U32) (pass : Std.U32) (slice : Std.U32) (same_lane : Bool)
   (i : Std.U32) (s : Std.U32) :
@@ -8398,18 +8427,17 @@ def kdf.algorithm.reference_column
   let i9 ← lift (UScalar.cast .U64 relative)
   let i10 ← i8 + i9
   let i11 ← 4#u32 * s
-  let i12 ← lift (UScalar.cast .U64 i11)
-  let i13 ← i10 % i12
-  ok (UScalar.cast .U32 i13)
+  kdf.algorithm.reduce_index i10 i11
 
 /-- [qum::kdf::algorithm::fill_segment]: loop 0:
-    Source: 'src/kdf/algorithm.rs', lines 271:4-303:5 -/
+    Source: 'src/kdf/algorithm.rs', lines 283:4-315:5 -/
 @[rust_loop]
 def kdf.algorithm.fill_segment_loop
   (memory : Slice (Array Std.U64 128#usize)) (pass : Std.U32) (slice : Std.U32)
   (lane : Std.U32) (lanes : Std.U32) (s : Std.U32) (passes : Std.U32)
   (lane_len : Std.U32) (lane_start : Std.U32) (independent : Bool)
-  (first : Std.U32) (addresses : Array Std.U64 128#usize) (i : Std.U32) :
+  (first : Std.U32) (reciprocal : Std.U32)
+  (addresses : Array Std.U64 128#usize) (i : Std.U32) :
   Result (Slice (Array Std.U64 128#usize))
   := do
   if i < s
@@ -8435,7 +8463,8 @@ def kdf.algorithm.fill_segment_loop
         let a ← Slice.index_usize memory i2
         let rand1 ← Array.index_usize a 0#usize
         ok (addresses, rand1)
-    let ref_lane ← kdf.algorithm.reference_lane rand pass slice lane lanes
+    let ref_lane ←
+      kdf.algorithm.reference_lane rand pass slice lane lanes reciprocal
     let i2 ← lift (UScalar.cast .U32 rand)
     let ref_column ←
       kdf.algorithm.reference_column i2 pass slice (ref_lane = lane) i s
@@ -8460,12 +8489,12 @@ def kdf.algorithm.fill_segment_loop
     let _ ← primitives.wipe_lanes next1
     let i7 ← i + 1#u32
     kdf.algorithm.fill_segment_loop s1 pass slice lane lanes s passes lane_len
-      lane_start independent first addresses1 i7
+      lane_start independent first reciprocal addresses1 i7
   else ok memory
 partial_fixpoint
 
 /-- [qum::kdf::algorithm::fill_segment]:
-    Source: 'src/kdf/algorithm.rs', lines 256:0-304:1 -/
+    Source: 'src/kdf/algorithm.rs', lines 267:0-316:1 -/
 def kdf.algorithm.fill_segment
   (memory : Slice (Array Std.U64 128#usize)) (pass : Std.U32) (slice : Std.U32)
   (lane : Std.U32) (lanes : Std.U32) (s : Std.U32) (passes : Std.U32) :
@@ -8482,12 +8511,13 @@ def kdf.algorithm.fill_segment
          then ok 2#u32
          else ok 0#u32
     else ok 0#u32
+  let reciprocal ← core.num.U32.MAX / lanes
   let addresses := Array.repeat 128#usize 0#u64
   kdf.algorithm.fill_segment_loop memory pass slice lane lanes s passes
-    lane_len lane_start independent first addresses first
+    lane_len lane_start independent first reciprocal addresses first
 
 /-- [qum::kdf::algorithm::fill]: loop 2:
-    Source: 'src/kdf/algorithm.rs', lines 312:12-315:13 -/
+    Source: 'src/kdf/algorithm.rs', lines 324:12-327:13 -/
 @[rust_loop]
 def kdf.algorithm.fill_loop0_loop0_loop0
   (memory : Slice (Array Std.U64 128#usize)) (passes : Std.U32)
@@ -8506,7 +8536,7 @@ def kdf.algorithm.fill_loop0_loop0_loop0
 partial_fixpoint
 
 /-- [qum::kdf::algorithm::fill]: loop 1:
-    Source: 'src/kdf/algorithm.rs', lines 310:8-317:9 -/
+    Source: 'src/kdf/algorithm.rs', lines 322:8-329:9 -/
 @[rust_loop]
 def kdf.algorithm.fill_loop0_loop0
   (memory : Slice (Array Std.U64 128#usize)) (passes : Std.U32)
@@ -8524,7 +8554,7 @@ def kdf.algorithm.fill_loop0_loop0
 partial_fixpoint
 
 /-- [qum::kdf::algorithm::fill]: loop 0:
-    Source: 'src/kdf/algorithm.rs', lines 308:4-319:5 -/
+    Source: 'src/kdf/algorithm.rs', lines 320:4-331:5 -/
 @[rust_loop]
 def kdf.algorithm.fill_loop0
   (memory : Slice (Array Std.U64 128#usize)) (passes : Std.U32)
@@ -8541,7 +8571,7 @@ def kdf.algorithm.fill_loop0
 partial_fixpoint
 
 /-- [qum::kdf::algorithm::fill]:
-    Source: 'src/kdf/algorithm.rs', lines 306:0-320:1 -/
+    Source: 'src/kdf/algorithm.rs', lines 318:0-332:1 -/
 @[reducible]
 def kdf.algorithm.fill
   (memory : Slice (Array Std.U64 128#usize)) (passes : Std.U32)
@@ -8551,7 +8581,7 @@ def kdf.algorithm.fill
   kdf.algorithm.fill_loop0 memory passes lanes s 0#u32
 
 /-- [qum::kdf::algorithm::finalize]: loop 0:
-    Source: 'src/kdf/algorithm.rs', lines 325:4-328:5 -/
+    Source: 'src/kdf/algorithm.rs', lines 337:4-340:5 -/
 @[rust_loop]
 def kdf.algorithm.finalize_loop
   (memory : Slice (Array Std.U64 128#usize)) (lanes : Std.U32)
@@ -8571,7 +8601,7 @@ def kdf.algorithm.finalize_loop
 partial_fixpoint
 
 /-- [qum::kdf::algorithm::finalize]:
-    Source: 'src/kdf/algorithm.rs', lines 322:0-334:1 -/
+    Source: 'src/kdf/algorithm.rs', lines 334:0-346:1 -/
 def kdf.algorithm.finalize
   (memory : Slice (Array Std.U64 128#usize)) (lanes : Std.U32)
   (lane_len : Std.U32) (out : Slice Std.U8) :
@@ -8592,7 +8622,7 @@ def kdf.algorithm.finalize
   ok out1
 
 /-- [qum::kdf::algorithm::derive]: loop 0:
-    Source: 'src/kdf/algorithm.rs', lines 365:4-368:5 -/
+    Source: 'src/kdf/algorithm.rs', lines 377:4-380:5 -/
 @[rust_loop]
 def kdf.algorithm.derive_loop
   (memory : Slice (Array Std.U64 128#usize)) (i : Std.Usize) :
@@ -8610,7 +8640,7 @@ def kdf.algorithm.derive_loop
 partial_fixpoint
 
 /-- [qum::kdf::algorithm::derive]:
-    Source: 'src/kdf/algorithm.rs', lines 336:0-369:1 -/
+    Source: 'src/kdf/algorithm.rs', lines 348:0-381:1 -/
 def kdf.algorithm.derive
   (password : Slice Std.U8) (salt : Slice Std.U8) (secret : Slice Std.U8)
   (ad : Slice Std.U8) (settings : kdf.algorithm.Settings)
@@ -9605,8 +9635,8 @@ def mldsa.pk_encode
 /-- [qum::mldsa::arith::fold_q]:
     Source: 'src/mldsa/arith.rs', lines 26:0-28:1 -/
 def mldsa.arith.fold_q (x : Std.U64) : Result Std.U64 := do
-  let i ← x % 8388608#u64
-  let i1 ← x / 8388608#u64
+  let i ← lift (x &&& 8388607#u64)
+  let i1 ← x >>> 23#i32
   let i2 ← i1 * 8191#u64
   i + i2
 
@@ -9644,7 +9674,7 @@ def mldsa.arith.add_q (x : Std.U32) (y : Std.U32) : Result Std.U32 := do
   mldsa.arith.reduce_once i
 
 /-- [qum::mldsa::arith::add_product]: loop 0:
-    Source: 'src/mldsa/arith.rs', lines 207:4-210:5 -/
+    Source: 'src/mldsa/arith.rs', lines 211:4-214:5 -/
 @[rust_loop]
 def mldsa.arith.add_product_loop
   (a : Array Std.U32 256#usize) (b : Array Std.U32 256#usize)
@@ -9665,7 +9695,7 @@ def mldsa.arith.add_product_loop
 partial_fixpoint
 
 /-- [qum::mldsa::arith::add_product]:
-    Source: 'src/mldsa/arith.rs', lines 205:0-211:1 -/
+    Source: 'src/mldsa/arith.rs', lines 209:0-215:1 -/
 @[reducible]
 def mldsa.arith.add_product
   (a : Array Std.U32 256#usize) (b : Array Std.U32 256#usize)
@@ -9712,7 +9742,7 @@ def mldsa.arith.sub_q (x : Std.U32) (y : Std.U32) : Result Std.U32 := do
   mldsa.arith.reduce_once i1
 
 /-- [qum::mldsa::arith::ntt_group]: loop 0:
-    Source: 'src/mldsa/arith.rs', lines 142:4-148:5 -/
+    Source: 'src/mldsa/arith.rs', lines 146:4-152:5 -/
 @[rust_loop]
 def mldsa.arith.ntt_group_loop
   (a : Array Std.U32 256#usize) (start : Std.Usize) (len : Std.Usize)
@@ -9736,7 +9766,7 @@ def mldsa.arith.ntt_group_loop
 partial_fixpoint
 
 /-- [qum::mldsa::arith::ntt_group]:
-    Source: 'src/mldsa/arith.rs', lines 140:0-149:1 -/
+    Source: 'src/mldsa/arith.rs', lines 144:0-153:1 -/
 @[reducible]
 def mldsa.arith.ntt_group
   (a : Array Std.U32 256#usize) (start : Std.Usize) (len : Std.Usize)
@@ -9746,7 +9776,7 @@ def mldsa.arith.ntt_group
   mldsa.arith.ntt_group_loop a start len zeta start
 
 /-- [qum::mldsa::arith::ZETAS]
-    Source: 'src/mldsa/arith.rs', lines 105:0-138:2 -/
+    Source: 'src/mldsa/arith.rs', lines 109:0-142:2 -/
 @[global_simps, irreducible]
 def mldsa.arith.ZETAS : Array Std.U32 256#usize :=
   Array.make 256#usize [
@@ -9803,7 +9833,7 @@ def mldsa.arith.ZETAS : Array Std.U32 256#usize :=
     ]
 
 /-- [qum::mldsa::arith::ntt]: loop 1:
-    Source: 'src/mldsa/arith.rs', lines 157:8-161:9 -/
+    Source: 'src/mldsa/arith.rs', lines 161:8-165:9 -/
 @[rust_loop]
 def mldsa.arith.ntt_loop0_loop0
   (a : Array Std.U32 256#usize) (m : Std.Usize) (len : Std.Usize)
@@ -9822,7 +9852,7 @@ def mldsa.arith.ntt_loop0_loop0
 partial_fixpoint
 
 /-- [qum::mldsa::arith::ntt]: loop 0:
-    Source: 'src/mldsa/arith.rs', lines 155:4-163:5 -/
+    Source: 'src/mldsa/arith.rs', lines 159:4-167:5 -/
 @[rust_loop]
 def mldsa.arith.ntt_loop0
   (a : Array Std.U32 256#usize) (m : Std.Usize) (len : Std.Usize) :
@@ -9837,7 +9867,7 @@ def mldsa.arith.ntt_loop0
 partial_fixpoint
 
 /-- [qum::mldsa::arith::ntt]:
-    Source: 'src/mldsa/arith.rs', lines 152:0-164:1 -/
+    Source: 'src/mldsa/arith.rs', lines 156:0-168:1 -/
 @[reducible]
 def mldsa.arith.ntt
   (a : Array Std.U32 256#usize) : Result (Array Std.U32 256#usize) := do
@@ -9870,6 +9900,14 @@ def mldsa.ntt_vector
   := do
   mldsa.ntt_vector_loop v rows 0#usize
 
+/-- [qum::mldsa::sampling::mod5_nibble]:
+    Source: 'src/mldsa/sampling.rs', lines 50:0-53:1 -/
+def mldsa.sampling.mod5_nibble (b : Std.U32) : Result Std.U32 := do
+  let i ← b * 13#u32
+  let i1 ← i >>> 6#i32
+  let i2 ← i1 * 5#u32
+  b - i2
+
 /-- [qum::mldsa::sampling::REJ_BOUNDED_BYTES]
     Source: 'src/mldsa/sampling.rs', lines 11:0-11:37 -/
 @[global_simps, irreducible]
@@ -9884,7 +9922,7 @@ def mldsa.arith.from_signed (x : Std.I32) : Result Std.U32 := do
   mldsa.arith.reduce_once i2
 
 /-- [qum::mldsa::sampling::rej_bounded_poly]: loop 0:
-    Source: 'src/mldsa/sampling.rs', lines 58:4-66:5 -/
+    Source: 'src/mldsa/sampling.rs', lines 63:4-71:5 -/
 @[rust_loop]
 def mldsa.sampling.rej_bounded_poly_loop
   (eta : Std.U32) (out : Array Std.U32 256#usize)
@@ -9908,9 +9946,10 @@ def mldsa.sampling.rej_bounded_poly_loop
         if b < limit
         then
           do
-          let residue ← if eta = 2#u32
-                          then b % 5#u32
-                          else ok b
+          let residue ←
+            if eta = 2#u32
+            then mldsa.sampling.mod5_nibble b
+            else ok b
           let i8 ← lift (UScalar.hcast .I32 eta)
           let i9 ← lift (UScalar.hcast .I32 residue)
           let i10 ← i8 - i9
@@ -9926,7 +9965,7 @@ def mldsa.sampling.rej_bounded_poly_loop
 partial_fixpoint
 
 /-- [qum::mldsa::sampling::rej_bounded_poly]:
-    Source: 'src/mldsa/sampling.rs', lines 52:0-69:1 -/
+    Source: 'src/mldsa/sampling.rs', lines 57:0-74:1 -/
 def mldsa.sampling.rej_bounded_poly
   (input : Array Std.U8 66#usize) (eta : Std.U32)
   (out : Array Std.U32 256#usize) :
@@ -9949,7 +9988,7 @@ def mldsa.sampling.rej_bounded_poly
   ok (n = mldsa.arith.N, out1)
 
 /-- [qum::mldsa::sampling::expand_s]: loop 0:
-    Source: 'src/mldsa/sampling.rs', lines 76:4-80:5 -/
+    Source: 'src/mldsa/sampling.rs', lines 81:4-85:5 -/
 @[rust_loop]
 def mldsa.sampling.expand_s_loop0
   (p : mldsa.Params) (s1 : Array (Array Std.U32 256#usize) 8#usize)
@@ -9973,7 +10012,7 @@ def mldsa.sampling.expand_s_loop0
 partial_fixpoint
 
 /-- [qum::mldsa::sampling::expand_s]: loop 1:
-    Source: 'src/mldsa/sampling.rs', lines 82:4-86:5 -/
+    Source: 'src/mldsa/sampling.rs', lines 87:4-91:5 -/
 @[rust_loop]
 def mldsa.sampling.expand_s_loop1
   (i : Std.Usize) (i1 : Std.Usize) (i2 : Std.U32)
@@ -9999,7 +10038,7 @@ def mldsa.sampling.expand_s_loop1
 partial_fixpoint
 
 /-- [qum::mldsa::sampling::expand_s]:
-    Source: 'src/mldsa/sampling.rs', lines 71:0-89:1 -/
+    Source: 'src/mldsa/sampling.rs', lines 76:0-94:1 -/
 def mldsa.sampling.expand_s
   (p : mldsa.Params) (seed : Slice Std.U8)
   (s1 : Array (Array Std.U32 256#usize) 8#usize)
@@ -10141,7 +10180,7 @@ def mldsa.sampling.expand_a
   mldsa.sampling.expand_a_loop0 p a input1 0#usize true
 
 /-- [qum::mldsa::arith::ntt_inv_group]: loop 0:
-    Source: 'src/mldsa/arith.rs', lines 168:4-174:5 -/
+    Source: 'src/mldsa/arith.rs', lines 172:4-178:5 -/
 @[rust_loop]
 def mldsa.arith.ntt_inv_group_loop
   (a : Array Std.U32 256#usize) (start : Std.Usize) (len : Std.Usize)
@@ -10165,7 +10204,7 @@ def mldsa.arith.ntt_inv_group_loop
 partial_fixpoint
 
 /-- [qum::mldsa::arith::ntt_inv_group]:
-    Source: 'src/mldsa/arith.rs', lines 166:0-175:1 -/
+    Source: 'src/mldsa/arith.rs', lines 170:0-179:1 -/
 @[reducible]
 def mldsa.arith.ntt_inv_group
   (a : Array Std.U32 256#usize) (start : Std.Usize) (len : Std.Usize)
@@ -10175,7 +10214,7 @@ def mldsa.arith.ntt_inv_group
   mldsa.arith.ntt_inv_group_loop a start len zeta start
 
 /-- [qum::mldsa::arith::ntt_inv]: loop 1:
-    Source: 'src/mldsa/arith.rs', lines 183:8-187:9 -/
+    Source: 'src/mldsa/arith.rs', lines 187:8-191:9 -/
 @[rust_loop]
 def mldsa.arith.ntt_inv_loop0_loop0
   (a : Array Std.U32 256#usize) (m : Std.Usize) (len : Std.Usize)
@@ -10195,7 +10234,7 @@ def mldsa.arith.ntt_inv_loop0_loop0
 partial_fixpoint
 
 /-- [qum::mldsa::arith::ntt_inv]: loop 0:
-    Source: 'src/mldsa/arith.rs', lines 181:4-189:5 -/
+    Source: 'src/mldsa/arith.rs', lines 185:4-193:5 -/
 @[rust_loop]
 def mldsa.arith.ntt_inv_loop0
   (a : Array Std.U32 256#usize) (m : Std.Usize) (len : Std.Usize) :
@@ -10210,7 +10249,7 @@ def mldsa.arith.ntt_inv_loop0
 partial_fixpoint
 
 /-- [qum::mldsa::arith::ntt_inv]: loop 2:
-    Source: 'src/mldsa/arith.rs', lines 191:4-194:5 -/
+    Source: 'src/mldsa/arith.rs', lines 195:4-198:5 -/
 @[rust_loop]
 def mldsa.arith.ntt_inv_loop1
   (a : Array Std.U32 256#usize) (j : Std.Usize) :
@@ -10227,7 +10266,7 @@ def mldsa.arith.ntt_inv_loop1
 partial_fixpoint
 
 /-- [qum::mldsa::arith::ntt_inv]:
-    Source: 'src/mldsa/arith.rs', lines 178:0-195:1 -/
+    Source: 'src/mldsa/arith.rs', lines 182:0-199:1 -/
 def mldsa.arith.ntt_inv
   (a : Array Std.U32 256#usize) : Result (Array Std.U32 256#usize) := do
   let a1 ← mldsa.arith.ntt_inv_loop0 a mldsa.arith.N 1#usize
@@ -10237,7 +10276,7 @@ def mldsa.arith.ntt_inv
     Source: 'src/mldsa/arith.rs', lines 57:0-60:1 -/
 def mldsa.arith.power2round (x : Std.U32) : Result (Std.U32 × Std.U32) := do
   let i ← x + 4095#u32
-  let high ← i / 8192#u32
+  let high ← i >>> 13#i32
   let i1 ← lift (UScalar.hcast .I32 x)
   let i2 ← high * 8192#u32
   let i3 ← lift (UScalar.hcast .I32 i2)
@@ -11340,7 +11379,7 @@ def mldsa.arith.outside_bound
   ok (UScalar.cast_fromBool .U32 ((x >= bound) && (x <= i)))
 
 /-- [qum::mldsa::arith::decompose]:
-    Source: 'src/mldsa/arith.rs', lines 64:0-75:1 -/
+    Source: 'src/mldsa/arith.rs', lines 64:0-78:1 -/
 def mldsa.arith.decompose
   (x : Std.U32) (gamma2 : Std.U32) : Result (Std.U32 × Std.I32) := do
   let alpha ← 2#u32 * gamma2
@@ -11348,8 +11387,16 @@ def mldsa.arith.decompose
   let shifted ← i - 1#u32
   let high ←
     if gamma2 = 95232#u32
-    then shifted / 190464#u32
-    else shifted / 523776#u32
+    then
+      do
+      let i1 ← shifted >>> 11#i32
+      let i2 ← i1 * 2819#u32
+      i2 >>> 18#i32
+    else
+      do
+      let i1 ← shifted >>> 9#i32
+      let i2 ← i1 * 32801#u32
+      i2 >>> 25#i32
   let multiple ← high * alpha
   let i1 ← mldsa.arith.Q - 1#u32
   let wrap ← lift (UScalar.cast_fromBool .U32 (multiple = i1))
@@ -11363,21 +11410,21 @@ def mldsa.arith.decompose
   ok (i3, i8)
 
 /-- [qum::mldsa::arith::high_bits]:
-    Source: 'src/mldsa/arith.rs', lines 77:0-79:1 -/
+    Source: 'src/mldsa/arith.rs', lines 80:0-82:1 -/
 def mldsa.arith.high_bits
   (x : Std.U32) (gamma2 : Std.U32) : Result Std.U32 := do
   let (i, _) ← mldsa.arith.decompose x gamma2
   ok i
 
 /-- [qum::mldsa::arith::low_bits]:
-    Source: 'src/mldsa/arith.rs', lines 81:0-83:1 -/
+    Source: 'src/mldsa/arith.rs', lines 84:0-86:1 -/
 def mldsa.arith.low_bits
   (x : Std.U32) (gamma2 : Std.U32) : Result Std.U32 := do
   let (_, i) ← mldsa.arith.decompose x gamma2
   mldsa.arith.from_signed i
 
 /-- [qum::mldsa::arith::make_hint]:
-    Source: 'src/mldsa/arith.rs', lines 85:0-87:1 -/
+    Source: 'src/mldsa/arith.rs', lines 88:0-90:1 -/
 def mldsa.arith.make_hint
   (delta : Std.U32) (x : Std.U32) (gamma2 : Std.U32) : Result Std.U8 := do
   let i ← mldsa.arith.high_bits x gamma2
@@ -11386,25 +11433,30 @@ def mldsa.arith.make_hint
   ok (UScalar.cast_fromBool .U8 (i != i2))
 
 /-- [qum::mldsa::arith::use_hint]:
-    Source: 'src/mldsa/arith.rs', lines 89:0-101:1 -/
+    Source: 'src/mldsa/arith.rs', lines 92:0-105:1 -/
 def mldsa.arith.use_hint
   (hint : Std.U8) (x : Std.U32) (gamma2 : Std.U32) : Result Std.U32 := do
   let (high, low) ← mldsa.arith.decompose x gamma2
   if hint = 0#u8
   then ok high
   else
-    let i ← mldsa.arith.Q - 1#u32
-    let i1 ← 2#u32 * gamma2
-    let m ← i / i1
+    let m ← if gamma2 = 95232#u32
+              then ok 44#u32
+              else ok 16#u32
     if low > 0#i32
-    then let i2 ← high + 1#u32
-         i2 % m
-    else let i2 ← high + m
-         let i3 ← i2 - 1#u32
-         i3 % m
+    then
+      let next ← high + 1#u32
+      let i ← lift (UScalar.cast_fromBool .U32 (next = m))
+      let i1 ← i * m
+      next - i1
+    else
+      let i ← lift (UScalar.cast_fromBool .U32 (high = 0#u32))
+      let i1 ← i * m
+      let i2 ← high + i1
+      i2 - 1#u32
 
 /-- [qum::mldsa::arith::product]: loop 0:
-    Source: 'src/mldsa/arith.rs', lines 199:4-202:5 -/
+    Source: 'src/mldsa/arith.rs', lines 203:4-206:5 -/
 @[rust_loop]
 def mldsa.arith.product_loop
   (a : Array Std.U32 256#usize) (b : Array Std.U32 256#usize)
@@ -11423,7 +11475,7 @@ def mldsa.arith.product_loop
 partial_fixpoint
 
 /-- [qum::mldsa::arith::product]:
-    Source: 'src/mldsa/arith.rs', lines 197:0-203:1 -/
+    Source: 'src/mldsa/arith.rs', lines 201:0-207:1 -/
 @[reducible]
 def mldsa.arith.product
   (a : Array Std.U32 256#usize) (b : Array Std.U32 256#usize)
@@ -11745,7 +11797,7 @@ def mldsa.codec.sig_encode
 def mldsa.sampling.BALL_BYTES : Std.Usize := 221#usize
 
 /-- [qum::mldsa::sampling::expand_mask]: loop 0:
-    Source: 'src/mldsa/sampling.rs', lines 97:4-104:5 -/
+    Source: 'src/mldsa/sampling.rs', lines 102:4-109:5 -/
 @[rust_loop]
 def mldsa.sampling.expand_mask_loop
   (i : Std.Usize) (i1 : Std.U32) (i2 : Std.Usize) (nonce : Std.Usize)
@@ -11784,7 +11836,7 @@ def mldsa.sampling.expand_mask_loop
 partial_fixpoint
 
 /-- [qum::mldsa::sampling::expand_mask]:
-    Source: 'src/mldsa/sampling.rs', lines 91:0-107:1 -/
+    Source: 'src/mldsa/sampling.rs', lines 96:0-112:1 -/
 def mldsa.sampling.expand_mask
   (p : mldsa.Params) (seed : Array Std.U8 64#usize) (nonce : Std.Usize)
   (out : Array (Array Std.U32 256#usize) 8#usize) :
@@ -11807,7 +11859,7 @@ def mldsa.sampling.expand_mask
   ok out1
 
 /-- [qum::mldsa::sampling::select]:
-    Source: 'src/mldsa/sampling.rs', lines 109:0-111:1 -/
+    Source: 'src/mldsa/sampling.rs', lines 114:0-116:1 -/
 def mldsa.sampling.select
   (old : Std.U32) (new : Std.U32) (take : Std.U32) : Result Std.U32 := do
   let i ← lift (old ^^^ new)
@@ -11816,7 +11868,7 @@ def mldsa.sampling.select
   ok (old ^^^ i2)
 
 /-- [qum::mldsa::sampling::at_least]:
-    Source: 'src/mldsa/sampling.rs', lines 113:0-118:1 -/
+    Source: 'src/mldsa/sampling.rs', lines 118:0-123:1 -/
 def mldsa.sampling.at_least (a : Std.U32) (b : Std.U32) : Result Std.U32 := do
   let i ← lift (UScalar.cast .U64 a)
   let i1 ← lift (UScalar.cast .U64 b)
@@ -11827,7 +11879,7 @@ def mldsa.sampling.at_least (a : Std.U32) (b : Std.U32) : Result Std.U32 := do
   ok (1#u32 ^^^ i4)
 
 /-- [qum::mldsa::sampling::ball_index]: loop 0:
-    Source: 'src/mldsa/sampling.rs', lines 127:4-134:5 -/
+    Source: 'src/mldsa/sampling.rs', lines 132:4-139:5 -/
 @[rust_loop]
 def mldsa.sampling.ball_index_loop
   (bytes : Array Std.U8 221#usize) (cursor : Std.U32) (i : Std.U32)
@@ -11856,7 +11908,7 @@ def mldsa.sampling.ball_index_loop
 partial_fixpoint
 
 /-- [qum::mldsa::sampling::ball_index]:
-    Source: 'src/mldsa/sampling.rs', lines 122:0-136:1 -/
+    Source: 'src/mldsa/sampling.rs', lines 127:0-141:1 -/
 def mldsa.sampling.ball_index
   (bytes : Array Std.U8 221#usize) (cursor : Std.U32) (i : Std.U32) :
   Result (Std.U32 × Std.U32)
@@ -11866,7 +11918,7 @@ def mldsa.sampling.ball_index
   mldsa.sampling.ball_index_loop bytes cursor i i next 0#u32 8#usize
 
 /-- [qum::mldsa::sampling::ball_insert]: loop 0:
-    Source: 'src/mldsa/sampling.rs', lines 143:4-148:5 -/
+    Source: 'src/mldsa/sampling.rs', lines 148:4-153:5 -/
 @[rust_loop]
 def mldsa.sampling.ball_insert_loop
   (c : Array Std.U32 256#usize) (i : Std.Usize) (j : Std.U32) (sign : Std.U32)
@@ -11890,7 +11942,7 @@ def mldsa.sampling.ball_insert_loop
 partial_fixpoint
 
 /-- [qum::mldsa::sampling::ball_insert]:
-    Source: 'src/mldsa/sampling.rs', lines 140:0-150:1 -/
+    Source: 'src/mldsa/sampling.rs', lines 145:0-155:1 -/
 def mldsa.sampling.ball_insert
   (c : Array Std.U32 256#usize) (i : Std.Usize) (j : Std.U32) (sign : Std.U32)
   :
@@ -11905,7 +11957,7 @@ def mldsa.sampling.ball_insert
   Array.update c1 i i4
 
 /-- [qum::mldsa::sampling::sample_in_ball]: loop 0:
-    Source: 'src/mldsa/sampling.rs', lines 159:4-167:5 -/
+    Source: 'src/mldsa/sampling.rs', lines 164:4-172:5 -/
 @[rust_loop]
 def mldsa.sampling.sample_in_ball_loop
   (tau : Std.Usize) (out : Array Std.U32 256#usize)
@@ -11934,7 +11986,7 @@ def mldsa.sampling.sample_in_ball_loop
 partial_fixpoint
 
 /-- [qum::mldsa::sampling::sample_in_ball]:
-    Source: 'src/mldsa/sampling.rs', lines 154:0-170:1 -/
+    Source: 'src/mldsa/sampling.rs', lines 159:0-175:1 -/
 def mldsa.sampling.sample_in_ball
   (tau : Std.Usize) (seed : Slice Std.U8) (out : Array Std.U32 256#usize) :
   Result (Std.U8 × (Array Std.U32 256#usize))
@@ -14797,13 +14849,23 @@ def v3.verify_trailer
         slhdsa.verify keys.wire.COMPOSITE_SLH s3 s4 v3.COMPOSITE_CONTEXT s5
       ok (b && b1)
 
+/-- [qum::v3::{impl qum::v3::Staging for qum::v3::PrivateBuffer}::abort]:
+    Source: 'src/v3.rs', lines 777:4-781:5
+    Visibility: public -/
+def v3.PrivateBuffer.Insts.QumV3Staging.abort
+  (self : v3.PrivateBuffer) : Result v3.PrivateBuffer := do
+  let b ← alloc.vec.Vec.is_empty self
+  if b
+  then ok self
+  else let v ← primitives.wipe_vec self
+       ok v
+
 /-- [qum::v3::{impl core::ops::drop::Drop for qum::v3::PrivateBuffer}::drop]:
     Source: 'src/v3.rs', lines 220:4-222:5
     Visibility: public -/
 def v3.PrivateBuffer.Insts.CoreOpsDropDrop.drop
   (self : v3.PrivateBuffer) : Result v3.PrivateBuffer := do
-  let v ← primitives.wipe_vec self
-  ok v
+  v3.PrivateBuffer.Insts.QumV3Staging.abort self
 
 /-- Trait implementation: [qum::v3::{impl core::ops::drop::Drop for qum::v3::PrivateBuffer}]
     Source: 'src/v3.rs', lines 219:0-223:1 -/
@@ -15813,16 +15875,8 @@ def alloc.vec.VecU8.Insts.QumV3Output : v3.Output (alloc.vec.Vec Std.U8) := {
   flush := alloc.vec.VecU8.Insts.QumV3Output.flush
 }
 
-/-- [qum::v3::{impl qum::v3::Staging for qum::v3::PrivateBuffer}::abort]:
-    Source: 'src/v3.rs', lines 774:4-776:5
-    Visibility: public -/
-def v3.PrivateBuffer.Insts.QumV3Staging.abort
-  (self : v3.PrivateBuffer) : Result v3.PrivateBuffer := do
-  let v ← primitives.wipe_vec self
-  ok v
-
 /-- [qum::v3::{impl qum::v3::Staging for qum::v3::PrivateBuffer}::commit]:
-    Source: 'src/v3.rs', lines 771:4-773:5
+    Source: 'src/v3.rs', lines 774:4-776:5
     Visibility: public -/
 def v3.PrivateBuffer.Insts.QumV3Staging.commit
   (self : v3.PrivateBuffer) :
@@ -15831,7 +15885,7 @@ def v3.PrivateBuffer.Insts.QumV3Staging.commit
   ok (core.result.Result.Ok (), self)
 
 /-- [qum::v3::{impl qum::v3::Staging for qum::v3::PrivateBuffer}::flush]:
-    Source: 'src/v3.rs', lines 768:4-770:5
+    Source: 'src/v3.rs', lines 771:4-773:5
     Visibility: public -/
 def v3.PrivateBuffer.Insts.QumV3Staging.flush
   (self : v3.PrivateBuffer) :
@@ -15840,17 +15894,22 @@ def v3.PrivateBuffer.Insts.QumV3Staging.flush
   ok (core.result.Result.Ok (), self)
 
 /-- [qum::v3::{impl qum::v3::Staging for qum::v3::PrivateBuffer}::stage]:
-    Source: 'src/v3.rs', lines 764:4-767:5
+    Source: 'src/v3.rs', lines 764:4-770:5
     Visibility: public -/
 def v3.PrivateBuffer.Insts.QumV3Staging.stage
   (self : v3.PrivateBuffer) (bytes : Slice Std.U8) :
   Result ((core.result.Result Unit Error) × v3.PrivateBuffer)
   := do
-  let v ← alloc.vec.Vec.extend_from_slice core.clone.CloneU8 self bytes
-  ok (core.result.Result.Ok (), v)
+  let i := Slice.len bytes
+  let (b, v) ← primitives.try_reserve_private self i
+  if b
+  then
+    let v1 ← alloc.vec.Vec.extend_from_slice core.clone.CloneU8 v bytes
+    ok (core.result.Result.Ok (), v1)
+  else ok (core.result.Result.Err Error.Allocation, v)
 
 /-- Trait implementation: [qum::v3::{impl qum::v3::Staging for qum::v3::PrivateBuffer}]
-    Source: 'src/v3.rs', lines 763:0-777:1 -/
+    Source: 'src/v3.rs', lines 763:0-782:1 -/
 @[reducible]
 def v3.PrivateBuffer.Insts.QumV3Staging : v3.Staging v3.PrivateBuffer := {
   stage := v3.PrivateBuffer.Insts.QumV3Staging.stage
@@ -15860,7 +15919,7 @@ def v3.PrivateBuffer.Insts.QumV3Staging : v3.Staging v3.PrivateBuffer := {
 }
 
 /-- [qum::v3::encrypt_bytes_derand]:
-    Source: 'src/v3.rs', lines 779:0-796:1
+    Source: 'src/v3.rs', lines 784:0-801:1
     Visibility: public -/
 def v3.encrypt_bytes_derand
   (recipients : Slice keys.wire.PublicKey)
@@ -15878,7 +15937,7 @@ def v3.encrypt_bytes_derand
   | core.result.Result.Err e => ok (core.result.Result.Err e)
 
 /-- [qum::v3::encrypt_bytes_derand_with_composite_hedging]:
-    Source: 'src/v3.rs', lines 799:0-816:1
+    Source: 'src/v3.rs', lines 804:0-821:1
     Visibility: public -/
 def v3.encrypt_bytes_derand_with_composite_hedging
   (recipients : Slice keys.wire.PublicKey) (signer : keys.wire.SecretKey)
@@ -15900,7 +15959,7 @@ def v3.encrypt_bytes_derand_with_composite_hedging
       (alloc.vec.Vec Std.U8) (core.convert.FromSame Error) residual
 
 /-- [qum::v3::encrypt_bytes]:
-    Source: 'src/v3.rs', lines 819:0-832:1
+    Source: 'src/v3.rs', lines 824:0-837:1
     Visibility: public -/
 def v3.encrypt_bytes
   (recipients : Slice keys.wire.PublicKey)
@@ -15920,22 +15979,21 @@ def v3.encrypt_bytes
       (alloc.vec.Vec Std.U8) (core.convert.FromSame Error) residual
 
 /-- [qum::v3::decrypt_bytes]:
-    Source: 'src/v3.rs', lines 834:0-844:1
+    Source: 'src/v3.rs', lines 840:0-850:1
     Visibility: public -/
 def v3.decrypt_bytes
   (sk : keys.wire.SecretKey) (policy : envelope.Policy) (file : Slice Std.U8) :
   Result (core.result.Result (v3.Sender × (alloc.vec.Vec Std.U8)) Error)
   := do
-  let i := Slice.len file
-  let v := alloc.vec.Vec.with_capacity Std.U8 i
   let si ← v3.SliceInput.new file
   let (r, _, sink) ←
     v3.decrypt_staged v3.SliceInput.Insts.QumV3Input
-      v3.PrivateBuffer.Insts.QumV3Staging sk policy si v
+      v3.PrivateBuffer.Insts.QumV3Staging sk policy si (alloc.vec.Vec.new
+      Std.U8)
   match r with
   | core.result.Result.Ok sender =>
-    let (v1, _) := core.mem.replace sink (alloc.vec.Vec.new Std.U8)
-    ok (core.result.Result.Ok (sender, v1))
+    let (v, _) := core.mem.replace sink (alloc.vec.Vec.new Std.U8)
+    ok (core.result.Result.Ok (sender, v))
   | core.result.Result.Err e => ok (core.result.Result.Err e)
 
 /-- [qum::v3_bytes::import]:

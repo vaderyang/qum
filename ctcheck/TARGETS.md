@@ -1,13 +1,13 @@
-# QUM 0.9.0 release control flow across targets
+# QUM 0.10.0 release control flow across targets
 
-The 2026-12-02 qualification covers 251 reviewed core function bodies in four release libraries. The linked Node.js and browser modules have separate records for 35 bodies each. For each passing body, the ledger records the complete instruction fingerprint and the offset, mnemonic and reasoning for every conditional instruction. Multiple entries under one symbol are separate compiled bodies, such as the five compression widths, both ML-KEM decapsulation selectors and the x86-64 feature specializations. [Core ledger](target-branches.json) · [Linked Wasm ledger and review](https://github.com/vaderyang/qum-bindings/blob/v0.9.0/ctcheck/TARGETS.md)
+The four core release libraries have 251 bodies in the control-flow ledger and 334 bodies subject to the integer-division check. The linked Node.js and browser modules have separate records for 35 bodies each. The core ledger records the complete instruction fingerprint and the offset, mnemonic and reasoning for every reviewed conditional instruction. Multiple entries under one symbol are separate compiled bodies, such as the five compression widths, both ML-KEM decapsulation selectors and the x86-64 feature specializations. [Core ledger](target-branches.json) · [Linked Wasm ledger and review](https://github.com/vaderyang/qum-bindings/blob/v0.9.0/ctcheck/TARGETS.md)
 
-| Build | Feature profile | Bodies passing |
-|---|---|---:|
-| `x86_64-unknown-linux-gnu` | Default, with generic, AVX2 and AVX-512 dispatch | 69 |
-| `thumbv7em-none-eabihf` | `no_std` with `alloc` | 60 |
-| `riscv32imac-unknown-none-elf` | `no_std` with `alloc` | 62 |
-| `wasm32-unknown-unknown` library | `no_std` with `alloc` | 60 |
+| Build | Feature profile | Control flow | Integer division |
+|---|---|---:|---:|
+| `x86_64-unknown-linux-gnu` | Default, with generic, AVX2 and AVX-512 dispatch | 69 | 91 |
+| `thumbv7em-none-eabihf` | `no_std` with `alloc` | 60 | 81 |
+| `riscv32imac-unknown-none-elf` | `no_std` with `alloc` | 62 | 82 |
+| `wasm32-unknown-unknown` library | `no_std` with `alloc` | 60 | 80 |
 
 ## Reproduction
 
@@ -29,7 +29,11 @@ for target in thumbv7em-none-eabihf riscv32imac-unknown-none-elf wasm32-unknown-
 done
 ```
 
-The checker rejects missing and extra selected bodies, gaps, unrecognized instructions, changed fingerprints and changed decisions. Fingerprints cover each selected body and its recorded relocations. This catches predicate changes even at an unchanged offset. Review resolves call slots and data references, including coefficient and vector tables, diagnostics, the complete QSK AAD label and the RV32 SLH-DSA jump table. The x86-64 `compress_poly` entries are distinguished by their actual vector constants. Wasm review resolves function indices and linear-memory references, including the SLH-DSA parameter tables. For a compiler or code change, inspect the `.asm` files in `target/ct-targets/` and run `python3 ctcheck/target-scan.py DIR --inspect` to list bodies and decisions. [Runner](targets.sh) · [Scanner](target-scan.py)
+The control-flow checker rejects missing and extra selected bodies, gaps, unrecognized instructions, changed fingerprints and changed decisions. Fingerprints cover each selected body and its recorded relocations. This catches predicate changes even at an unchanged offset. Review resolves call slots and data references, including coefficient and vector tables, diagnostics, the complete QSK AAD label and the RV32 SLH-DSA jump table. The x86-64 `compress_poly` entries are distinguished by their actual vector constants. Wasm review resolves function indices and linear-memory references, including the SLH-DSA parameter tables. For a compiler or code change, inspect the `.asm` files in `target/ct-targets/` and run `python3 ctcheck/target-scan.py DIR --inspect` to list bodies, decisions and division sites. [Runner](targets.sh) · [Scanner](target-scan.py)
+
+The division check requires `sign_core`, `sign_internal` and `keygen_internal` for ML-DSA. It also checks emitted ML-DSA signing and key-generation helpers and every body in the control-flow ledger. It rejects integer division and remainder instructions and calls to division helpers identified by symbol or relocation. The instruction checks cover Thumb `udiv` and `sdiv`, x86-64 `div` and `idiv` including width suffixes, RV32 `div`, `divu`, `rem` and `remu`, and Wasm signed and unsigned `i32` and `i64` division and remainder. The Thumb `sign_core` body contains zero `udiv` instructions in QUM 0.10.0 and 129 in QUM 0.9.0. [Scanner](target-scan.py) · [ML-DSA arithmetic](../src/mldsa/arith.rs)
+
+The Wasm exceptions are two divisions on public row and column offsets in FrodoKEM `product_as` and two divisions on the public bit counter in X25519 encoding and decoding. Each exception is tied to its reviewed instruction offset and fingerprinted body. ML-DSA `verify_core` processes public inputs. Argon2id segment sizing, the lane reciprocal and QSK cost validation use public parameters. These public operations are outside the division inventory. [FrodoKEM](../src/frodokem.rs) · [X25519](../src/x25519.rs) · [Argon2id](../src/kdf/algorithm.rs)
 
 ## Reviewed bodies and public decisions
 
@@ -52,4 +56,4 @@ The release fingerprints include diagnostic and constant relocations and the Was
 
 RV32 X25519 and Poly1305 use explicit 32-bit word sums with carries from widened sums, avoiding LLVM's conditional branch on an intermediate carry when lowering native 128-bit addition. The extracted word routine refines addition modulo 2¹²⁸. SampleInBall's widened differences avoid Thumb predication in its unsigned comparisons. The ML-DSA NTT's masked correction persists through code generation. [Wide arithmetic](../src/wide.rs) · [Word proof](../proofs/lean/QumProofs/Wide.lean) · [SampleInBall](../src/mldsa/sampling.rs)
 
-The pinned Wasm disassembler prints untyped opcode `0x1b` as `f32.select`. The ledger includes these decisions for public transform bounds, Poly1305 block length and SLH-DSA key field lengths. The check relies on review of predicates. Instruction latency, data-dependent addresses, dependency bodies, other feature combinations and Wasm engine native code are outside scope. Thumb `sign_core` outside the inventory includes secret-dependent `IT` predication. Examples in the reviewed build are HighBits wrap at `q−1` at `+0x102e`, response norm bounds at `+0x34d2` and `+0x34e0`, and MakeHint and the weight update at `+0x3708` and `+0x371a`. The predicates gate data operations. Whole-call timing remains unqualified on the bare-metal targets. ML-DSA key generation's ExpandS uses rejection-dependent branches and writes. Separate Linux checks cover symbolic regions, exercised paths and timing distributions. [Policy](POLICY.md) · [BINSEC](binsec/README.md) · [Memcheck](run.sh) · [Dudect](dudect/README.md)
+The pinned Wasm disassembler prints untyped opcode `0x1b` as `f32.select`. The ledger includes these decisions for public transform bounds, Poly1305 block length and SLH-DSA key field lengths. The control-flow check relies on review of predicates. Instruction latency, data-dependent addresses, dependency bodies, other feature combinations and Wasm engine native code are outside its scope. Thumb `sign_core` is covered by the division check and includes secret-dependent `IT` predication on data operations. Whole-call timing remains unqualified on the bare-metal targets. ML-DSA key generation's ExpandS uses rejection-dependent branches and writes. Separate Linux checks cover symbolic regions, exercised paths and timing distributions. [Policy](POLICY.md) · [BINSEC](binsec/README.md) · [Memcheck](run.sh) · [Dudect](dudect/README.md)

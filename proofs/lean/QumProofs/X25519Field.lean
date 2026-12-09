@@ -22,8 +22,18 @@ def wide (a b c d e : Nat) : Nat := a + radix*(b + radix*(c + radix*(d + radix*e
 def integer (x : Fe) := wide (limb x 0) (limb x 1) (limb x 2) (limb x 3) (limb x 4)
 def repr (x : Fe) : F := integer x
 
-private theorem radix_eq : RADIX = ok 2251799813685248#u128 := by unfold RADIX; rfl
+private theorem radix_mask_eq : RADIX_MASK = ok 2251799813685247#u128 := by
+  unfold RADIX_MASK
+  rw [show (1#u128 <<< 51#i32) = ok 2251799813685248#u128 by rfl, bind_ok]
+  rfl
 private theorem b_eq : B = ok 2251799813685248#u64 := by unfold B; rfl
+private theorem limb_mask_eq : LIMB_MASK = ok 2251799813685247#u64 := by
+  unfold LIMB_MASK
+  rw [b_eq, bind_ok]
+  rfl
+
+private theorem and_radix (x : Nat) : x &&& 2251799813685247 = x % 2251799813685248 :=
+  Nat.and_two_pow_sub_one_eq_mod x 51
 
 -- The wrap at bit 255 subtracts precisely p times the final carry.
 private theorem carry_identity (a b c d e : Nat) :
@@ -43,13 +53,14 @@ private theorem carry_identity (a b c d e : Nat) :
     carry a b c d e ⦃ r => Bounded r ∧ repr r = (wide a.val b.val c.val d.val e.val : Nat) ⦄ := by
   unfold carry
   simp only [wide.add128]
-  rw [radix_eq]
+  rw [radix_mask_eq]
   step*
   change (i9.val < radix ∧ i13.val < radix + 2^20 ∧ i15.val < radix ∧
     i17.val < radix ∧ i19.val < radix) ∧
     ((wide i9.val i13.val i15.val i17.val i19.val : Nat) : F) = _
   subst_vars
-  simp only [UScalar.cast_val_eq, UScalarTy.numBits]
+  simp only [UScalar.cast_val_eq, UScalarTy.numBits, UScalar.val_and, Nat.shiftRight_eq_div_pow,
+    show (2251799813685247#u128).val = 2251799813685247 by decide, and_radix] at *
   constructor
   · dsimp only [radix]
     exact ⟨by omega, by omega, by omega, by omega, by omega⟩
@@ -163,8 +174,10 @@ private theorem ripple (a b c d e t : Nat) :
     canonical x ⦃ r => (∀ i < 5, limb r i < radix) ∧ integer r = integer x % prime ⦄ := by
   obtain ⟨xa,xb,xc,xd,xe⟩ := limb_bounds hx
   unfold canonical
-  simp (disch := decide) only [idx_eq, b_eq, bind_ok]
+  simp (disch := decide) only [idx_eq, limb_mask_eq, bind_ok]
   step*
+  simp only [UScalar.val_and, Nat.shiftRight_eq_div_pow,
+    show (2251799813685247#u64).val = 2251799813685247 by decide, and_radix] at *
   constructor
   · intro k hk
     interval_cases k <;> simp only [limb, Array.make_val, List.getElem!_cons_zero,

@@ -127,15 +127,16 @@ private theorem xor_old (mem : Slice Block) (current pass : U32) (next : Block)
     simp [hp0]
 
 private theorem segment_loop (mem : Slice Block) (pass slice lane lanes s passes laneLen laneStart : U32)
-    (independent : Bool) (first : U32) (addresses : Block) (i : U32)
+    (independent : Bool) (first reciprocal : U32) (addresses : Block) (i : U32)
     (hm : MatrixFits mem lanes s) (hlane : lane.val < lanes.val) (hslice : slice.val < 4)
     (hlen : laneLen.val = 4*s.val) (hstart : laneStart.val = lane.val*laneLen.val)
     (hind : independent = decide (pass.val = 0 ∧ slice.val < 2))
     (hfirst : first.val = RFC9106.firstBlock pass.val slice.val) (hi : first.val ≤ i.val)
+    (hrec : reciprocal.val = U32.max / lanes.val)
     (hcache : independent = true → i.val ≠ first.val → i.val % 128 ≠ 0 →
       wordValues addresses =
         RFC9106.addressBlock 0 lane.val slice.val (lanes.val*laneLen.val) passes.val (1+i.val/128)) :
-    fill_segment_loop mem pass slice lane lanes s passes laneLen laneStart independent first addresses i ⦃ dst =>
+    fill_segment_loop mem pass slice lane lanes s passes laneLen laneStart independent first reciprocal addresses i ⦃ dst =>
       dst.length = mem.length ∧ memoryValues dst =
         (List.range' i.val (s.val-i.val)).foldl
           (fun a j => RFC9106.fillBlock a passes.val lanes.val s.val pass.val slice.val lane.val j)
@@ -158,7 +159,8 @@ private theorem segment_loop (mem : Slice Block) (pass slice lane lanes s passes
     have hprevMem : prev.val < mem.length := by omega
     step with reference_word mem addresses prev pass lane slice lanes laneLen passes first i independent
       hprevMem (htotal ▸ hfit) hind hcache as ⟨cached, rand, hcached, hrand⟩
-    step with reference_lane_spec rand pass slice lane lanes hlane as ⟨refLane, hrefLaneFit, hrefLane⟩
+    step with reference_lane_spec rand pass slice lane lanes reciprocal hlane hrec
+      as ⟨refLane, hrefLaneFit, hrefLane⟩
     simp only [lift, bind_ok]
     have hsame : pass.val = 0 → slice.val = 0 →
         (decide (refLane = lane)) = true ∧ 2 ≤ i.val := by
@@ -194,8 +196,8 @@ private theorem segment_loop (mem : Slice Block) (pass slice lane lanes s passes
       have he : j.val/128 = i.val/128 := by omega
       rw [he]
       exact hcached hindep
-    step with segment_loop modified pass slice lane lanes s passes laneLen laneStart independent first cached j
-      hm' hlane hslice hlen hstart hind hfirst (by omega) hcache' as ⟨dst, hd, hdst⟩
+    step with segment_loop modified pass slice lane lanes s passes laneLen laneStart independent first reciprocal cached j
+      hm' hlane hslice hlen hstart hind hfirst (by omega) hrec hcache' as ⟨dst, hd, hdst⟩
     have hupdate : memoryValues modified =
         RFC9106.fillBlock (memoryValues mem) passes.val lanes.val s.val pass.val slice.val lane.val i.val := by
       have hprev' : prev.val =
@@ -243,8 +245,10 @@ decreasing_by scalar_decr_tac
     · split <;> simp_all [RFC9106.firstBlock, UScalar.eq_equiv]
     · simp_all [RFC9106.firstBlock, UScalar.eq_equiv]
   step with hf as ⟨first, hfirst⟩
-  step with segment_loop mem pass slice lane lanes s passes laneLen laneStart ind first
-    (Array.repeat 128#usize 0#u64) first hm hlane hslice hlen hstart hind' hfirst (by omega) (by simp)
+  step as ⟨reciprocal, hrec⟩
+  have hrec' : reciprocal.val = U32.max / lanes.val := by simpa [U32.rMax, U32.max_eq] using hrec
+  step with segment_loop mem pass slice lane lanes s passes laneLen laneStart ind first reciprocal
+    (Array.repeat 128#usize 0#u64) first hm hlane hslice hlen hstart hind' hfirst (by omega) hrec' (by simp)
     as ⟨dst, hd, hdst⟩
   exact ⟨hd, by simpa [RFC9106.fillSegment, hfirst] using hdst⟩
 

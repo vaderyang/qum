@@ -200,6 +200,12 @@ private theorem half_value (x i : Nat) (hx : x < 256) :
   · have h' : i % 2 = 1 := by omega
     simp [h', Nat.shiftRight_eq_div_pow, Nat.mod_eq_of_lt (show x / 16 < 16 by omega)]
 
+private theorem mod5_nibble_spec (b : U32) (hb : b.val < 16) :
+    mod5_nibble b ⦃ r => r.val = b.val % 5 ⦄ := by
+  unfold mod5_nibble
+  step*
+  all_goals simp_all [Nat.shiftRight_eq_div_pow] <;> omega
+
 private theorem bounded_loop (eta : U32) (out : Coefficients) (bytes : Array U8 481#usize)
     (limit : U32) (n i : Usize) (hn : n.val ≤ 256)
     (heta : eta.val = 2 ∨ eta.val = 4)
@@ -245,7 +251,7 @@ private theorem bounded_loop (eta : U32) (out : Coefficients) (bytes : Array U8 
           simp [Fips204.coeffFromHalfByte, h, hbnd]
       have hpush :
           (if b < limit then do
-              let r ← if eta = 2#u32 then b % 5#u32 else ok b
+              let r ← if eta = 2#u32 then mod5_nibble b else ok b
               let e ← lift (UScalar.hcast .I32 eta)
               let s ← lift (UScalar.hcast .I32 r)
               let d ← e - s
@@ -259,11 +265,11 @@ private theorem bounded_loop (eta : U32) (out : Coefficients) (bytes : Array U8 
         split
         · rename_i hbnd
           have hbl : b.val < limit.val := hbnd
-          have hres : (if eta = 2#u32 then b % 5#u32 else ok b) ⦃ r =>
+          have hres : (if eta = 2#u32 then mod5_nibble b else ok b) ⦃ r =>
               r.val = if eta.val = 2 then b.val % 5 else b.val ⦄ := by
             split
             · rename_i h
-              step as ⟨r, hr⟩
+              step with mod5_nibble_spec b (by rw [hB]; split <;> scalar_tac) as ⟨r, hr⟩
               have h' : eta.val = 2 := by scalar_tac
               simpa [h'] using hr
             · rename_i h

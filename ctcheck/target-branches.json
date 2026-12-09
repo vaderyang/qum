@@ -1,19 +1,19 @@
 {
   "x86_64": {
     "qum::chacha::aead_open": [
-      {"sha256": "d9fceb6f29f42f493c4a79835580c52d25c9cdc9c3139537bce04dde6cd52de4", "public": {"Public input length is at least 16 bytes": "0x1a:jb", "Released equality bit after the full 16-byte XOR and OR fold": "0x92:je"}}
+      {"sha256": "3443794b8a167e16a77bdb391f0eb3853d4ac2c3b4465f826ef904eff1f6ac65", "public": {"Public input length is at least 16 bytes": "0x1a:jb", "Released equality bit after the full 16-byte XOR and OR fold": "0x92:je"}}
     ],
     "qum::chacha::open_masked": [
-      {"sha256": "a19f9993b1ed72ba569a96e5cfd7c40e83907775dadbc5661bc792029fd29189", "public": {"Public sealed input has at least 16 tag bytes": "0x1a:jb"}}
+      {"sha256": "01aef36807c3311febdff4d9a529f7ffd874d2a6ed642e5dea0e5aa0a7757b3a", "public": {"Public sealed input has at least 16 tag bytes": "0x1a:jb"}}
     ],
     "qum::chacha::tag": [
-      {"sha256": "4338b1c546948a2eb5e0115f4fddd202405036466d1a2a292ba93bf8924aa460", "public": {"Public OnceLock state and CPU feature dispatch": "0x3d:jne 0x54:je 0x5d:jne 0xe9:jne", "Public AAD and ciphertext length, padding and slice bounds": "0x187:je 0x1af:cmovaeq 0x1b9:jb 0x1c2:ja 0x315:jb 0x326:jne 0x33b:je 0x35f:cmovaeq 0x369:jb 0x372:ja 0x4c8:jb"}}
+      {"sha256": "b4249ae65e7e3092e93d16fb4c13bc20f202174b1a5f1e996cf30572d2c20471", "public": {"Public OnceLock state and CPU feature dispatch": "0x3d:jne 0x54:je 0x5d:jne 0xe9:jne", "Public AAD and ciphertext length, padding and slice bounds": "0x187:je 0x1af:cmovaeq 0x1b9:jb 0x1c2:ja 0x315:jb 0x326:jne 0x33b:je 0x35f:cmovaeq 0x369:jb 0x372:ja 0x4c8:jb"}}
     ],
     "qum::envelope::scan": [
-      {"sha256": "58f35fcf656a6802b1944cb5eb977b340605163a483aeafea97ee7f88c7fe5bd", "public": {"Public stanza count and scan index": "0x33:je 0x75:jne"}}
+      {"sha256": "9d4d771a932be75777c37a5adc864bcae220343cdfae9fe4639c70506ea33213", "public": {"Public stanza count and scan index": "0x33:je 0x75:jne"}}
     ],
     "qum::envelope::scan_stanza": [
-      {"sha256": "2d477be47c3c2e20646b6eedc3f9a75bcef6b8564e83c087d4c2518ba994fd23", "public": {"Public stanza index is within the descriptor array": "0x11:jae", "Public key algorithm matches the stanza algorithm": "0x2d:jne", "Public KEM ciphertext and wrap slice bounds": "0x44:jb 0x49:ja 0x52:ja"}}
+      {"sha256": "5fda2fa10470c34906e88c73336d4543cdf592b9b58bf7891228d376b81d6013", "public": {"Public stanza index is within the descriptor array": "0x11:jae", "Public key algorithm matches the stanza algorithm": "0x2d:jne", "Public KEM ciphertext and wrap slice bounds": "0x44:jb 0x49:ja 0x52:ja"}}
     ],
     "qum::envelope::select_key": [
       {"sha256": "123325e4890b06186e89f248015cbd09d12aaffe612a3919ae1a3d3c7360fb21", "public": {}}
@@ -26,7 +26,7 @@
       {"sha256": "ed4bcfdeb5895d04a41e8129e0115c770ff37ff48b11fceee4b4207f56474177", "public": {"Public fixed row width and vector or scalar loop bound": "0x8f:jne"}}
     ],
     "qum::frodokem::decaps_internal": [
-      {"sha256": "2d461d9cb076946f3e317492522b7906c11287dacde0957d131d4d622e498ea3", "public": {"Public key and ciphertext lengths, and fixed wipe bounds": "0x11:jne 0x402:jne 0x472:jne 0x4e2:jne 0x552:jne 0x5c2:jne 0x632:jne 0x6a2:jne 0x712:jne"}}
+      {"sha256": "908273e0eafa2b41e00f8de04aa1156e217f48b5d0519cc5713f97e8e0a8d7fc", "public": {"Public key and ciphertext lengths, and fixed wipe bounds": "0x11:jne 0x402:jne 0x472:jne 0x4e2:jne 0x552:jne 0x5c2:jne 0x632:jne 0x6a2:jne 0x712:jne"}}
     ],
     "qum::frodokem::decode": [
       {"sha256": "5e1e589daeb23257efa4076aae89fc4002204c623caeaef94f9b23d80f5ed93f", "public": {}}
@@ -35,37 +35,37 @@
       {"sha256": "4e0b0a8ff06f102403994b86efb66ec8dfd69c48ce76b1e2c83ec7eedce635c2", "public": {"Public fixed product width": "0x68:jne"}}
     ],
     "qum::frodokem::encaps_internal": [
-      {"sha256": "02a9435eef94e8949e1b958370a1545e857914a2529235023efabf9e867c9219", "public": {"Public key and ciphertext buffer lengths, and fixed wipe bounds": "0x11:jne 0x182:jne 0x1f2:jne 0x262:jne 0x2d2:jne 0x342:jne 0x3b2:jne 0x422:jne 0x492:jne"}}
+      {"sha256": "d8b429fbe4821e18016739c89d8f9e1fcb2c021d16ab91a8d10e48e9a4de9fdd", "public": {"Public key and ciphertext buffer lengths, and fixed wipe bounds": "0x11:jne 0x182:jne 0x1f2:jne 0x262:jne 0x2d2:jne 0x342:jne 0x3b2:jne 0x422:jne 0x492:jne"}}
     ],
     "qum::frodokem::generate_row": [
-      {"sha256": "0fd82e7f91dbe15ea55071ba5a301dd01edae4d1a5e5b21016f0b354275993b6", "public": {}}
+      {"sha256": "a52c69b515fd6aa99eb0c4aa61dd70dbe0fdbd1bf1d9198d47a1269660cd9e73", "public": {}}
     ],
     "qum::frodokem::keygen_internal": [
-      {"sha256": "b02fad2f26a9260dd44c586771ff27851a713addae4c11e42cba58a322901278", "public": {"Public output lengths, hash framing and fixed wipe bounds": "0x11:jne 0x2e9:jne 0x352:jne 0x3c2:jne 0x432:jne 0x4a2:jne 0x512:jne 0x582:jne 0x5f2:jne 0x662:jne 0x6d2:jne 0x742:jne 0x7b2:jne 0x822:jne 0x892:jne 0x902:jne 0x972:jne"}}
+      {"sha256": "0d5f6f19f8711790d3fcacd1ee75132f8aed55906387feeed70c3f8f4159e67c", "public": {"Public output lengths, hash framing and fixed wipe bounds": "0x11:jne 0x2e9:jne 0x352:jne 0x3c2:jne 0x432:jne 0x4a2:jne 0x512:jne 0x582:jne 0x5f2:jne 0x662:jne 0x6d2:jne 0x742:jne 0x7b2:jne 0x822:jne 0x892:jne 0x902:jne 0x972:jne"}}
     ],
     "qum::frodokem::pack": [
       {"sha256": "e06ffcd4cf03428c961038d43e1c57a0546995379645027a1735a7048686dda1", "public": {}},
       {"sha256": "870b01449ae8755cacd46b40ef4b2b29cba6969e02709d6c28564b6660a87463", "public": {}},
-      {"sha256": "ed3f01fc9e10e859106f4f8e1e4234d99025f6ff4c6b23f7ac5d25d0d0f3efaa", "public": {"Public coefficient and row counters and fixed widths": "0x72:jne 0xf0:jne 0x170:jne 0x1f0:jne 0x270:jne 0x2f0:jne 0x370:jne 0x3f0:jne"}}
+      {"sha256": "2d1db6c17e91c16d7ed54da0e1866f590abb87f267eed9283abf9993130fce4e", "public": {"Public coefficient and row counters and fixed widths": "0x72:jne 0xf0:jne 0x170:jne 0x1f0:jne 0x270:jne 0x2f0:jne 0x370:jne 0x3f0:jne"}}
     ],
     "qum::frodokem::product_as": [
-      {"sha256": "c733f1c3c8060b92192538fe16e8449905a90c42c4bafb1fe2c17950526aa1ec", "public": {"Public generated row counter": "0x1fb:jne"}}
+      {"sha256": "2170c2987d377b13e88b4723ae2f5bf5e771c0722ed67c8aeea5175a15689919", "public": {"Public generated row counter": "0x1fb:jne"}}
     ],
     "qum::frodokem::product_sa": [
-      {"sha256": "b249d8e420940ad139d45ed3c9efee76007f34f5c6e2f0a2a9fd6a99dec66a3d", "public": {"Public generated row counter": "0x103:jne"}}
+      {"sha256": "c0bb9975743f8faf30f981807612fb996c6847affa0d2535a0788f8bc9dbfebd", "public": {"Public generated row counter": "0x103:jne"}}
     ],
     "qum::frodokem::product_sb": [
-      {"sha256": "3f1e2802d8041df7b95dc8e467d58ccb454fc6091b193b01f9d284542a454452", "public": {"Public packed public-key row counter": "0xe7:jne"}}
+      {"sha256": "bc2d20310a7a0e30d84026bfffcd2462e427bf8ad3c6ae171bf6205c0c27eec7", "public": {"Public packed public-key row counter": "0xe7:jne"}}
     ],
     "qum::frodokem::recover_product": [
-      {"sha256": "c45c1353c08bc13632224d885ddaf3d38f696973b83682ed0049d44d3fa1f9f3", "public": {"Public ciphertext and expanded-key row bounds, and fixed wipe bounds": "0x221:jne 0x271:jne 0x2da:jne 0x33a:jne 0x39a:jne 0x3fa:jne 0x45a:jne 0x4ba:jne 0x51a:jne"}}
+      {"sha256": "aff69c4a423e5491877d866b6fde7ab814e9c1452bd2bd290d59c9bb5ede0792", "public": {"Public ciphertext and expanded-key row bounds, and fixed wipe bounds": "0x221:jne 0x271:jne 0x2da:jne 0x33a:jne 0x39a:jne 0x3fa:jne 0x45a:jne 0x4ba:jne 0x51a:jne"}}
     ],
     "qum::frodokem::reencrypt": [
-      {"sha256": "7766572c04a92bddbfd47fdf078bd35ea1f4926b015e6f33af402c9b5f249801", "public": {"Public fixed-length expansion, matrix and wipe bounds": "0x369:jne 0x3d2:jne 0x442:jne 0x4b2:jne 0x522:jne 0x592:jne 0x602:jne 0x672:jne"}}
+      {"sha256": "b6321aafd1e88e874ad70c95a0fc5b4101b1982e47332752ac66114fe2fe5c0d", "public": {"Public fixed-length expansion, matrix and wipe bounds": "0x369:jne 0x3d2:jne 0x442:jne 0x4b2:jne 0x522:jne 0x592:jne 0x602:jne 0x672:jne"}}
     ],
     "qum::frodokem::sample_matrix": [
-      {"sha256": "9bee8027610e6fb6a7e9c3a0a3a32b2e86315566772ee9c307f9cf39d6cfd25b", "public": {"Public row counters, SHAKE block cursor, refill and slice bounds": "0x48:je 0x55:jne 0x9e:jne 0xc7:ja 0xcd:jne 0xf7:je 0x125:je 0x12e:jne 0x17e:jne 0x1a7:je 0x1d9:je 0x1e2:jne 0x22e:jne 0x257:je 0x289:je 0x292:jne 0x2de:jne 0x307:je 0x339:je 0x342:jne 0x38e:jne 0x3b7:je 0x3e9:je 0x3f2:jne 0x43e:jne 0x467:je 0x499:je 0x4a2:jne 0x4ee:jne 0x517:je 0x549:je 0x552:jne 0x59e:jne"}},
-      {"sha256": "07f6c7d1e7004fc9d097fec833aecb772b9bd673e75d2648db7559ef454913ef", "public": {"Public row counters, SHAKE block cursor, refill and slice bounds": "0x27:je 0x52:je 0x5f:jne 0xae:jne 0xd7:ja 0xdd:je 0x113:je 0x11c:jne 0x17e:jne 0x1ba:je 0x1c3:jne 0x21e:jne 0x25b:je 0x264:jne 0x2be:jne 0x2fa:je 0x303:jne 0x35e:jne 0x39b:je 0x3a4:jne 0x3fe:jne 0x43a:je 0x443:jne 0x49e:jne 0x4da:jne 0x52e:jne"}}
+      {"sha256": "77e7cfdcf20aea7ecb2376773c558907644860d1163f14d32b1d43edd10c2fc7", "public": {"Public row counters, SHAKE block cursor, refill and slice bounds": "0x48:je 0x55:jne 0x9e:jne 0xc7:ja 0xcd:jne 0xf7:je 0x125:je 0x12e:jne 0x17e:jne 0x1a7:je 0x1d9:je 0x1e2:jne 0x22e:jne 0x257:je 0x289:je 0x292:jne 0x2de:jne 0x307:je 0x339:je 0x342:jne 0x38e:jne 0x3b7:je 0x3e9:je 0x3f2:jne 0x43e:jne 0x467:je 0x499:je 0x4a2:jne 0x4ee:jne 0x517:je 0x549:je 0x552:jne 0x59e:jne"}},
+      {"sha256": "0a89c7af84807fc7fd651629975c5647e2a7759ff14e36233530097e32ff18ec", "public": {"Public row counters, SHAKE block cursor, refill and slice bounds": "0x27:je 0x52:je 0x5f:jne 0xae:jne 0xd7:ja 0xdd:je 0x113:je 0x11c:jne 0x17e:jne 0x1ba:je 0x1c3:jne 0x21e:jne 0x25b:je 0x264:jne 0x2be:jne 0x2fa:je 0x303:jne 0x35e:jne 0x39b:je 0x3a4:jne 0x3fe:jne 0x43a:je 0x443:jne 0x49e:jne 0x4da:jne 0x52e:jne"}}
     ],
     "qum::frodokem::sample_word": [
       {"sha256": "b1b97f2d74a987a9c5098e61dbc9a0bdd3f3e17e5295b959b77325271aa20bdd", "public": {}}
@@ -76,120 +76,120 @@
     "qum::frodokem::unpack_row": [
       {"sha256": "d56b8d8a2ead440ddd14841891078aa40fea032d363265f84dee5bf1b0d26ec0", "public": {"Public row and slice bounds, fixed widths and vectorization checks": "0xdc:jne"}},
       {"sha256": "405e73e0eb8a41963285a0d4107ae0f315604f5910dc0a03bda7592648a0a7d9", "public": {}},
-      {"sha256": "f16ea0ed30b2ca471d0a72286a7a8e2a018fff1193e22c6f484d8d5dff43e965", "public": {"Public row and slice bounds, fixed widths and vectorization checks": "0x17:cmovbq 0x2c:cmovaq 0x39:cmovbq 0x41:jbe 0x54:cmovbq 0x69:cmovneq 0x165:jne 0x183:jae 0x18c:jae 0x1a0:jne"}}
+      {"sha256": "a39c3cd055cabcdacab381da6f45862ecbfa86fc08d34c45109d90657ba658a0", "public": {"Public row and slice bounds, fixed widths and vectorization checks": "0x17:cmovbq 0x2c:cmovaq 0x39:cmovbq 0x41:jbe 0x54:cmovbq 0x69:cmovneq 0x165:jne 0x183:jae 0x18c:jae 0x1a0:jne"}}
     ],
     "qum::implicit_rejection::ct_select": [
       {"sha256": "0fcf4c484f889025c9bcb57ffd734fe02408890bbc7dcf343ae2f9b93e89b6e2", "public": {"Public ciphertext scan and key selection bounds": "0x41:je"}},
       {"sha256": "c1c4a333856148a2054aeda9b1dee8a95e2c7744a7131071497db54490e89fa4", "public": {"Public ciphertext scan and key selection bounds": "0x6d:jne"}}
     ],
     "qum::keys::_$LT$impl$u20$qum..keys..wire..SecretKey$GT$::unlock": [
-      {"sha256": "3208e032e2cdaf28173c994afe316e0d53cdad471abd1857a0e0f277dac9d288", "public": {"Public QSK framing result and authenticated header slice bounds": "0x30:jne 0x6c:jbe 0xb8:jbe", "Public passphrase length": "0x62:jae", "KDF status from public parameters and allocation": "0x9e:je", "AAD allocation and cleanup": "0xe8:je 0x26e:je 0x2d4:je", "Released full-tag verdict returned by aead_open": "0x181:jno", "Authenticated seed buffer length, capacity and wipe counters": "0x1f8:je 0x204:je 0x219:jne 0x21f:jb 0x256:jne"}}
+      {"sha256": "e2d1dc6c8e9539c87c1707c4e5839b2379b72b1e9085e2e01764bc50fe7ce3c3", "public": {"Public QSK framing result and authenticated header slice bounds": "0x30:jne 0x6c:jbe 0xb8:jbe", "Public passphrase length": "0x62:jae", "KDF status from public parameters and allocation": "0x9e:je", "AAD allocation and cleanup": "0xe8:je 0x26e:je 0x2d4:je", "Released full-tag verdict returned by aead_open": "0x181:jno", "Authenticated seed buffer length, capacity and wipe counters": "0x1f8:je 0x204:je 0x219:jne 0x21f:jb 0x256:jne"}}
     ],
     "qum::keys::wire::SecretKey::from_seed": [
-      {"sha256": "d428a79c01606755eab0c4985e31dc3621843de47f72e1880739b644cff680ea", "public": {"Public algorithm, seed and buffer widths, allocation and copy or wipe schedules. Primitive expansion status includes the existing ML-DSA sampling outcome": "0x44:ja 0x5e:jne 0x114:je 0x18b:je 0x1c3:jne 0x1f7:je 0x20f:jne 0x21f:jne 0x243:jne 0x265:jne 0x2e0:je 0x2fc:je 0x307:jne 0x37c:je 0x38e:je 0x394:jne 0x3c2:je 0x3d2:je 0x3e9:jb 0x451:jne 0x459:jne 0x4d3:jne 0x535:je 0x545:je 0x555:jne 0x565:jb 0x597:jne 0x5e8:je 0x68e:je 0x6b8:je 0x6c9:jne 0x6cf:jb 0x706:jne 0x8f0:je 0x96b:je"}}
+      {"sha256": "a71d80a55c4327523bb3fe588c496e305ee59f841e430c874ffd74ce184de2de", "public": {"Public algorithm, seed and buffer widths, allocation and copy or wipe schedules. Primitive expansion status includes the existing ML-DSA sampling outcome": "0x44:ja 0x5e:jne 0x114:je 0x18b:je 0x1c3:jne 0x1f7:je 0x20f:jne 0x21f:jne 0x243:jne 0x265:jne 0x2e0:je 0x2fc:je 0x307:jne 0x37c:je 0x38e:je 0x394:jne 0x3c2:je 0x3d2:je 0x3e9:jb 0x451:jne 0x459:jne 0x4d3:jne 0x535:je 0x545:je 0x555:jne 0x565:jb 0x597:jne 0x5e8:je 0x68e:je 0x6b8:je 0x6c9:jne 0x6cf:jb 0x706:jne 0x8f0:je 0x96b:je"}}
     ],
     "qum::keys::wire::SecretKey::generate": [
-      {"sha256": "af335dbc42f32de858e86515c7ed06fbeadb695e376ff12dff3ddc73a522c01f", "public": {"Public algorithm, OS random-source status, byte counts and seed width": "0x4f:je 0x55:je 0x73:je 0x83:jle 0x88:jb 0x94:jne 0x9b:je 0xb8:jne 0xca:je 0xf7:jae"}}
+      {"sha256": "ef2c847c07f04b15d2be6ac17f8006f8af7267355564bea390bfb7da3e0c8c0f", "public": {"Public algorithm, OS random-source status, byte counts and seed width": "0x4f:je 0x55:je 0x73:je 0x83:jle 0x88:jb 0x94:jne 0x9b:je 0xb8:jne 0xca:je 0xf7:jae"}}
     ],
     "qum::kpke::compress_poly": [
-      {"sha256": "8b9c590ec90b1b8c3564ec6cfc5ed8ecc008e9b3646192d6b8ae49563559e0ce", "public": {"Loop over 256 coefficients": "0x10b:jne"}},
+      {"sha256": "c0a36cfeb2345f8ed314183d9918087384af2950dc485c4bbfa42224505810e0", "public": {"Loop over 256 coefficients": "0x10b:jne"}},
       {"sha256": "a5c12f6f14330d19808d3abd302545f8414ac9aaa5b5ad135766d1c362b42ae6", "public": {"Loop over 256 coefficients": "0x15c:jne"}},
-      {"sha256": "d216a6db9f1cbbfd40293ea7c993dd2ea405abfe73f21d2400d0c1bb9ab6db4b", "public": {"Loop over 256 coefficients": "0x10b:jne"}},
       {"sha256": "a1c6974015b245b164d45c037a1b4714ef7bd4b5aeb27439caeb2a5facb7eccf", "public": {"Loop over 256 coefficients": "0x10b:jne"}},
-      {"sha256": "987d2c528d9a10b78ccca4c5a51039f824263289bc9423ae504c6d43d4f7b120", "public": {"Loop over 256 coefficients": "0x10b:jne"}}
+      {"sha256": "987d2c528d9a10b78ccca4c5a51039f824263289bc9423ae504c6d43d4f7b120", "public": {"Loop over 256 coefficients": "0x10b:jne"}},
+      {"sha256": "fb1c5fb79cf298beb6738a4e9c07b61e4e11cf42dd43d2494dae31964e1883f6", "public": {"Loop over 256 coefficients": "0x10b:jne"}}
     ],
     "qum::mldsa::arith::ntt": [
-      {"sha256": "a0416cf0f5595607a00ee88e6aa7ea1b19958a4c68a388da3e866701703f39a3", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0x6b:ja 0x97:ja 0x153:jne 0x17a:jb 0x188:jne"}}
+      {"sha256": "23aecf0c4f7679afee8bdcae1c610570b768c6aa0d2115c96836c3b0d2e345f0", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0x6b:ja 0x97:ja 0x153:jne 0x17a:jb 0x188:jne"}}
     ],
     "qum::mldsa::arith::ntt_inv": [
-      {"sha256": "23c68055166c7af97a3e5c30720152e8ff24e7daccbc937568ceca5d5f29880c", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0x39:ja 0x67:je 0x78:jae 0x135:jb 0x145:jb 0x155:jb 0x1e5:jne"}}
+      {"sha256": "a63e2508d01852b0e7a601ba418359658547452e1fff00d1a08a0575d683bfec", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0x39:ja 0x67:je 0x78:jae 0x135:jb 0x145:jb 0x155:jb 0x1e5:jne"}}
     ],
     "qum::mldsa::matrix_product_row": [
-      {"sha256": "0b79eba9241573dfe1ed7f89180098a1306edbcd17f97ed7013f7cdd11215d3d", "public": {"Public column count, coefficient index and matrix row bounds": "0x27:je 0x44:je 0xf0:jne 0x10a:jne"}}
+      {"sha256": "e1c6ea1c4e4eae34220cd36c29bc2c72bc9636993a2e28c5db5dd694437753a3", "public": {"Public column count, coefficient index and matrix row bounds": "0x27:je 0x44:je 0xf0:jne 0x10a:jne"}}
     ],
     "qum::mldsa::sampling::sample_in_ball": [
-      {"sha256": "755f540f27276a197079f6997a074a0cf76e4d86b01afe0784c51a203d5d64c4", "public": {"Public tau, XOF scan index, coefficient scan index and their bounds checks": "0x9b:je 0x15e:jne 0x16e:je 0x195:je 0x1b3:je 0x1de:jne 0x20b:jae 0x22f:jne"}}
+      {"sha256": "eb0a1f9606e95d015e73bde04788d7d81f9135546250331b9f96aa774d03a515", "public": {"Public tau, XOF scan index, coefficient scan index and their bounds checks": "0x9b:je 0x15e:jne 0x16e:je 0x195:je 0x1b3:je 0x1de:jne 0x20b:jae 0x22f:jne"}}
     ],
     "qum::ntt::multiply_ntts_dispatched": [
-      {"sha256": "a5129ab1e2d12be78d98841056388e1ac1e236062bbf354bb25253c8b3d7d117", "public": {"Public OnceLock state and CPU feature dispatch": "0x16:jne 0x21:je 0x29:jne 0x60:jne", "Generic loop over 128 coefficient pairs": "0x131:jne"}}
+      {"sha256": "92a2fcc4b46c5e27b2dd2099cb30da05c7702f2242ffeb236f421d67ecb30b67", "public": {"Public OnceLock state and CPU feature dispatch": "0x16:jne 0x21:je 0x29:jne 0x60:jne", "Generic loop over 128 coefficient pairs": "0x131:jne"}}
     ],
     "qum::ntt::ntt": [
-      {"sha256": "b7aef31f7c9a190d2a042d48ec8da628f2f04262947515f213f76bc6b7cd6244", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0xb4:cmovaeq 0xc8:cmovbq 0xdc:cmovaq 0xeb:cmovbq 0x113:cmovaeq 0x126:cmovbq 0x134:cmovaq 0x147:cmovaeq 0x14e:cmovbq 0x155:cmovaeq 0x15d:ja 0x176:jbe 0x19f:jae 0x1b2:jb 0x1c8:cmoveq 0x5de:jne 0x5f7:je 0x608:jae 0x67f:jb 0x6d0:jb 0x6e3:ja"}}
+      {"sha256": "4fcc93e3c6414d48014c7f06d0c41700f07f21b7b7df1cebee44cb55f60545a1", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0xb4:cmovaeq 0xc8:cmovbq 0xdc:cmovaq 0xeb:cmovbq 0x113:cmovaeq 0x126:cmovbq 0x134:cmovaq 0x147:cmovaeq 0x14e:cmovbq 0x155:cmovaeq 0x15d:ja 0x176:jbe 0x19f:jae 0x1b2:jb 0x1c8:cmoveq 0x5de:jne 0x5f7:je 0x608:jae 0x67f:jb 0x6d0:jb 0x6e3:ja"}}
     ],
     "qum::ntt::ntt_inv": [
-      {"sha256": "73ac245e0a80de86f81e5215fb3867446ba0b1f298f3dbdbbfe32765a5eb64eb", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0x9c:cmovaeq 0xb0:cmovbq 0xc4:cmovaq 0xd3:cmovbq 0xfd:cmovaeq 0x110:cmovbq 0x11e:cmovaq 0x12b:cmovaeq 0x132:cmovbq 0x139:cmovaeq 0x146:ja 0x15f:jbe 0x189:jae 0x19c:jb 0x1b1:cmoveq 0x5e8:jne 0x606:je 0x617:jae 0x68d:jb 0x6df:jb 0x6ee:jb 0x87b:jne"}}
+      {"sha256": "3ddc6723a8ed7944eaf8161d0c73f3bba7d25e54863b92daf3e5396972da5319", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0x9c:cmovaeq 0xb0:cmovbq 0xc4:cmovaq 0xd3:cmovbq 0xfd:cmovaeq 0x110:cmovbq 0x11e:cmovaq 0x12b:cmovaeq 0x132:cmovbq 0x139:cmovaeq 0x146:ja 0x15f:jbe 0x189:jae 0x19c:jb 0x1b1:cmoveq 0x5e8:jne 0x606:je 0x617:jae 0x68d:jb 0x6df:jb 0x6ee:jb 0x87b:jne"}}
     ],
     "qum::poly1305::load": [
-      {"sha256": "a6e3d1059a7b64ad37331934802b3bc479ed89b39f224f366348663e2e16ae3b", "public": {"Public input length, block counter, padded-tail length and slice bounds": "0x8:jne 0x2b:je 0x3b:je 0x4d:je 0x5f:je 0x71:je 0x83:je 0x95:je 0xa3:je 0xb1:je 0xbf:je 0xcd:je 0xdb:je 0xe9:je 0xf7:je 0x105:je 0x113:jne"}}
+      {"sha256": "db38f87783b03c53af7d8fc0ad704e68a38f901ed20adcbba79cbde4c31fa096", "public": {"Public input length, block counter, padded-tail length and slice bounds": "0x8:jne 0x2b:je 0x3b:je 0x4d:je 0x5f:je 0x71:je 0x83:je 0x95:je 0xa3:je 0xb1:je 0xbf:je 0xcd:je 0xdb:je 0xe9:je 0xf7:je 0x105:je 0x113:jne"}}
     ],
     "qum::simd::x86::avx2": [
-      {"sha256": "46ea350b54b441c8f248a9183cd82e44914b52081310d1e3629ff06a550fcbbe", "public": {"Public AAD and ciphertext lengths, padded block loops and slice bounds": "0xc3:je 0xef:cmovaeq 0xf9:jb 0x102:ja 0x244:jb 0x252:jne 0x269:je 0x28f:cmovaeq 0x299:jb 0x2a2:ja 0x3e9:jb"}},
-      {"sha256": "01a24d7c50a1d510d9e051804a74217f5a5400d60605e0865ab5548a035a4493", "public": {"Vector loop over fixed NTT coefficient pairs": "0x3cd:jne"}},
-      {"sha256": "b5f4daa4a92c91e60bdf122e314ad72f53d50139338169ca8054d86211565a41", "public": {"ChaCha allocation, length and slice bounds, and fixed round and lane counters": "0x1c:jns 0x6c:je 0xa0:ja 0xa9:je 0x15a:ja 0xc07:jne 0x1079:jne 0x108f:jb 0x1c1d:jne 0x1c9d:cmovaeq 0x1ca7:jb 0x1cb0:ja 0x1cc3:jae 0x1cd4:cmovaeq 0x1ce5:cmoveq 0x1d10:jne 0x1d24:je 0x1d3d:jne 0x1d4e:ja 0x1d8a:jb 0x1e34:je"}}
+      {"sha256": "fef10a288232b0158088f3c972cf23590dacee6b75f4659cacb0ac2245e423bc", "public": {"Public AAD and ciphertext lengths, padded block loops and slice bounds": "0xc3:je 0xef:cmovaeq 0xf9:jb 0x102:ja 0x244:jb 0x252:jne 0x269:je 0x28f:cmovaeq 0x299:jb 0x2a2:ja 0x3e9:jb"}},
+      {"sha256": "8b62681ea00b6589c21cf3411c050f08974eb901bd1ed87e54de9f8aadeba6ed", "public": {"Vector loop over fixed NTT coefficient pairs": "0x3cd:jne"}},
+      {"sha256": "9301fd56a3c8ea288bea0e44f1b73fc693f9c11b4e0be9e1be33858c0e35f73e", "public": {"ChaCha allocation, length and slice bounds, and fixed round and lane counters": "0x1c:jns 0x6c:je 0xa0:ja 0xa9:je 0x15a:ja 0xc07:jne 0x1079:jne 0x108f:jb 0x1c1d:jne 0x1c9d:cmovaeq 0x1ca7:jb 0x1cb0:ja 0x1cc3:jae 0x1cd4:cmovaeq 0x1ce5:cmoveq 0x1d10:jne 0x1d24:je 0x1d3d:jne 0x1d4e:ja 0x1d8a:jb 0x1e34:je"}}
     ],
     "qum::simd::x86::avx512": [
-      {"sha256": "d2b06af61a03b8d4d94336e23386624ec06853fc719dd0bc84a86853d8f13137", "public": {"Vector loop over fixed NTT coefficient pairs": "0x270:jne"}},
-      {"sha256": "46ea350b54b441c8f248a9183cd82e44914b52081310d1e3629ff06a550fcbbe", "public": {"Public AAD and ciphertext lengths, padded block loops and slice bounds": "0xc3:je 0xef:cmovaeq 0xf9:jb 0x102:ja 0x244:jb 0x252:jne 0x269:je 0x28f:cmovaeq 0x299:jb 0x2a2:ja 0x3e9:jb"}},
-      {"sha256": "981dffd5af33b40066c71edb578a8ae91b5caa0799a61d63026565ad6667834c", "public": {"ChaCha allocation, length and slice bounds, and fixed round and lane counters": "0x23:jns 0x7c:je 0xae:ja 0xb7:je 0x24d:ja 0x643:jne 0x7be:jne 0x7d4:jb 0x135f:jne 0x13d8:cmovaeq 0x13e2:jb 0x13eb:ja 0x1401:jae 0x1434:je 0x144c:jne 0x145e:ja 0x1490:jb 0x153c:je"}}
+      {"sha256": "2b016547155a4ee5db2f05fc5cda128d8e363f7facd6b8293bbca64f44c2590e", "public": {"Vector loop over fixed NTT coefficient pairs": "0x270:jne"}},
+      {"sha256": "fef10a288232b0158088f3c972cf23590dacee6b75f4659cacb0ac2245e423bc", "public": {"Public AAD and ciphertext lengths, padded block loops and slice bounds": "0xc3:je 0xef:cmovaeq 0xf9:jb 0x102:ja 0x244:jb 0x252:jne 0x269:je 0x28f:cmovaeq 0x299:jb 0x2a2:ja 0x3e9:jb"}},
+      {"sha256": "70bcf40b08fef88c9db27ef9e1f65b164866ffef7876d7de065cc8e768239f51", "public": {"ChaCha allocation, length and slice bounds, and fixed round and lane counters": "0x23:jns 0x7c:je 0xae:ja 0xb7:je 0x24d:ja 0x643:jne 0x7be:jne 0x7d4:jb 0x135f:jne 0x13d8:cmovaeq 0x13e2:jb 0x13eb:ja 0x1401:jae 0x1434:je 0x144c:jne 0x145e:ja 0x1490:jb 0x153c:je"}}
     ],
     "qum::slhdsa::hash_message": [
-      {"sha256": "111089c12b38df3986f490af965ed59763b9827b99b61c08901756fc6f3c6bc0", "public": {"Public message framing, optional context and fragment lengths": "0x3d:je 0x4b:je 0x51:je 0x70:jne 0x87:jne 0x8c:je 0xa1:cmovbq 0xa9:jae 0xbd:cmovneq 0xe1:jne 0xf4:je 0x10c:jne 0x12c:je 0x132:jae 0x159:jae"}}
+      {"sha256": "14bf22b3057f29d6aee8a895cb4addcff75a7a1ea29b8b418390371f99f4b071", "public": {"Public message framing, optional context and fragment lengths": "0x3d:je 0x4b:je 0x51:je 0x70:jne 0x87:jne 0x8c:je 0xa1:cmovbq 0xa9:jae 0xbd:cmovneq 0xe1:jne 0xf4:je 0x10c:jne 0x12c:je 0x132:jae 0x159:jae"}}
     ],
     "qum::slhdsa::sign_inner": [
-      {"sha256": "22ed9c1eadea0ca6979b8a6627aa0f98cd7a2cd390c0ad2f33ccdb2bef05a1d6", "public": {"Public parameter set, optional fields, buffer lengths and copy bounds": "0x30:jne 0x7a:jne 0x89:jne 0xbf:jne 0xce:jne 0x10c:jne 0x11b:jne 0x159:jne 0x168:jne 0x198:jne 0x1a7:jne 0x1e4:jne 0x1f3:je 0x1fc:jne 0x282:ja 0x2c2:je 0x31b:cmovbq 0x326:jae 0x339:cmovneq 0x362:jne 0x373:je 0x389:jne 0x418:jae 0x42c:jb"}}
+      {"sha256": "f7ac862c214003b37585868ac2750eac4df667054d2b5639b1f24909b6ee9f3d", "public": {"Public parameter set, optional fields, buffer lengths and copy bounds": "0x30:jne 0x7a:jne 0x89:jne 0xbf:jne 0xce:jne 0x10c:jne 0x11b:jne 0x159:jne 0x168:jne 0x198:jne 0x1a7:jne 0x1e4:jne 0x1f3:je 0x1fc:jne 0x282:ja 0x2c2:je 0x31b:cmovbq 0x326:jae 0x339:cmovneq 0x362:jne 0x373:je 0x389:jne 0x418:jae 0x42c:jb"}}
     ],
     "qum::slhdsa::sign_with_randomness": [
-      {"sha256": "257ba1ed4afed677685f7c6f1876c240e008eab27cfb634c1c3251bbcb2e6ffb", "public": {}}
+      {"sha256": "4942eb322b24f36f3aeffe8faf34bfd4b0f262637a5d1810792dc02ad0e0bb21", "public": {}}
     ],
     "qum::slhdsa::slh_keygen_internal": [
-      {"sha256": "b3b8b044740d767cc2d9617a94a23b43e7c6d09662400d7989560cec8a4249f5", "public": {"Public parameter set, exact seed and output lengths and copy bounds": "0x37:jne 0x40:jne 0x49:jne 0x74:je 0x10a:cmovbq 0x112:jae 0x133:cmovneq 0x15a:jne 0x173:je 0x189:jne 0x194:cmovbq 0x19f:cmovaeq 0x1a7:jb 0x1b9:cmovneq 0x1e2:jne 0x1f7:jae 0x20d:jne 0x216:cmovbq 0x21e:jae 0x234:cmovneq 0x25d:jne 0x263:je 0x278:jne 0x283:cmovbq 0x28a:cmovaeq 0x292:jb 0x2a2:cmovneq 0x2cf:jne 0x2e7:jae 0x2fc:jne 0x306:cmovbq 0x311:cmovaeq 0x319:jb 0x328:cmovneq 0x350:jne 0x367:jae 0x377:jne"}}
+      {"sha256": "94e8c1002768c605f6ca3bbd79676dd6c61d52b9214a567e49d94a939b83c41f", "public": {"Public parameter set, exact seed and output lengths and copy bounds": "0x37:jne 0x40:jne 0x49:jne 0x74:je 0x10a:cmovbq 0x112:jae 0x133:cmovneq 0x15a:jne 0x173:je 0x189:jne 0x194:cmovbq 0x19f:cmovaeq 0x1a7:jb 0x1b9:cmovneq 0x1e2:jne 0x1f7:jae 0x20d:jne 0x216:cmovbq 0x21e:jae 0x234:cmovneq 0x25d:jne 0x263:je 0x278:jne 0x283:cmovbq 0x28a:cmovaeq 0x292:jb 0x2a2:cmovneq 0x2cf:jne 0x2e7:jae 0x2fc:jne 0x306:cmovbq 0x311:cmovaeq 0x319:jb 0x328:cmovneq 0x350:jne 0x367:jae 0x377:jne"}}
     ],
     "qum::slhdsa::tree::chain": [
-      {"sha256": "f2ed0d8b0ba66bc0cb5d72f9eefd20eba306e89f35b1d55faf36ac008caa13d6", "public": {"Public 15-step counter, byte count and slice bounds": "0xfe:je 0x111:cmovbq 0x123:cmovneq 0x26f:ja 0x2d8:jne 0x2f4:je 0x32b:jne 0x38d:jne 0x4fb:jne"}}
+      {"sha256": "9013323166e25d8d069bf59a860ffd6d54b2387ec4d9813033e85c383af52bc4", "public": {"Public 15-step counter, byte count and slice bounds": "0xfe:je 0x111:cmovbq 0x123:cmovneq 0x26f:ja 0x2d8:jne 0x2f4:je 0x32b:jne 0x38d:jne 0x4fb:jne"}}
     ],
     "qum::slhdsa::tree::hash_address": [
-      {"sha256": "3cacb2d1edf3f23c1ff4e2aa0a2562c65987f751ed04a4ffb02c10490f0cfe7f", "public": {"Public parameter-set output length and copy bounds": "0x60:jae 0x69:je 0x78:jne 0x12f:jne 0x2ea:je 0x2fc:je 0x30e:je 0x321:je 0x334:je 0x347:je 0x35a:jne 0x37f:jne 0x3bd:jne 0x3de:je 0x41c:jne 0x438:jne 0x4fe:je 0x514:je 0x52a:je 0x540:je 0x556:je 0x56c:je 0x582:je 0x598:je 0x5ae:je 0x5c4:je 0x5da:je 0x5f0:je 0x606:je 0x61c:jne 0x640:jne 0x659:jne 0x66e:je 0x678:jne"}}
+      {"sha256": "558f75c2e8a1a76e9d391217a4e0d37b362edf706ba58bba337c3db4ee4866a2", "public": {"Public parameter-set output length and copy bounds": "0x60:jae 0x69:je 0x78:jne 0x12f:jne 0x2ea:je 0x2fc:je 0x30e:je 0x321:je 0x334:je 0x347:je 0x35a:jne 0x37f:jne 0x3bd:jne 0x3de:je 0x41c:jne 0x438:jne 0x4fe:je 0x514:je 0x52a:je 0x540:je 0x556:je 0x56c:je 0x582:je 0x598:je 0x5ae:je 0x5c4:je 0x5da:je 0x5f0:je 0x606:je 0x61c:jne 0x640:jne 0x659:jne 0x66e:je 0x678:jne"}}
     ],
     "qum::slhdsa::tree::wots_digits": [
-      {"sha256": "c91b2d941a427a62ab3ec3937b7e67c94f06e8445377d5289a7c124a9a445787", "public": {"Public digit counts, bit positions and input bounds": "0x3b:je 0x59:jae 0xc9:jne 0xcf:jae 0xef:jne 0x10d:jne 0x12b:jne 0x146:jne 0x167:jne 0x188:jne 0x1a9:jne 0x21e:jne"}}
+      {"sha256": "78a356e917731dc4b7ef955c617d821f455ea0439f6b4307466e6b281520cfc9", "public": {"Public digit counts, bit positions and input bounds": "0x3b:je 0x59:jae 0xc9:jne 0xcf:jae 0xef:jne 0x10d:jne 0x12b:jne 0x146:jne 0x167:jne 0x188:jne 0x1a9:jne 0x21e:jne"}}
     ],
     "qum::v3::encrypt_bytes": [
-      {"sha256": "854338301fb13346418c2ca3f3e97b0a3b1c392c99bc05ec512cbc3219ccc7be", "public": {"Public recipient count and signer profile, OS RNG status and counts, and public buffer allocation or cleanup after encrypt_using": "0x8c:jo 0xfe:je 0x109:jne 0x12f:je 0x139:je 0x153:je 0x166:jle 0x16b:jb 0x184:jne 0x18f:je 0x1e3:jne 0x1fe:je 0x283:je 0x2b8:jb 0x2c2:je 0x2dc:jne 0x30e:je 0x34c:je"}}
+      {"sha256": "6352f5469139e2194d8b21d3115522317ad72883217b525e3c434a16c509eab4", "public": {"Public recipient count and signer profile, OS RNG status and counts, and public buffer allocation or cleanup after encrypt_using": "0x8c:jo 0xfe:je 0x109:jne 0x12f:je 0x139:je 0x153:je 0x166:jle 0x16b:jb 0x184:jne 0x18f:je 0x1e3:jne 0x1fe:je 0x283:je 0x2b8:jb 0x2c2:je 0x2dc:jne 0x30e:je 0x34c:je"}}
     ],
     "qum::v3::encrypt_bytes_derand_with_composite_hedging": [
-      {"sha256": "3511fc6c07006b007539ef0e7fb7c526287444458e97ee227496a92e5d55704b", "public": {"Public driver outcome, output allocation and cleanup": "0x5f:jne 0x98:je 0xbe:je"}}
+      {"sha256": "0814f7cc4d55d399ae18f5ddabd4f3e26e69fc92d0935c472dd9d5f34b381784", "public": {"Public driver outcome, output allocation and cleanup": "0x5f:jne 0x98:je 0xbe:je"}}
     ],
     "qum::v3::encrypt_using": [
-      {"sha256": "a6c844168df1263371deee4c6985507b46d7e4d558250a69def209995bb419b4", "public": {"Public signer and hedge presence, header and record layout, input and output counts or status, allocation and wipe lengths, and the completed signer result": "0x25:je 0x37:jne 0x48:cmoveq 0x79:jno 0x93:je 0x12b:ja 0x13c:je 0x1e2:je 0x25e:jb 0x27b:cmovbq 0x285:jb 0x294:jb 0x2c0:jne 0x2e7:ja 0x2fe:cmovbq 0x308:jb 0x324:ja 0x34e:je 0x35a:ja 0x36d:cmovaeq 0x377:jb 0x380:jbe 0x3d1:ja 0x3de:ja 0x3ec:jne 0x3f5:je 0x4ba:jbe 0x4eb:ja 0x4f4:je 0x514:je 0x553:jae 0x56d:cmovaeq 0x574:je 0x587:cmovbq 0x593:cmovaeq 0x5a0:jb 0x5af:cmoveq 0x5e1:jne 0x604:ja 0x61e:jne 0x627:jne 0x690:jne 0x6bb:je 0x6e6:jae 0x6fd:cmovaeq 0x704:je 0x717:cmovbq 0x723:cmovaeq 0x730:jb 0x73f:cmoveq 0x781:jne 0x7a4:ja 0x7be:jne 0x7c7:jne 0x830:jne 0x886:je 0x939:jne 0x9fc:je 0xaa9:jne 0xaf6:je 0xba3:jne 0xc7d:jne 0xc82:je 0xca0:je 0xcca:je 0xcf3:je 0xd11:je 0xdc4:je 0xde7:jne 0xe39:je 0xf2e:je"}}
+      {"sha256": "2aa84760bfa6a699c68135fa461d070bd2519639a02ca979907a6fe62f712a19", "public": {"Public signer and hedge presence, header and record layout, input and output counts or status, allocation and wipe lengths, and the completed signer result": "0x25:je 0x37:jne 0x48:cmoveq 0x79:jno 0x93:je 0x12b:ja 0x13c:je 0x1e2:je 0x25e:jb 0x27b:cmovbq 0x285:jb 0x294:jb 0x2c0:jne 0x2e7:ja 0x2fe:cmovbq 0x308:jb 0x324:ja 0x34e:je 0x35a:ja 0x36d:cmovaeq 0x377:jb 0x380:jbe 0x3d1:ja 0x3de:ja 0x3ec:jne 0x3f5:je 0x4ba:jbe 0x4eb:ja 0x4f4:je 0x514:je 0x553:jae 0x56d:cmovaeq 0x574:je 0x587:cmovbq 0x593:cmovaeq 0x5a0:jb 0x5af:cmoveq 0x5e1:jne 0x604:ja 0x61e:jne 0x627:jne 0x690:jne 0x6bb:je 0x6e6:jae 0x6fd:cmovaeq 0x704:je 0x717:cmovbq 0x723:cmovaeq 0x730:jb 0x73f:cmoveq 0x781:jne 0x7a4:ja 0x7be:jne 0x7c7:jne 0x830:jne 0x886:je 0x939:jne 0x9fc:je 0xaa9:jne 0xaf6:je 0xba3:jne 0xc7d:jne 0xc82:je 0xca0:je 0xcca:je 0xcf3:je 0xd11:je 0xdc4:je 0xde7:jne 0xe39:je 0xf2e:je"}}
     ],
     "qum::v3::sign_ml_dsa": [
-      {"sha256": "7914150ba86a4d8aa154362a7b0b1381119aab462b59587eca83c5521a6660f0", "public": {"Public pure-message framing, context and message lengths and allocation": "0x1b:jns 0x60:je 0x88:je"}}
+      {"sha256": "335ee602a8f0d9f97d6a09818802353ac7ed4b43e202d2492ee0eb1f9fd218d1", "public": {"Public pure-message framing, context and message lengths and allocation": "0x1b:jns 0x60:je 0x88:je"}}
     ],
     "qum::v3::sign_trailer": [
-      {"sha256": "336f3b256b7099b00efd1426572a8a277c5a77ff64ae95b57d5eb7e1495d6fd5", "public": {"Public profile, hedge presence, fixed signature and key splits, allocation and cleanup. Signing status follows the permitted ML-DSA attempt verdict or SLH-DSA length admission": "0x16:js 0x28:ja 0xdc:je 0x129:je 0x160:je 0x19e:je 0x1d5:je 0x1de:je 0x21b:jbe 0x25e:je 0x2ba:je 0x2d9:je 0x314:je 0x3c4:je"}}
+      {"sha256": "828c33f9588e17a5e220b0ec08a972f0f34456fcc8b2a92942fe19835aaff11b", "public": {"Public profile, hedge presence, fixed signature and key splits, allocation and cleanup. Signing status follows the permitted ML-DSA attempt verdict or SLH-DSA length admission": "0x16:js 0x28:ja 0xdc:je 0x129:je 0x160:je 0x19e:je 0x1d5:je 0x1de:je 0x21b:jbe 0x25e:je 0x2ba:je 0x2d9:je 0x314:je 0x3c4:je"}}
     ],
     "qum::v3_bytes::generate_seed": [
-      {"sha256": "414a04db93776c0395b605e5eb1f8b760a0e4e7a26edbcd06b6ddfab6e46e365", "public": {"Public registry ID, seed width, allocation and RNG status and byte counts": "0x22:jle 0x2c:ja 0x52:je 0x57:je 0x5c:jne 0xf7:je 0x101:je 0x123:je 0x137:jle 0x13c:jb 0x154:jne 0x15b:je 0x1b9:jne 0x1d1:je 0x1f0:je 0x214:je"}}
+      {"sha256": "980e4d495d0240e9274e5af65c4a21a3bc5eec8ba763df3b8046ae719d51ff5f", "public": {"Public registry ID, seed width, allocation and RNG status and byte counts": "0x22:jle 0x2c:ja 0x52:je 0x57:je 0x5c:jne 0xf7:je 0x101:je 0x123:je 0x137:jle 0x13c:jb 0x154:jne 0x15b:je 0x1b9:jne 0x1d1:je 0x1f0:je 0x214:je"}}
     ],
     "qum::x25519::extend": [
       {"sha256": "a02d0b49c3e729e25e4852178dda34cd1a93f4f9d0c1f11a9ff0c9dd98d06be5", "public": {"Fixed inversion-chain squaring count": "0x271:jne"}}
     ],
     "qum::x25519::x25519": [
-      {"sha256": "145b9097e435c1c0dbab438c774db52fef044e6244689230693d04af23de0204", "public": {"Public bit indices for decode, ladder and encode, including 32-bit half selection for public shifts": "0xcb:jne 0x3031:jb 0x40d5:jne"}}
+      {"sha256": "b244e33b1365513a708d39e4db11d06c2f39c2888e4848b03890201163b091e7", "public": {"Public bit indices for decode, ladder and encode, including 32-bit half selection for public shifts": "0xcb:jne 0x3031:jb 0x40d5:jne"}}
     ]
   },
   "thumbv7em-none-eabihf": {
     "qum::chacha::aead_open": [
-      {"sha256": "511ef5c7af1a8224d0bc489903f3a564ee9ffd08751540fd6900f6f51a3a701f", "public": {"Public input length is at least 16 bytes": "0x10:blo.w", "Released equality bit after the full 16-byte XOR and OR fold": "0x10a:cbz"}}
+      {"sha256": "ae315c69d123e0816afbe9702f99d16befc4edb1489009708b736ae079a9c12c", "public": {"Public input length is at least 16 bytes": "0x10:blo.w", "Released equality bit after the full 16-byte XOR and OR fold": "0x10a:cbz"}}
     ],
     "qum::chacha::open_masked": [
-      {"sha256": "deda9e4f883c6690bac46efa437623c87f582552e05fbd4e809145d66306fc2e", "public": {"Public sealed input has at least 16 tag bytes": "0x12:bls.w"}}
+      {"sha256": "1d001f2d358cd8a1245cf7de5f10caa147411caeff1d1b07ce8573eb4b681c5a", "public": {"Public sealed input has at least 16 tag bytes": "0x12:bls.w"}}
     ],
     "qum::envelope::scan": [
-      {"sha256": "c98b050e06f99645d5bab04c00806bd2b604d3abad71c27af449af869f019d2a", "public": {"Public stanza count and scan index": "0x22:cbz 0x46:bne"}}
+      {"sha256": "03e0bb6b567c903ac6863c19f3e9c1b5c5e265ec5029fb3e52e653a24b4fec78", "public": {"Public stanza count and scan index": "0x22:cbz 0x46:bne"}}
     ],
     "qum::envelope::scan_stanza": [
-      {"sha256": "7c859a427724d376e055b1ca1a299b00ad572b24bccad0ad5ee53efaa751900d", "public": {"Public stanza index is within the descriptor array": "0x14:bhs", "Public key algorithm matches the stanza algorithm": "0x2c:bne", "Public KEM ciphertext and wrap slice bounds": "0x34:blo 0x38:bhi 0x40:bhi"}}
+      {"sha256": "c363e2f594baa7a4bbd3e994568c08c95472a7a0874ff038798e6012e8b25d43", "public": {"Public stanza index is within the descriptor array": "0x14:bhs", "Public key algorithm matches the stanza algorithm": "0x2c:bne", "Public KEM ciphertext and wrap slice bounds": "0x34:blo 0x38:bhi 0x40:bhi"}}
     ],
     "qum::envelope::select_key": [
       {"sha256": "67abbe1cb9052d4c42c7edd3fe7ee19e6b4aee2947f600f155511faae44b391d", "public": {}}
@@ -202,7 +202,7 @@
       {"sha256": "6bae4bdeb132f18934fbc1d6bf0dc3a638244759bb47c3c3aabb05171fd0a0d0", "public": {"Public fixed row width and vector or scalar loop bound": "0x19c:bne.w"}}
     ],
     "qum::frodokem::decaps_internal": [
-      {"sha256": "abbcc1b1096d2d85b8ae4a2b0c30f75d55cc6474529fa2b8fd95969721656d29", "public": {"Public key and ciphertext lengths, and fixed wipe bounds": "0x16:itt 0x1e:beq 0x2c4:bne 0x394:bne 0x464:bne 0x534:bne 0x604:bne 0x6d6:bne 0x7a8:bne 0x87a:bne"}}
+      {"sha256": "aabb4d5a306711036d38e23cb06171198d682798739c5104b4c336bd26590fc0", "public": {"Public key and ciphertext lengths, and fixed wipe bounds": "0x16:itt 0x1e:beq 0x2c4:bne 0x394:bne 0x464:bne 0x534:bne 0x604:bne 0x6d6:bne 0x7a8:bne 0x87a:bne"}}
     ],
     "qum::frodokem::decode": [
       {"sha256": "63cfc9f26ec07aab2586467b62ff64eccd1e4770488b91e90a20f4ce2de65c9d", "public": {}}
@@ -211,13 +211,13 @@
       {"sha256": "a4457aba78bad6da9798f79ee5067dd04090a1fabb0a05663d02146e09044c53", "public": {"Public fixed product width": "0x170:bne.w"}}
     ],
     "qum::frodokem::encaps_internal": [
-      {"sha256": "3584974c4548f2bb6cc10e5579240c8d5a53fc6ce5baa1f3fdb45107a1ff4068", "public": {"Public key and ciphertext buffer lengths, and fixed wipe bounds": "0x18:ittt 0x22:beq 0x194:bne.w 0x266:bne 0x336:bne 0x406:bne 0x4d6:bne 0x5a8:bne 0x67a:bne 0x74c:bne"}}
+      {"sha256": "9d0acf055b2a6c65d064cd4cf08a99b3d8600b0316bb89f66b0546148355e88e", "public": {"Public key and ciphertext buffer lengths, and fixed wipe bounds": "0x18:ittt 0x22:beq 0x194:bne.w 0x266:bne 0x336:bne 0x406:bne 0x4d6:bne 0x5a8:bne 0x67a:bne 0x74c:bne"}}
     ],
     "qum::frodokem::generate_row": [
-      {"sha256": "f0955c1774564649262a5f2fd3b92143646528d3386dab78c05153c6f271e81c", "public": {}}
+      {"sha256": "ff44045fc8654aa03460ad4fc690dd95746ef13bf27d4b1bd7233ecbcd16ea92", "public": {}}
     ],
     "qum::frodokem::keygen_internal": [
-      {"sha256": "788304cfdab92526632040fe6d89b6d9971443d317ff521662c5b081231b77d4", "public": {"Public output lengths, hash framing and fixed wipe bounds": "0x1a:ittt 0x24:beq 0x1fa:bne.w 0x392:bne.w 0x4b6:bne.w 0x5de:bne.w 0x6b0:bne 0x782:bne 0x852:bne 0x922:bne 0x9f2:bne 0xac2:bne 0xb92:bne 0xc62:bne 0xd32:bne 0xe04:bne 0xed6:bne 0xfa8:bne"}}
+      {"sha256": "3c11f795f8885675a1d0e7ded447487b2737a5704d17c0b1980e7a484f86d128", "public": {"Public output lengths, hash framing and fixed wipe bounds": "0x1a:ittt 0x24:beq 0x1fa:bne.w 0x392:bne.w 0x4b6:bne.w 0x5de:bne.w 0x6b0:bne 0x782:bne 0x852:bne 0x922:bne 0x9f2:bne 0xac2:bne 0xb92:bne 0xc62:bne 0xd32:bne 0xe04:bne 0xed6:bne 0xfa8:bne"}}
     ],
     "qum::frodokem::pack": [
       {"sha256": "d33d9dd1d1d7c2dd2755d2a0ca1c3102f2a48d8fb12e36e568473b99128e5cca", "public": {"Public coefficient and row counters and fixed widths": "0x17c:bne.w 0x33a:bne.w 0x450:bne.w 0x566:bne.w 0x67c:bne.w 0x792:bne.w 0x8a8:bne.w 0x9b6:bne"}},
@@ -225,23 +225,23 @@
       {"sha256": "251c6c26abb95bd625a30eda255b0d02b829f454ffbdbb63999b5081e9aa1560", "public": {"Public coefficient and row counters and fixed widths": "0x92:bne 0x150:bne 0x1d2:bne 0x254:bne 0x2d6:bne 0x358:bne 0x3da:bne 0x460:bne"}}
     ],
     "qum::frodokem::product_as": [
-      {"sha256": "7aa5f84bc3664030a24d901b15a7f9b8294a8d7493e2ff3a06de7395488b17b4", "public": {"Public generated row counter": "0x148:bne"}}
+      {"sha256": "d7cd60087bb695837339cbdb909d3130d6ca64227822f85bc11a6ba4ed602737", "public": {"Public generated row counter": "0x148:bne"}}
     ],
     "qum::frodokem::product_sa": [
-      {"sha256": "872350316c14913ed4a5789e9a9e4600ec57a1ae68a2c9ae78f354f9aa63667a", "public": {"Public generated row counter": "0xc6:bne"}}
+      {"sha256": "3e1b11197d4e04426b19a770da6aa00a04e2c96de972cd071b147fb7b5698ab6", "public": {"Public generated row counter": "0xc6:bne"}}
     ],
     "qum::frodokem::product_sb": [
-      {"sha256": "eddf13e90062be34aa2c910f86a86be4b4b6271de85be45b704ae2f905327f9f", "public": {"Public packed public-key row counter": "0xbc:bne"}}
+      {"sha256": "e61432a12350e8f6c9cb5a875735f2c30d03718eb28c6a11e2c0601372396a5a", "public": {"Public packed public-key row counter": "0xbc:bne"}}
     ],
     "qum::frodokem::recover_product": [
-      {"sha256": "14602147635880d4b755d07c00c93a3f3c1bfbb9e225d3428ae2bc330b915a20", "public": {"Public ciphertext and expanded-key row bounds, and fixed wipe bounds": "0x1b2:bne 0x2c6:bne.w 0x45e:bne.w 0x580:bne.w 0x6a4:bne.w 0x776:bne 0x846:bne 0x916:bne 0x9e6:bne"}}
+      {"sha256": "f55473cf8a801d2e692e02bfe084a696d198f92605bda980c72c5e1de3700674", "public": {"Public ciphertext and expanded-key row bounds, and fixed wipe bounds": "0x1b2:bne 0x2c6:bne.w 0x45e:bne.w 0x580:bne.w 0x6a4:bne.w 0x776:bne 0x846:bne 0x916:bne 0x9e6:bne"}}
     ],
     "qum::frodokem::reencrypt": [
-      {"sha256": "eea64909397488f7c3bd4a35f517992560a28d00a593c35ddde51754f7f3562f", "public": {"Public fixed-length expansion, matrix and wipe bounds": "0x1ec:bne.w 0x384:bne.w 0x4a6:bne.w 0x5ca:bne.w 0x69c:bne 0x76c:bne 0x83c:bne 0x90c:bne"}}
+      {"sha256": "b47164a676657d4a8f7917a91df9358a1200aea4f899f0f32a83fa29028e831b", "public": {"Public fixed-length expansion, matrix and wipe bounds": "0x1ec:bne.w 0x384:bne.w 0x4a6:bne.w 0x5ca:bne.w 0x69c:bne 0x76c:bne 0x83c:bne 0x90c:bne"}}
     ],
     "qum::frodokem::sample_matrix": [
-      {"sha256": "24f08c4456a9541c0af79d91eec25bf19c91543b85479aa960889c7dbea3eaac", "public": {"Public row counters, SHAKE block cursor, refill and slice bounds": "0x1e:beq.w 0x3c:beq.w 0x42:bne 0x54:bne 0x66:bhi.w 0x6a:beq.w 0x86:beq 0x8a:bne 0x9e:bne 0xc0:beq 0xc4:bne 0xd8:bne 0xfa:beq 0xfe:bne 0x112:bne 0x134:beq 0x138:bne 0x14c:bne 0x16e:beq 0x172:bne 0x186:bne 0x1a8:beq 0x1ac:bne 0x1c0:bne 0x1e2:bne.w 0x1f6:bne"}},
-      {"sha256": "65c88480da74c8f8343d2cb86cfa45315c5887857b9431b0c23b8babcccce21e", "public": {"Public row counters, SHAKE block cursor, refill and slice bounds": "0x30:beq 0x34:bne 0x46:bne 0x58:bhi.w 0x5c:bne 0x78:beq 0x92:beq 0x96:bne 0xa8:bne 0xc2:beq 0xdc:beq 0xe0:bne 0xf2:bne 0x10c:beq 0x126:beq 0x12a:bne 0x13c:bne 0x156:beq.w 0x172:beq 0x176:bne 0x188:bne 0x1a2:beq.w 0x1be:beq 0x1c2:bne 0x1d4:bne 0x1ee:beq.w 0x20a:beq 0x20e:bne 0x220:bne 0x23a:beq.w 0x256:beq 0x25a:bne 0x26c:bne"}}
+      {"sha256": "391aca876c9b68de5fde0c5f14869312d28d77c8965db7de86641585ef1be240", "public": {"Public row counters, SHAKE block cursor, refill and slice bounds": "0x1e:beq.w 0x3c:beq.w 0x42:bne 0x54:bne 0x66:bhi.w 0x6a:beq.w 0x86:beq 0x8a:bne 0x9e:bne 0xc0:beq 0xc4:bne 0xd8:bne 0xfa:beq 0xfe:bne 0x112:bne 0x134:beq 0x138:bne 0x14c:bne 0x16e:beq 0x172:bne 0x186:bne 0x1a8:beq 0x1ac:bne 0x1c0:bne 0x1e2:bne.w 0x1f6:bne"}},
+      {"sha256": "f20b5b9400a9157c330fdcd09df3cd9fd71b0ca932f453b6d9c230c79698ac0d", "public": {"Public row counters, SHAKE block cursor, refill and slice bounds": "0x30:beq 0x34:bne 0x46:bne 0x58:bhi.w 0x5c:bne 0x78:beq 0x92:beq 0x96:bne 0xa8:bne 0xc2:beq 0xdc:beq 0xe0:bne 0xf2:bne 0x10c:beq 0x126:beq 0x12a:bne 0x13c:bne 0x156:beq.w 0x172:beq 0x176:bne 0x188:bne 0x1a2:beq.w 0x1be:beq 0x1c2:bne 0x1d4:bne 0x1ee:beq.w 0x20a:beq 0x20e:bne 0x220:bne 0x23a:beq.w 0x256:beq 0x25a:bne 0x26c:bne"}}
     ],
     "qum::frodokem::sample_word": [
       {"sha256": "70376bfae8b6a7f60e7d1ec1b0760b84bee95483149c54c99aaf8431b8d3350f", "public": {}}
@@ -250,7 +250,7 @@
       {"sha256": "76af7ce14dd90d5c0b0cf154893b1c8775dbf4107c12f34e5abbeed6e86ae9c3", "public": {"Public fixed ciphertext and key widths": "0x14a:bne.w 0x2cc:bne.w 0x408:bne.w 0x544:bne.w 0x680:bne.w 0x7bc:bne.w 0x8f8:bne.w 0xa30:bne.w 0xb66:bne.w"}}
     ],
     "qum::frodokem::unpack_row": [
-      {"sha256": "a2c6d6cd70d77c800af0eb70cb3e47ae2d21c847c8c1bb3892f1ee1d9899c1e6", "public": {"Public row and slice bounds, fixed widths and vectorization checks": "0x18:bhs 0x1e:bhs 0x38:bne"}},
+      {"sha256": "628e5ee522a2493314589c4429c5da87023995d13a8e516f6875d7a57c2ba2f6", "public": {"Public row and slice bounds, fixed widths and vectorization checks": "0x18:bhs 0x1e:bhs 0x38:bne"}},
       {"sha256": "8209f40ef7c0c60d8c47337c816d0c5ddf4c019aa9482ae5796c8f8ac897f2f0", "public": {}},
       {"sha256": "6a7765f0ac4b693acdf71230d75d732fe40c30a7cc1aca2211a6eb610faf17e8", "public": {"Public row and slice bounds, fixed widths and vectorization checks": "0xf4:bne"}}
     ],
@@ -259,10 +259,10 @@
       {"sha256": "d58fdf7817f1c8e6d4ade13ba26b7eda4a62878ce138b30211218628c9fd9b8b", "public": {"Public ciphertext scan and key selection bounds": "0x100:bne"}}
     ],
     "qum::keys::_$LT$impl$u20$qum..keys..wire..SecretKey$GT$::unlock": [
-      {"sha256": "4d87b40d5f2089bac1242f0113a072a0641af5536bcd6fc5c3282ac2b284770f", "public": {"Public key-file framing, parameters and slice bounds": "0x24:bne 0x56:bls.w 0x8a:bls.w", "Public passphrase length": "0x52:bhs", "KDF status from public parameters and allocation": "0x7a:beq", "AAD allocation and cleanup": "0xaa:beq.w", "Released full-tag verdict returned by aead_open": "0x108:bne", "Authenticated seed buffer length, capacity and wipe counters": "0x152:cbz 0x15a:beq 0x166:beq 0x16e:bne 0x182:blo 0x196:bne 0x19a:beq.w"}}
+      {"sha256": "2f5b928b91d93ffcf6eb7f621f8879e81811ee7bc6621d277dec64c53dd9df22", "public": {"Public key-file framing, parameters and slice bounds": "0x24:bne 0x56:bls.w 0x8a:bls.w", "Public passphrase length": "0x52:bhs", "KDF status from public parameters and allocation": "0x7a:beq", "AAD allocation and cleanup": "0xaa:beq.w", "Released full-tag verdict returned by aead_open": "0x108:bne", "Authenticated seed buffer length, capacity and wipe counters": "0x152:cbz 0x15a:beq 0x166:beq 0x16e:bne 0x182:blo 0x196:bne 0x19a:beq.w"}}
     ],
     "qum::keys::wire::SecretKey::from_seed": [
-      {"sha256": "7bc49d9f0beb2bd08c4d7482787b20fe2a2a74ce53974bd9ecc02a424f87a8bf", "public": {"Public algorithm, seed and buffer widths, allocation and copy or wipe schedules. Primitive expansion status includes the existing ML-DSA sampling outcome": "0x26:bhi.w 0x2a:tbh 0x40:bne.w 0x2bc:beq.w 0x2ec:beq.w 0x31e:bne 0x330:tbh 0x358:beq.w 0x37c:bne 0x392:bne 0x3a6:bne 0x3bc:bne 0x3fc:beq.w 0x406:cbz 0x40a:bne 0x462:beq.w 0x46a:beq 0x46e:bne.w 0x476:tbb 0x484:bne.w 0x490:beq.w 0x49a:bls.w 0x522:itt 0x528:bne.w 0x56c:bne.w 0x57a:bne.w 0x5fe:beq 0x606:bne 0x610:bne 0x61a:blo.w 0x644:bne 0x65a:beq.w 0x68e:beq.w 0x6a4:beq 0x6b0:beq 0x6b6:bne 0x6c6:blo 0x6da:bne"}}
+      {"sha256": "bb8479faae49d74713c7e3fa17220d043baaa69614a8452a1fed5c9453ea53b1", "public": {"Public algorithm, seed and buffer widths, allocation and copy or wipe schedules. Primitive expansion status includes the existing ML-DSA sampling outcome": "0x26:bhi.w 0x2a:tbh 0x40:bne.w 0x2bc:beq.w 0x2ec:beq.w 0x31e:bne 0x330:tbh 0x358:beq.w 0x37c:bne 0x392:bne 0x3a6:bne 0x3bc:bne 0x3fc:beq.w 0x406:cbz 0x40a:bne 0x462:beq.w 0x46a:beq 0x46e:bne.w 0x476:tbb 0x484:bne.w 0x490:beq.w 0x49a:bls.w 0x522:itt 0x528:bne.w 0x56c:bne.w 0x57a:bne.w 0x5fe:beq 0x606:bne 0x610:bne 0x61a:blo.w 0x644:bne 0x65a:beq.w 0x68e:beq.w 0x6a4:beq 0x6b0:beq 0x6b6:bne 0x6c6:blo 0x6da:bne"}}
     ],
     "qum::kpke::compress_poly": [
       {"sha256": "4bfc07968725d1bcf0e40d0ee963ef13a9f9281b7e4649dcb96913306463262b", "public": {"Loop over 256 coefficients": "0xec:bne"}},
@@ -272,84 +272,84 @@
       {"sha256": "6d3f7c4d2c4daa2cdbbf31d95195a4b4b7dd2217ce620b5fc11369a79f7d6868", "public": {"Loop over 256 coefficients": "0xec:bne"}}
     ],
     "qum::mldsa::arith::ntt": [
-      {"sha256": "d355df28b769f2c00c98439975462a8620f0d7865e2d8f00e0049c2cd8686c02", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0x1c:it 0x3a:beq 0x62:bhi 0xfa:bne 0x10e:blo 0x114:bne.w"}}
+      {"sha256": "5697b9f3d86d1b5cf09dbb973f7e41c5fdfaf5c4ffbc939376192a0afe0ea383", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0x1c:it 0x3a:beq 0x62:bhi 0xfa:bne 0x10e:blo 0x114:bne.w"}}
     ],
     "qum::mldsa::arith::ntt_inv": [
-      {"sha256": "717d6545078fac225d934a2bd6865a0ca808f499cd5d3fbd5462e92bd390ec9b", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0x42:bhi.w 0x66:beq.w 0x72:bhs.w 0x11e:blo 0x12c:blo 0x136:blo.w 0x1ac:bne"}}
+      {"sha256": "a84f0e9f5f45c62f84879f92ecc8fc76d6c8a0ba1847d33bb38494082fb2dc71", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0x42:bhi.w 0x66:beq.w 0x72:bhs.w 0x11e:blo 0x12c:blo 0x136:blo.w 0x1ac:bne"}}
     ],
     "qum::mldsa::matrix_product_row": [
-      {"sha256": "dc286c4ef3bc1b9c692b5ba3e29b2b0721e6ad696364e58c804f22d1a0174f51", "public": {"Public column count, coefficient index and matrix row bounds": "0x20:beq 0x3e:beq 0xd2:bne 0xe4:bne"}}
+      {"sha256": "f647d331f9d085326970a7d13f4a23fce951484d051023af44b8932a6a34b69d", "public": {"Public column count, coefficient index and matrix row bounds": "0x20:beq 0x3e:beq 0xd2:bne 0xe4:bne"}}
     ],
     "qum::mldsa::sampling::sample_in_ball": [
-      {"sha256": "0dde994231a9a3ea1183c66614030685633ceffb5a98f9d0b15862d2d465ce05", "public": {"Public tau, XOF scan index, coefficient scan index and their bounds checks": "0x30:beq.w 0xd0:bne 0xdc:beq 0x106:cbz 0x11c:beq 0x13e:bne 0x154:bhi 0x176:bne.w"}}
+      {"sha256": "3359490603582075d7a9faa2f654b615758a3a241e1dfb3b87ed88d60aa96db8", "public": {"Public tau, XOF scan index, coefficient scan index and their bounds checks": "0x30:beq.w 0xd0:bne 0xdc:beq 0x106:cbz 0x11c:beq 0x13e:bne 0x154:bhi 0x176:bne.w"}}
     ],
     "qum::ntt::multiply_ntts_dispatched": [
-      {"sha256": "bc33413cbd05e20f1ab3a73655b29b86cf409462d639a426c310ce00596b0366", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0x130:bne"}}
+      {"sha256": "840ba402b0e250d4972d287a0c091340a86be4cd39985386f38212a9a2b2596c", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0x130:bne"}}
     ],
     "qum::ntt::ntt": [
-      {"sha256": "888882ccee17c8dcce49e71f28b6e3081369d39b4408e78fd8e6516506750b89", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0x1e:it 0x36:beq 0x56:beq 0x60:bhs 0xb8:blo 0xc8:blo 0xd4:bhi"}}
+      {"sha256": "7a88ddbd5782ab7a944da4f33cbbb100ff64d80c5c668795875926cac292a337", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0x1e:it 0x36:beq 0x56:beq 0x60:bhs 0xb8:blo 0xc8:blo 0xd4:bhi"}}
     ],
     "qum::ntt::ntt_inv": [
-      {"sha256": "1c7f38eba398fcf9b9a9b3d1519e1bc20727426dea9d4282fcea257d2c5cad28", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0x2c:bhi.w 0x4e:beq.w 0x5a:bhs.w 0xc0:blo 0xce:blo 0xd8:blo 0x1ec:bne"}}
+      {"sha256": "03c3a7aaa502974b28da022eb20f419be623a985c0b54e2f0bfa2f15320c5f9e", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0x2c:bhi.w 0x4e:beq.w 0x5a:bhs.w 0xc0:blo 0xce:blo 0xd8:blo 0x1ec:bne"}}
     ],
     "qum::poly1305::authenticate": [
-      {"sha256": "6f1b6343ca93a03d71d8f47e38ef4ca3cf96f9d17bba08faa7aab60e241b15d7", "public": {}}
+      {"sha256": "a23abb84aeba8db2c7c6fa236defcfe905cc901c9bcec9cc28b973993241194c", "public": {}}
     ],
     "qum::poly1305::padded": [
-      {"sha256": "ab43652ed8217b616eb94ed2e42b30dbf728ca31cd8b17a198329e9e94b74ca7", "public": {"Public input length, block counter, padded-tail length and slice bounds": "0x10:beq.w 0x33a:bhs 0x344:it 0x34c:bhs 0x350:bhi 0x360:blo 0x37c:beq.w 0x388:beq.w 0x394:beq.w 0x3a0:beq.w 0x3ac:beq.w 0x3b8:beq.w 0x3c4:beq.w 0x3d0:beq.w 0x3dc:beq.w 0x3e8:beq.w 0x3f4:beq.w 0x400:beq.w 0x40c:beq.w 0x418:beq.w 0x424:itt"}}
+      {"sha256": "29f6d9c9ab1bc553e9785aa74e0219932cfef1bd60bf6af5c5ead6cb8cdad53d", "public": {"Public input length, block counter, padded-tail length and slice bounds": "0x10:beq.w 0x33a:bhs 0x344:it 0x34c:bhs 0x350:bhi 0x360:blo 0x37c:beq.w 0x388:beq.w 0x394:beq.w 0x3a0:beq.w 0x3ac:beq.w 0x3b8:beq.w 0x3c4:beq.w 0x3d0:beq.w 0x3dc:beq.w 0x3e8:beq.w 0x3f4:beq.w 0x400:beq.w 0x40c:beq.w 0x418:beq.w 0x424:itt"}}
     ],
     "qum::slhdsa::hash_message": [
-      {"sha256": "b543208b07cc71cba3e24b8fa5af17f37061da54c5205ebdef41737ba00e6ae6", "public": {"Public message framing, optional context and fragment lengths": "0x46:bne 0x4c:beq 0x5c:beq 0x66:itt 0x70:beq 0x80:beq 0x90:beq 0x94:beq 0xaa:beq 0xae:beq 0xbc:beq 0xc0:beq 0xcc:bne 0xd2:cbz 0xd8:bhs 0xf4:bhs"}}
+      {"sha256": "2229602d3a6edb7b70c90e5d8eb753c2b9f189d3d6238f7a3e1cc2d066765930", "public": {"Public message framing, optional context and fragment lengths": "0x46:bne 0x4c:beq 0x5c:beq 0x66:itt 0x70:beq 0x80:beq 0x90:beq 0x94:beq 0xaa:beq 0xae:beq 0xbc:beq 0xc0:beq 0xcc:bne 0xd2:cbz 0xd8:bhs 0xf4:bhs"}}
     ],
     "qum::slhdsa::sign_inner": [
-      {"sha256": "e39f5166e1394b086dc38482215875bed3e64982e5ca1fffc7afe7e854aa6721", "public": {"Public parameter set, optional fields, buffer lengths and copy bounds": "0x10:it 0x14:bhi 0x1e:tbb 0x2e:itt 0x36:beq 0x50:itt 0x58:bne 0x60:bne 0x7e:itt 0x86:bne 0x8e:bne 0xa6:itt 0xae:bne 0xb6:bne 0xce:itt 0xd6:bne 0xde:bne 0xfc:itt 0x104:bne 0x10c:bne 0x12a:beq 0x12e:bne.w 0x1a8:bhi.w 0x1de:itte 0x1f0:beq.w 0x1fe:beq 0x202:beq.w 0x214:beq 0x218:beq.w 0x224:beq 0x228:beq.w 0x234:bne 0x280:bhs 0x288:blo"}}
+      {"sha256": "6e5002523a115b86a91a83514bed4311f902f4e5717b0de4d89d28e0e08b14fb", "public": {"Public parameter set, optional fields, buffer lengths and copy bounds": "0x10:it 0x14:bhi 0x1e:tbb 0x2e:itt 0x36:beq 0x50:itt 0x58:bne 0x60:bne 0x7e:itt 0x86:bne 0x8e:bne 0xa6:itt 0xae:bne 0xb6:bne 0xce:itt 0xd6:bne 0xde:bne 0xfc:itt 0x104:bne 0x10c:bne 0x12a:beq 0x12e:bne.w 0x1a8:bhi.w 0x1de:itte 0x1f0:beq.w 0x1fe:beq 0x202:beq.w 0x214:beq 0x218:beq.w 0x224:beq 0x228:beq.w 0x234:bne 0x280:bhs 0x288:blo"}}
     ],
     "qum::slhdsa::sign_with_randomness": [
-      {"sha256": "c7127a01b8d9f13a8e158ceb41b799f785d990585ca6b1c1aaed64204e91edc1", "public": {}}
+      {"sha256": "fd3c5c85265cadb940c6c618a6ee107bf3558fd7223e439c3349efa8277c1d1a", "public": {}}
     ],
     "qum::slhdsa::slh_keygen_internal": [
-      {"sha256": "6f79d8a68ed694f575535872ff1f16232881607edd10dd87b695805281d7f071", "public": {"Public parameter set, exact seed and output lengths and copy bounds": "0x24:bne 0x28:itt 0x30:bne 0x38:ittt 0x42:beq 0xb0:beq.w 0xc2:beq 0xc6:beq.w 0xda:beq 0xde:beq.w 0xea:beq 0xee:beq.w 0xfc:bne 0x106:it 0x11a:beq.w 0x12a:beq 0x12e:beq.w 0x142:beq 0x146:beq.w 0x152:beq 0x156:beq.w 0x162:bne 0x16a:beq 0x176:beq 0x17a:beq 0x18a:beq 0x18e:beq 0x198:beq 0x19c:beq 0x1a6:bne 0x1b4:it 0x1ba:beq 0x1c8:beq 0x1cc:beq 0x1de:beq 0x1e2:beq 0x1ec:beq 0x1f0:beq.w 0x1fc:bne 0x20e:it 0x214:beq 0x220:beq 0x224:beq 0x234:beq 0x238:beq 0x242:beq 0x246:beq 0x250:bne"}}
+      {"sha256": "41182360c81f32e826539511e7afd9323e1fba0b5334201209503fc2e7b56d50", "public": {"Public parameter set, exact seed and output lengths and copy bounds": "0x24:bne 0x28:itt 0x30:bne 0x38:ittt 0x42:beq 0xb0:beq.w 0xc2:beq 0xc6:beq.w 0xda:beq 0xde:beq.w 0xea:beq 0xee:beq.w 0xfc:bne 0x106:it 0x11a:beq.w 0x12a:beq 0x12e:beq.w 0x142:beq 0x146:beq.w 0x152:beq 0x156:beq.w 0x162:bne 0x16a:beq 0x176:beq 0x17a:beq 0x18a:beq 0x18e:beq 0x198:beq 0x19c:beq 0x1a6:bne 0x1b4:it 0x1ba:beq 0x1c8:beq 0x1cc:beq 0x1de:beq 0x1e2:beq 0x1ec:beq 0x1f0:beq.w 0x1fc:bne 0x20e:it 0x214:beq 0x220:beq 0x224:beq 0x234:beq 0x238:beq 0x242:beq 0x246:beq 0x250:bne"}}
     ],
     "qum::slhdsa::tree::chain": [
-      {"sha256": "19086a348526fc423130f72eac08e10489b825e35c2a94bd41216f9ee802d1bb", "public": {"Public 15-step counter, byte count and slice bounds": "0x92:beq.w 0x148:beq 0x168:beq 0x188:beq.w 0x1a8:beq.w 0x1c8:beq.w 0x1e8:beq.w 0x208:beq.w 0x228:beq.w 0x248:beq.w 0x268:beq.w 0x288:beq.w 0x2a8:beq.w 0x2c8:beq.w 0x2e8:beq.w 0x308:beq.w 0x328:beq.w 0x348:beq.w 0x368:beq.w 0x388:beq.w 0x3a8:beq.w 0x3c8:beq.w 0x3e8:beq.w 0x408:beq.w 0x428:beq.w 0x448:beq.w 0x468:beq.w 0x488:beq.w 0x4a8:beq.w 0x4c8:beq.w 0x4e8:beq.w 0x508:beq.w 0x528:beq.w 0x548:beq.w"}}
+      {"sha256": "15526db4869f2326488c98d9a886a734e3b811801cd78b1b655c4e8113fbd51f", "public": {"Public 15-step counter, byte count and slice bounds": "0x92:beq.w 0x148:beq 0x168:beq 0x188:beq.w 0x1a8:beq.w 0x1c8:beq.w 0x1e8:beq.w 0x208:beq.w 0x228:beq.w 0x248:beq.w 0x268:beq.w 0x288:beq.w 0x2a8:beq.w 0x2c8:beq.w 0x2e8:beq.w 0x308:beq.w 0x328:beq.w 0x348:beq.w 0x368:beq.w 0x388:beq.w 0x3a8:beq.w 0x3c8:beq.w 0x3e8:beq.w 0x408:beq.w 0x428:beq.w 0x448:beq.w 0x468:beq.w 0x488:beq.w 0x4a8:beq.w 0x4c8:beq.w 0x4e8:beq.w 0x508:beq.w 0x528:beq.w 0x548:beq.w"}}
     ],
     "qum::slhdsa::tree::hash_address": [
-      {"sha256": "365310380116d02129e440cc08760ab733dd0cb7dfffc7148f182768e0ee0d17", "public": {"Public parameter-set output length and copy bounds": "0x34:bhs.w 0x3c:beq 0x46:bne 0xe4:bne 0x136:bne 0x186:bne 0x19a:bne 0x1ae:bne.w 0x2c2:bne 0x304:bne 0x318:bne 0x328:bne 0x34c:bne 0x360:bne 0x370:bne 0x382:bne 0x3a2:bne 0x3b6:bne 0x3c8:bne 0x3f4:bne 0x406:bne 0x416:bne 0x428:bne 0x438:bne 0x44a:bne 0x45c:bne 0x46e:bne 0x480:bne 0x490:bne 0x4a2:bne 0x4b2:bne 0x4c6:bne 0x4d8:beq.w 0x4e0:bne"}}
+      {"sha256": "7ba0f4a7d8ce8da44d3d303d4a6e2b8b689ec7a59820a18baf6a5b0481f792a6", "public": {"Public parameter-set output length and copy bounds": "0x34:bhs.w 0x3c:beq 0x46:bne 0xe4:bne 0x136:bne 0x186:bne 0x19a:bne 0x1ae:bne.w 0x2c2:bne 0x304:bne 0x318:bne 0x328:bne 0x34c:bne 0x360:bne 0x370:bne 0x382:bne 0x3a2:bne 0x3b6:bne 0x3c8:bne 0x3f4:bne 0x406:bne 0x416:bne 0x428:bne 0x438:bne 0x44a:bne 0x45c:bne 0x46e:bne 0x480:bne 0x490:bne 0x4a2:bne 0x4b2:bne 0x4c6:bne 0x4d8:beq.w 0x4e0:bne"}}
     ],
     "qum::slhdsa::tree::wots_digits": [
-      {"sha256": "c1ab50051bf66f3570f6c03ff4f2e62542f44ae6af7f5b8b97e16744b33708dd", "public": {"Public digit counts, bit positions and input bounds": "0x26:bhs.w 0x2a:cbz 0x3c:bls.w 0x88:bne 0x8c:bhs 0xcc:bne 0xd0:bmi 0xf0:bhs"}}
+      {"sha256": "10a65eb6ebb283ec677e6264841bcce82d125e3547572980dcbf9a1a500eac18", "public": {"Public digit counts, bit positions and input bounds": "0x26:bhs.w 0x2a:cbz 0x3c:bls.w 0x88:bne 0x8c:bhs 0xcc:bne 0xd0:bmi 0xf0:bhs"}}
     ],
     "qum::v3::encrypt_bytes_derand_with_composite_hedging": [
-      {"sha256": "3ee1de42c3f05702edf224d3ede6a4ce008b52cd3515e8dbde47527305e98901", "public": {"Public driver outcome, output allocation and cleanup": "0x3e:bne 0x5a:beq"}}
+      {"sha256": "24afd49dccfc16fea4011e58f7eb2f5d48fcc0fde2a4e6db28fdd7e4c14d0cf1", "public": {"Public driver outcome, output allocation and cleanup": "0x3e:bne 0x5a:beq"}}
     ],
     "qum::v3::encrypt_using": [
-      {"sha256": "60fb48e509e3fe4dc0933aa98b8501efdaf2a0374eff636ee3415cd7f142b7c5", "public": {"Public signer and hedge presence, header and record layout, input and output counts or status, allocation and wipe lengths, and the completed signer result": "0x12:cbz 0x1a:it 0x28:bne 0x4a:it 0x58:bne 0x6a:beq 0x96:bhi.w 0x9c:cbz 0x13a:beq.w 0x16a:ittt 0x182:blo.w 0x192:it 0x198:bhs.w 0x19e:blo.w 0x1b4:bne 0x1c2:bne 0x1cc:it 0x1d4:bhs.w 0x1dc:bhi.w 0x1ee:cbz 0x1f8:bne 0x204:it 0x20c:bhs.w 0x214:bls 0x226:beq 0x23a:bne.w 0x242:bhi.w 0x24c:it 0x252:beq.w 0x26e:it 0x2fe:bls.w 0x322:bls.w 0x342:bhi.w 0x35c:beq.w 0x374:bhs.w 0x382:it 0x386:cbz 0x39e:it 0x3a4:beq.w 0x3b8:beq 0x3bc:beq.w 0x3ce:beq 0x3d2:beq.w 0x3e0:beq 0x3e4:beq.w 0x3f2:bne 0x3fa:bne 0x42a:it 0x432:it 0x464:it 0x46c:it 0x484:it 0x490:it 0x4a8:it 0x4b4:it 0x4c8:it 0x550:it 0x576:it 0x5e2:it 0x608:it 0x61c:it 0x644:it 0x652:it 0x68c:it 0x6aa:it 0x6c0:bne.w 0x6f2:bhs.w 0x700:it 0x704:cbz 0x71a:it 0x720:beq.w 0x734:beq 0x738:beq.w 0x74a:beq 0x74e:beq.w 0x75c:beq 0x760:beq.w 0x76e:bne 0x776:bne 0x7b0:it 0x7b8:it 0x7e6:it 0x7ee:it 0x80a:it 0x816:it 0x830:it 0x840:it 0x84a:it 0x8bc:it 0x8e6:it 0x954:it 0x97e:it 0x992:it 0x9ba:it 0x9c8:it 0xa04:it 0xa20:it 0xa34:bne.w 0xb7c:bne 0xbb8:beq.w 0xcb2:bne 0xcd0:beq 0xd1c:beq 0xd3a:cbz 0xd4c:bne 0xd52:cbz 0xd72:beq.w 0xdac:ittt"}}
+      {"sha256": "1ca188ae92c11936eb90c17cd05815c6829da105b8c2e1e379fbb95cfc61ba54", "public": {"Public signer and hedge presence, header and record layout, input and output counts or status, allocation and wipe lengths, and the completed signer result": "0x12:cbz 0x1a:it 0x28:bne 0x4a:it 0x58:bne 0x6a:beq 0x96:bhi.w 0x9c:cbz 0x13a:beq.w 0x16a:ittt 0x184:beq.w 0x194:it 0x19a:bhs.w 0x1a0:blo.w 0x1b6:bne 0x1c4:bne 0x1ce:it 0x1d6:bhs.w 0x1de:bhi.w 0x1f0:cbz 0x1fa:bne 0x206:it 0x20e:bhs.w 0x216:bls 0x228:beq 0x23c:bne.w 0x244:bhi.w 0x24e:it 0x254:beq.w 0x270:it 0x300:bls.w 0x324:bls.w 0x344:bhi.w 0x35e:beq.w 0x376:bhs.w 0x384:it 0x388:cbz 0x3a0:it 0x3a6:beq.w 0x3ba:beq 0x3be:beq.w 0x3d0:beq 0x3d4:beq.w 0x3e2:beq 0x3e6:beq.w 0x3f4:bne 0x3fc:bne 0x42c:it 0x434:it 0x466:it 0x46e:it 0x486:it 0x492:it 0x4aa:it 0x4b6:it 0x4ca:it 0x552:it 0x578:it 0x5e4:it 0x60a:it 0x61e:it 0x646:it 0x654:it 0x68e:it 0x6ac:it 0x6c2:bne.w 0x6f4:bhs.w 0x702:it 0x706:cbz 0x71c:it 0x722:beq.w 0x736:beq 0x73a:beq.w 0x74c:beq 0x750:beq.w 0x75e:beq 0x762:beq.w 0x770:bne 0x778:bne 0x7b2:it 0x7ba:it 0x7e8:it 0x7f0:it 0x80c:it 0x818:it 0x832:it 0x842:it 0x84c:it 0x8be:it 0x8e8:it 0x956:it 0x980:it 0x994:it 0x9bc:it 0x9ca:it 0xa06:it 0xa22:it 0xa36:bne.w 0xb7e:bne 0xbba:beq.w 0xcb4:bne 0xcd2:beq 0xd1e:beq 0xd3c:cbz 0xd4e:bne 0xd54:cbz 0xd74:beq.w 0xdae:ittt"}}
     ],
     "qum::v3::sign_trailer": [
-      {"sha256": "ebbf285f62c6f1dddcfee401d19b49e42a4b1fa553491eca4fc73b55ef05b131", "public": {"Public profile, hedge presence, fixed signature and key splits, allocation and cleanup. Signing status follows the permitted ML-DSA attempt verdict or SLH-DSA length admission": "0x10:bmi 0x1a:bhi 0x42:tbb 0x6e:beq.w 0x78:bpl 0xc8:beq.w 0x106:beq 0x11a:beq.w 0x128:beq 0x13a:bls.w 0x146:bpl 0x174:beq.w 0x190:cbz 0x1d0:bne.w 0x20c:beq 0x22a:beq 0x272:bne 0x2b4:ittt 0x2c4:beq 0x2ce:itt"}}
+      {"sha256": "bfc20d05a2410a637eb3cb1d92e4d73a779104bc167472eac9111612e1b80143", "public": {"Public profile, hedge presence, fixed signature and key splits, allocation and cleanup. Signing status follows the permitted ML-DSA attempt verdict or SLH-DSA length admission": "0x10:bmi 0x1a:bhi 0x42:tbb 0x6e:beq.w 0x78:bpl 0xc8:beq.w 0x106:beq 0x11a:beq.w 0x128:beq 0x13a:bls.w 0x146:bpl 0x174:beq.w 0x190:cbz 0x1d0:bne.w 0x20c:beq 0x22a:beq 0x272:bne 0x2b4:ittt 0x2c4:beq 0x2ce:itt"}}
     ],
     "qum::x25519::extend": [
       {"sha256": "59f5c76ef9c063e6c9d7bb696762d82b9012ad4436756221d1e7214544b0137d", "public": {"Fixed inversion-chain squaring count": "0x520:bne.w"}}
     ],
     "qum::x25519::x25519": [
-      {"sha256": "86f78c001652e4dc065dd70496dafdb91f724a29b1052fbde5f73f0c4227aecb", "public": {"Public bit indices for decode, ladder and encode, including 32-bit half selection for public shifts": "0x82:it 0x8e:it 0xc4:it 0xd4:it 0xfe:it 0x138:it 0x16e:it 0x1b2:it 0x1f6:it 0x216:it 0x224:bne.w 0x5aa6:bne.w 0x71d4:it 0x721e:it 0x7266:it 0x72ae:it 0x72fc:it 0x7318:bne.w"}}
+      {"sha256": "dbcbe55f6468d9037d46a364cf1064ef1cfa6efcf701325b9e14140770a8b91a", "public": {"Public bit indices for decode, ladder and encode, including 32-bit half selection for public shifts": "0x82:it 0x8e:it 0xc4:it 0xd4:it 0xfe:it 0x138:it 0x16e:it 0x1b2:it 0x1f6:it 0x216:it 0x224:bne.w 0x5aa6:bne.w 0x71d4:it 0x721e:it 0x7266:it 0x72ae:it 0x72fc:it 0x7318:bne.w"}}
     ],
     "qum::x25519::x25519_base": [
-      {"sha256": "b5e48bc04dcf0cec0540c81078d7b8cf89a33a5edc0ae4d034f9422d4a088e0c", "public": {}}
+      {"sha256": "660f0bfff4e72f2b97ab39380c878d1689cfcb8f5d1ca8a8b371e0655990265c", "public": {}}
     ]
   },
   "riscv32imac-unknown-none-elf": {
     "qum::chacha::aead_open": [
-      {"sha256": "41417876192a0565f2273db2f2a409a4d0da50515bc0943f45129189df3ce9e2", "public": {"Public input length is at least 16 bytes": "0x22:bltu", "Released equality bit after the full 16-byte XOR and OR fold": "0x16a:beqz"}}
+      {"sha256": "2437d46e53caf06584cda2312d82acdb4bcfd6ae88e98548af26dd29036eddf4", "public": {"Public input length is at least 16 bytes": "0x22:bltu", "Released equality bit after the full 16-byte XOR and OR fold": "0x16a:beqz"}}
     ],
     "qum::chacha::open_masked": [
-      {"sha256": "5a989c5f00842991ce9f591be9738fe454c4a92616d1a020fa3c54b26a7737f0", "public": {"Public sealed input has at least 16 tag bytes": "0x24:bgeu"}}
+      {"sha256": "4daa272e375a24a30fba0c639f6a71566108e2f353af4b6dae51253db2490f18", "public": {"Public sealed input has at least 16 tag bytes": "0x24:bgeu"}}
     ],
     "qum::envelope::scan": [
-      {"sha256": "403f94ed10c0baf7c869fff2c1f094306e2c09aab8129287b6ce5e071700f099", "public": {"Public stanza count and scan index": "0x34:beqz 0x58:bne"}}
+      {"sha256": "09e1f46bacb89d99f7c0d2c48be26313dcf25117f526db34a2f6650dd3447110", "public": {"Public stanza count and scan index": "0x34:beqz 0x58:bne"}}
     ],
     "qum::envelope::scan_stanza": [
-      {"sha256": "e0f7a414592fb3910d6472924f635a5fedacfddfbc3ebea5c4c725cfcc91f6e6", "public": {"Public stanza index is within the descriptor array": "0xe:bgeu", "Public key algorithm matches the stanza algorithm": "0x26:bne", "Public KEM ciphertext and wrap slice bounds": "0x2e:bltu 0x32:bltu 0x3a:bltu"}}
+      {"sha256": "0716144635c4087ba26af56920477cba0bf9395d1dd3784496aa0272af875205", "public": {"Public stanza index is within the descriptor array": "0xe:bgeu", "Public key algorithm matches the stanza algorithm": "0x26:bne", "Public KEM ciphertext and wrap slice bounds": "0x2e:bltu 0x32:bltu 0x3a:bltu"}}
     ],
     "qum::envelope::select_key": [
       {"sha256": "524e662263300bf119ace373e11e3ca202ec6d93ddc2679a3674870fa350b1e6", "public": {}}
@@ -362,7 +362,7 @@
       {"sha256": "4881348ad48961757f2dab56c9417db987a89c2b5627bfa200fb9e1f43c93faa", "public": {"Public fixed row width and vector or scalar loop bound": "0x1e:bne"}}
     ],
     "qum::frodokem::decaps_internal": [
-      {"sha256": "6a55eb88005086664f7a2d9f9ea3eeb2c5ebd348fcc850480d8e9779c55ddd45", "public": {"Public key and ciphertext lengths, and fixed wipe bounds": "0x42:bne 0x4c:bne 0x342:bne 0x354:bne 0x368:bne 0x37a:bne 0x38c:bne 0x39e:bne 0x3b0:bne 0x3c0:bne"}}
+      {"sha256": "eb5c5fc0ee84656d1d642b134490f0e48b4e55ea6bab88789d430b744bca07b2", "public": {"Public key and ciphertext lengths, and fixed wipe bounds": "0x42:bne 0x4c:bne 0x342:bne 0x354:bne 0x368:bne 0x37a:bne 0x38c:bne 0x39e:bne 0x3b0:bne 0x3c0:bne"}}
     ],
     "qum::frodokem::decode": [
       {"sha256": "65d5e6377e4b8682e13bf6d96792bca77473cb7427b984ed3c673ceb26b33c33", "public": {}}
@@ -371,13 +371,13 @@
       {"sha256": "a836a3157b83c9f4affc8176e7e17e0a2395b9d6b2698c59eeeac9a80507d57a", "public": {"Public fixed product width": "0x1e:bne"}}
     ],
     "qum::frodokem::encaps_internal": [
-      {"sha256": "9ef6c1d20666f43823c36c4937035d32959f8e440c323092eab451a60bcd56a5", "public": {"Public key and ciphertext buffer lengths, and fixed wipe bounds": "0x42:bne 0x4a:bne 0x108:bne 0x11a:bne 0x12c:bne 0x13e:bne 0x150:bne 0x162:bne 0x174:bne 0x184:bne"}}
+      {"sha256": "fae5043b5a26d5579fe499d326e82c5e8dc9e9cc4cbe6473372a9b751c4608b9", "public": {"Public key and ciphertext buffer lengths, and fixed wipe bounds": "0x42:bne 0x4a:bne 0x108:bne 0x11a:bne 0x12c:bne 0x13e:bne 0x150:bne 0x162:bne 0x174:bne 0x184:bne"}}
     ],
     "qum::frodokem::generate_row": [
-      {"sha256": "5412d18b304bd913778960124996cdb3c3e5022711bed8c3c926ece41965efb5", "public": {}}
+      {"sha256": "5cd0c7503c87f39cebfb68bef4bb37e317b4fd323db5a9ea5c0e16f3de6a541d", "public": {}}
     ],
     "qum::frodokem::keygen_internal": [
-      {"sha256": "31c41bc99c28d4045a93b9a18b780de689182bb44889c1ca4e50011caac3fd76", "public": {"Public output lengths, hash framing and fixed wipe bounds": "0xe:bne 0x18:bne 0x1de:bne 0x1ee:bne 0x20a:bne 0x21a:bne 0x22c:bne 0x23e:bne 0x250:bne 0x25a:bne 0x26c:bne 0x280:bne 0x292:bne 0x2a4:bne 0x2b6:bne 0x2c8:bne 0x2da:bne 0x2ea:bne"}}
+      {"sha256": "4a5466ef5bd26e765eaf5658a9ff39817b48fd8f213d16106538496e4a119054", "public": {"Public output lengths, hash framing and fixed wipe bounds": "0xe:bne 0x18:bne 0x1de:bne 0x1ee:bne 0x20a:bne 0x21a:bne 0x22c:bne 0x23e:bne 0x250:bne 0x25a:bne 0x26c:bne 0x280:bne 0x292:bne 0x2a4:bne 0x2b6:bne 0x2c8:bne 0x2da:bne 0x2ea:bne"}}
     ],
     "qum::frodokem::pack": [
       {"sha256": "7ff94576b4f945fa6824dd1898ab809748d57f214eafb94e82b3f52bdcaec78a", "public": {}},
@@ -385,23 +385,23 @@
       {"sha256": "71f06957e32df8402fb33da23cf3d35d32c46485d1e8dc73c83cfaec22fc22d0", "public": {"Public coefficient and row counters and fixed widths": "0x8c:bne 0xae:bne 0xce:bne 0xee:bne 0x10e:bne 0x12e:bne 0x14e:bne 0x16e:bne"}}
     ],
     "qum::frodokem::product_as": [
-      {"sha256": "88fadc846e1e5a2d036d33d6fbed0fbee51da485a8adabc47ab00dab33799141", "public": {"Public generated row counter": "0x1ca:bne"}}
+      {"sha256": "746e9bccc2e65e5b87b2fd17270e6996586a14cccc8ef849ffdab2149489971f", "public": {"Public generated row counter": "0x1ca:bne"}}
     ],
     "qum::frodokem::product_sa": [
-      {"sha256": "2640d8e3603b13aba1b17424121586757521d4b542d7acba02b5d99c60240b0a", "public": {"Public generated row counter": "0x128:bne"}}
+      {"sha256": "b92c615a160bb3f25bc16446558ab4cbee5dc30f6cca0a8a77ac9c1a1866829f", "public": {"Public generated row counter": "0x128:bne"}}
     ],
     "qum::frodokem::product_sb": [
-      {"sha256": "e66d9d69ebe9d7b2a39a78c9b2227af17d18f80c1bd4fff003e52f312d2f99fc", "public": {"Public packed public-key row counter": "0x10e:bne"}}
+      {"sha256": "d26ebf4d90ab2494adcb45b587161d75a58cb48b43bb0b9338a2981e41cf29c3", "public": {"Public packed public-key row counter": "0x10e:bne"}}
     ],
     "qum::frodokem::recover_product": [
-      {"sha256": "bd6d12d96e68301b4c11df1d93a9497d7d8ffd8aa36ccb0589b89dae02016b1f", "public": {"Public ciphertext and expanded-key row bounds, and fixed wipe bounds": "0x22c:bne 0x23c:bne 0x248:bne 0x254:bne 0x25e:bne 0x268:bne 0x272:bne 0x27c:bne 0x28c:bne"}}
+      {"sha256": "6369f0637bf3da8ea6e7347ddf1af87389aef963865d0bc6b62640830079970f", "public": {"Public ciphertext and expanded-key row bounds, and fixed wipe bounds": "0x22c:bne 0x23c:bne 0x248:bne 0x254:bne 0x25e:bne 0x268:bne 0x272:bne 0x27c:bne 0x28c:bne"}}
     ],
     "qum::frodokem::reencrypt": [
-      {"sha256": "156f17179a56b401b95b9a76efab2231985703c601d8e14098f6cef4cc0b4cbf", "public": {"Public fixed-length expansion, matrix and wipe bounds": "0x1b2:bne 0x1c2:bne 0x1d4:bne 0x1e4:bne 0x1f6:bne 0x208:bne 0x21a:bne 0x22a:bne"}}
+      {"sha256": "5f325c9cd3d576c6507e12926cd9e520ca4251d0d579d55a51c1e549f6791047", "public": {"Public fixed-length expansion, matrix and wipe bounds": "0x1b2:bne 0x1c2:bne 0x1d4:bne 0x1e4:bne 0x1f6:bne 0x208:bne 0x21a:bne 0x22a:bne"}}
     ],
     "qum::frodokem::sample_matrix": [
-      {"sha256": "4e7cec0dd85430b3ef7e898db0bc686e73fe1c129b3b2d3022f814b7fa29e04b", "public": {"Public row counters, SHAKE block cursor, refill and slice bounds": "0x3e:beq 0x6c:beq 0x70:bne 0x8a:beq 0x9e:bgez 0xbe:bne 0xd4:bltu 0xd8:beq 0x10a:beq 0x10e:bne 0x12a:beq 0x13e:bgez 0x15e:bne 0x19a:beq 0x19e:bne 0x1ba:beq 0x1ce:bgez 0x1ee:bne 0x22a:beq 0x22e:bne 0x24a:beq 0x25e:bgez 0x27e:bne 0x2ba:beq 0x2be:bne 0x2da:beq 0x2ee:bgez 0x30e:bne 0x34a:beq 0x34e:bne 0x36a:beq 0x37e:bgez 0x39e:bne 0x3da:beq 0x3de:bne 0x3fa:beq 0x40e:bgez 0x42e:bne 0x46a:bne 0x484:beq 0x498:bgez 0x4b8:bne"}},
-      {"sha256": "22e11cd56991407ad73929c4b0bd4cb46eb96a967d30c123921366061fac6104", "public": {"Public row counters, SHAKE block cursor, refill and slice bounds": "0x70:beq 0x74:bne 0x8e:beq 0xa2:bgez 0xc2:bne 0xc8:bltu 0xcc:bne 0xfc:beq 0x12e:beq 0x132:bne 0x14c:beq 0x160:bgez 0x180:bne 0x1ae:beq 0x1e0:beq 0x1e4:bne 0x1fe:beq 0x212:bgez 0x232:bne 0x25c:beq 0x28e:beq 0x292:bne 0x2ac:beq 0x2c0:bgez 0x2e0:bne 0x30e:beq 0x340:beq 0x344:bne 0x35e:beq 0x372:bgez 0x392:bne 0x3bc:beq 0x3ee:beq 0x3f2:bne 0x40c:beq 0x420:bgez 0x440:bne 0x46a:beq 0x49c:beq 0x4a0:bne 0x4ba:beq 0x4ce:bgez 0x4ee:bne 0x518:beq 0x54a:beq 0x54e:bne 0x568:beq 0x57c:bgez 0x59c:bne"}}
+      {"sha256": "a384f0c38c56091ac25c181091aae9adbfe03423a3a28c8326ebd3476655e552", "public": {"Public row counters, SHAKE block cursor, refill and slice bounds": "0x3e:beq 0x6c:beq 0x70:bne 0x8a:beq 0x9e:bgez 0xbe:bne 0xd4:bltu 0xd8:beq 0x10a:beq 0x10e:bne 0x12a:beq 0x13e:bgez 0x15e:bne 0x19a:beq 0x19e:bne 0x1ba:beq 0x1ce:bgez 0x1ee:bne 0x22a:beq 0x22e:bne 0x24a:beq 0x25e:bgez 0x27e:bne 0x2ba:beq 0x2be:bne 0x2da:beq 0x2ee:bgez 0x30e:bne 0x34a:beq 0x34e:bne 0x36a:beq 0x37e:bgez 0x39e:bne 0x3da:beq 0x3de:bne 0x3fa:beq 0x40e:bgez 0x42e:bne 0x46a:bne 0x484:beq 0x498:bgez 0x4b8:bne"}},
+      {"sha256": "5e0b1b1f9d69fa7321ac2e5051ec7084792ada46bf15a9ce5d1de6f0b40e7bfc", "public": {"Public row counters, SHAKE block cursor, refill and slice bounds": "0x70:beq 0x74:bne 0x8e:beq 0xa2:bgez 0xc2:bne 0xc8:bltu 0xcc:bne 0xfc:beq 0x12e:beq 0x132:bne 0x14c:beq 0x160:bgez 0x180:bne 0x1ae:beq 0x1e0:beq 0x1e4:bne 0x1fe:beq 0x212:bgez 0x232:bne 0x25c:beq 0x28e:beq 0x292:bne 0x2ac:beq 0x2c0:bgez 0x2e0:bne 0x30e:beq 0x340:beq 0x344:bne 0x35e:beq 0x372:bgez 0x392:bne 0x3bc:beq 0x3ee:beq 0x3f2:bne 0x40c:beq 0x420:bgez 0x440:bne 0x46a:beq 0x49c:beq 0x4a0:bne 0x4ba:beq 0x4ce:bgez 0x4ee:bne 0x518:beq 0x54a:beq 0x54e:bne 0x568:beq 0x57c:bgez 0x59c:bne"}}
     ],
     "qum::frodokem::sample_word": [
       {"sha256": "ebef9354bc087bfb2790b4ed50b1f792ed21aed38873ac1b78b11f6be417052d", "public": {}}
@@ -410,7 +410,7 @@
       {"sha256": "4b79e18c06c5a312904c3a590279e80eb281545df0bd0d6fca713e488ab55b82", "public": {"Public fixed ciphertext and key widths": "0xc2:bne 0xea:bne 0x110:bne 0x134:bne 0x15a:bne 0x180:bne 0x1a6:bne 0x1ca:bne 0x2a6:bne 0x2f2:bne"}}
     ],
     "qum::frodokem::unpack_row": [
-      {"sha256": "713e1f23c23b1cc40c57168275f63c76e9e934bd2c40dfbaf6a757b9073d4e08", "public": {"Public row and slice bounds, fixed widths and vectorization checks": "0xa:bgeu 0x12:bgeu 0x30:bnez"}},
+      {"sha256": "f2b7a16193f8504d628241e643ecc3094d942e03c985cf82003ad15b3f6248bc", "public": {"Public row and slice bounds, fixed widths and vectorization checks": "0xa:bgeu 0x12:bgeu 0x30:bnez"}},
       {"sha256": "c9e63c731572ce71aab72327417ad83436ef551445d211160a49f4be69606dcc", "public": {"Public row and slice bounds, fixed widths and vectorization checks": "0x22:bne"}},
       {"sha256": "487717a4bd7c71ffdd49c8bc5708c4a99c669017045f1912d3cacf949a73b53c", "public": {}}
     ],
@@ -419,10 +419,10 @@
       {"sha256": "04ae33a3c797bb9835c7cfb334f618b48493a397030670952aa68936e8aca1cc", "public": {"Public ciphertext scan and key selection bounds": "0x28:bne 0x66:bne"}}
     ],
     "qum::keys::_$LT$impl$u20$qum..keys..wire..SecretKey$GT$::unlock": [
-      {"sha256": "db040f94fa995ba1dce30248af0d4a93830d5b05050d40725261fd7e9a61d03c", "public": {"Public key-file framing, parameters and slice bounds": "0x34:bne 0x66:bgeu 0x1ac:bgeu", "Public passphrase length": "0x5e:bgeu", "KDF status from public parameters and allocation": "0x88:bnez", "AAD allocation and cleanup": "0x220:beqz", "Released full-tag verdict returned by aead_open": "0x28e:bne", "Authenticated seed buffer length, capacity and wipe counters": "0x2ee:beqz 0x2fe:bnez 0x300:beqz"}}
+      {"sha256": "741e4db5b53610d4ca09cba92783e018a2bcb6a1ad7fdb02f605d59a78c98c45", "public": {"Public key-file framing, parameters and slice bounds": "0x34:bne 0x66:bgeu 0x1ac:bgeu", "Public passphrase length": "0x5e:bgeu", "KDF status from public parameters and allocation": "0x88:bnez", "AAD allocation and cleanup": "0x220:beqz", "Released full-tag verdict returned by aead_open": "0x28e:bne", "Authenticated seed buffer length, capacity and wipe counters": "0x2ee:beqz 0x2fe:bnez 0x300:beqz"}}
     ],
     "qum::keys::wire::SecretKey::from_seed": [
-      {"sha256": "d2f03c40fd4dec72614276b535e8e5409d1921f93f71b921634379cac18e59d2", "public": {"Public algorithm, seed and buffer widths, allocation and copy or wipe schedules. Primitive expansion status includes the existing ML-DSA sampling outcome": "0x3c:bltu 0x54:bne 0x23c:bne 0x244:blt 0x248:bnez 0x264:beqz 0x280:bne 0x296:bne 0x2ac:bne 0x2c2:bne 0x2e8:bne 0x5d4:beqz 0x612:beqz 0x64e:bnez 0x67c:beqz 0x682:beqz 0x686:bne 0x6f4:beqz 0x6fc:beq 0x702:bne 0x720:bne 0x728:beqz 0x734:bgeu 0x886:bne 0x890:bne 0x8e6:beq 0x8f0:bne 0xa40:bne 0xa4a:bne 0xa56:bne 0xa62:bltu 0xa8c:bne 0xaa6:beqz 0xae2:beqz 0xb02:bnez 0xbe0:bnez"}}
+      {"sha256": "14f0ba257ea7d134fe846fcec27af372445cee2f36d37585bec4c3996c86186e", "public": {"Public algorithm, seed and buffer widths, allocation and copy or wipe schedules. Primitive expansion status includes the existing ML-DSA sampling outcome": "0x3c:bltu 0x54:bne 0x23c:bne 0x244:blt 0x248:bnez 0x264:beqz 0x280:bne 0x296:bne 0x2ac:bne 0x2c2:bne 0x2e8:bne 0x5d4:beqz 0x612:beqz 0x64e:bnez 0x67c:beqz 0x682:beqz 0x686:bne 0x6f4:beqz 0x6fc:beq 0x702:bne 0x720:bne 0x728:beqz 0x734:bgeu 0x886:bne 0x890:bne 0x8e6:beq 0x8f0:bne 0xa40:bne 0xa4a:bne 0xa56:bne 0xa62:bltu 0xa8c:bne 0xaa6:beqz 0xae2:beqz 0xb02:bnez 0xbe0:bnez"}}
     ],
     "qum::kpke::compress_poly": [
       {"sha256": "9163c3ee4b58ff1033b79159e6f042852c049c98ce97a106e3bbf75799588961", "public": {"Loop over 256 coefficients": "0x2c:bne"}},
@@ -432,28 +432,28 @@
       {"sha256": "8288880d218313a2656bfe06b033b8c723e5284f87c1c155083de6313e1e11fa", "public": {"Loop over 256 coefficients": "0x2c:bne"}}
     ],
     "qum::mldsa::arith::ntt": [
-      {"sha256": "03eb31d72c468dad26f1139df8ff0b3c373e0d1fc5a6d678266b91c1e0545b07", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0x48:bltu 0x66:beq 0x82:bltu 0x144:bnez 0x152:bltu 0x15a:bnez"}}
+      {"sha256": "fd6ff127f0020b396b9f5891a5a0390a097da8cdaa5a731326f9423b0e337ca2", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0x48:bltu 0x66:beq 0x82:bltu 0x144:bnez 0x152:bltu 0x15a:bnez"}}
     ],
     "qum::mldsa::arith::ntt_inv": [
-      {"sha256": "f6aad44a3e2282ab27c35521ce12f5255423ea7b8257cdc5b1116f3a94199676", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0x64:bltu 0x7c:beq 0x84:bgeu 0x140:bltu 0x148:bltu 0x150:bltu 0x1e2:bne"}}
+      {"sha256": "bcbcc1a02e32db60cf52e55f63aa3baa505640267f9736d38c7154ce5a79217f", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0x64:bltu 0x7c:beq 0x84:bgeu 0x140:bltu 0x148:bltu 0x150:bltu 0x1e2:bne"}}
     ],
     "qum::mldsa::matrix_product_row": [
-      {"sha256": "83603afc8150b21ab7bb5c57eeaae650eafd7f75e9f8a785be4a4b74a8ee0dcc", "public": {"Public column count, coefficient index and matrix row bounds": "0x2c:beqz 0x50:beq 0x10c:bne 0x11a:bne"}}
+      {"sha256": "369bcfc1fdec46c622a83722355b6e82688850808834594eb3da0a72579ca1cf", "public": {"Public column count, coefficient index and matrix row bounds": "0x2c:beqz 0x50:beq 0x10c:bne 0x11a:bne"}}
     ],
     "qum::mldsa::sampling::sample_in_ball": [
-      {"sha256": "ac1a9c151b24f8ec5c6d036da065e21c0800ba9b099e3a37cbab178e1ce22c19", "public": {"Public tau, XOF scan index, coefficient scan index and their bounds checks": "0x68:beqz 0x9e:bltu 0x122:bne 0x12a:beq 0x148:beqz 0x158:beqz 0x176:bne 0x184:bgeu 0x1a0:bne"}}
+      {"sha256": "5e4b72022f9f2ebce76b01975f0185f5143491b168bb1394ff4094ac9547a1db", "public": {"Public tau, XOF scan index, coefficient scan index and their bounds checks": "0x68:beqz 0x9e:bltu 0x122:bne 0x12a:beq 0x148:beqz 0x158:beqz 0x176:bne 0x184:bgeu 0x1a0:bne"}}
     ],
     "qum::ntt::multiply_ntts_dispatched": [
-      {"sha256": "417e377e2fba6f08c7f62cd3f415f22c72fcc13abbbfe7ca3c5defa273c60992", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0xc2:bne"}}
+      {"sha256": "9b81565cf54abc9a246212895e01c390d7f0b38efd5c201a2a28d30e2f5dbfe9", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0xc2:bne"}}
     ],
     "qum::ntt::ntt": [
-      {"sha256": "f96d161bef6d0ecd6eec50d3fec1106868069b0d194ccbcc5aa7ff8250da0e16", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0x42:bltu 0x56:beq 0x6e:beq 0x76:bgeu 0xde:bltu 0xe6:bltu 0xee:bltu"}}
+      {"sha256": "45d15d8ba86bccdb807f72b8a92250d68be7f21fef22f7488de94e47b74d0b9f", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0x42:bltu 0x56:beq 0x6e:beq 0x76:bgeu 0xde:bltu 0xe6:bltu 0xee:bltu"}}
     ],
     "qum::ntt::ntt_inv": [
-      {"sha256": "c8f9504a3705faf622fb05fe477f6db7765e7de3580a18d14139ff4f21b56acc", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0x52:bltu 0x6a:beq 0x72:bgeu 0xd8:bltu 0xe0:bltu 0xe4:bltu 0x10c:bne"}}
+      {"sha256": "286a0971b688e65b231011c278b6f12973dd570fb5733b9e96ed7c6cca47a8ee", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0x52:bltu 0x6a:beq 0x72:bgeu 0xd8:bltu 0xe0:bltu 0xe4:bltu 0x10c:bne"}}
     ],
     "qum::poly1305::authenticate": [
-      {"sha256": "9026a85de6bc37ae1c22b0d085b27283e0856ad37addd3a0e25a1eefa2e0aa16", "public": {"Public input length, block counter, padded-tail length and slice bounds": "0xde:beqz 0xe8:bltu 0xf2:bltu 0xf6:bltu 0x11e:bltu 0x122:beqz 0x12e:bltu 0x138:bltu 0x13c:bltu 0x164:bltu"}}
+      {"sha256": "022a7b4df9ce780a8803992fa5d17cad7d00bda6e2927192dbe4c51ed8707fc2", "public": {"Public input length, block counter, padded-tail length and slice bounds": "0xde:beqz 0xe8:bltu 0xf2:bltu 0xf6:bltu 0x11e:bltu 0x122:beqz 0x12e:bltu 0x138:bltu 0x13c:bltu 0x164:bltu"}}
     ],
     "qum::poly1305::load": [
       {"sha256": "f023252df7ccf43b693f4cd63e56d7f769f3f119c508dd6344a51ab8bcebbcb4", "public": {"Public input length, block counter, padded-tail length and slice bounds": "0x2:bne 0x1e:beqz 0x2a:beq 0x38:beq 0x46:beq 0x54:beq 0x62:beq 0x70:beq 0x7e:beq 0x8c:beq 0x9a:beq 0xa8:beq 0xb6:beq 0xc4:beq 0xd2:beq 0xe0:beq"}}
@@ -462,34 +462,34 @@
       {"sha256": "caaeedfd1c16252e856c86e6f0b8345e6060c73091a11a88e1dec08d89e52548", "public": {}}
     ],
     "qum::slhdsa::hash_message": [
-      {"sha256": "e4df9717d160de42a86ac54b716d537cffce2ff432bbdaaae7d1f81ee272f06a", "public": {"Public message framing, optional context and fragment lengths": "0x50:bne 0x54:beqz 0x68:bltu 0x7c:beq 0x8e:bne 0x96:beqz 0xa2:bgeu 0xc0:bgeu"}}
+      {"sha256": "3a771103d5f0b65572f280bfb256074de4a973c14213802a5a500ce40d4fa7a8", "public": {"Public message framing, optional context and fragment lengths": "0x50:bne 0x54:beqz 0x68:bltu 0x7c:beq 0x8e:bne 0x96:beqz 0xa2:bgeu 0xc0:bgeu"}}
     ],
     "qum::slhdsa::sign_inner": [
-      {"sha256": "f1fe5b0a654b0bcff70a7fb6a06f4b3c1fe8ea19c8d3c4edb8407e1a8a3e667e", "public": {"Public parameter set, optional fields, buffer lengths and copy bounds": "0x28:beqz 0x2e:bgeu 0x4e:bne 0x58:bne 0x5e:bnez 0x7a:bne 0x84:bne 0x8c:bnez 0xa8:bne 0xb2:bne 0xb8:bnez 0xd4:bne 0xde:bne 0xe4:bnez 0x102:bne 0x10c:bne 0x112:bnez 0x130:bne 0x13a:bne 0x142:beqz 0x146:bne 0x1b0:bltu 0x1e0:beqz 0x208:bltu 0x218:beqz 0x22a:bne 0x280:bgeu 0x28a:bltu"}}
+      {"sha256": "018cf66376e6be94f3168675bba8539d902065a4b5beb2a137c4ceb7010dbca8", "public": {"Public parameter set, optional fields, buffer lengths and copy bounds": "0x28:beqz 0x2e:bgeu 0x4e:bne 0x58:bne 0x5e:bnez 0x7a:bne 0x84:bne 0x8c:bnez 0xa8:bne 0xb2:bne 0xb8:bnez 0xd4:bne 0xde:bne 0xe4:bnez 0x102:bne 0x10c:bne 0x112:bnez 0x130:bne 0x13a:bne 0x142:beqz 0x146:bne 0x1b0:bltu 0x1e0:beqz 0x208:bltu 0x218:beqz 0x22a:bne 0x280:bgeu 0x28a:bltu"}}
     ],
     "qum::slhdsa::sign_with_randomness": [
-      {"sha256": "7904f07e008ba73cf115f951337be18635b4093437dccf28dfd1417f277efb7f", "public": {}}
+      {"sha256": "209a764f16309b2d51b58678547b32a8179e90648730a6b95bb5f4201dc7749f", "public": {}}
     ],
     "qum::slhdsa::slh_keygen_internal": [
-      {"sha256": "6bfd0f0ba38aaefdc3d9ada97f6d9dfdbb73d2976f2542151c8100f7ea60a19c", "public": {"Public parameter set, exact seed and output lengths and copy bounds": "0x2c:bne 0x30:bne 0x34:bne 0x40:bne 0x4a:bne 0xba:bltu 0xce:beqz 0xe0:bne 0xf8:bltu 0x10c:beqz 0x11e:bne 0x126:bltu 0x134:beqz 0x144:bne 0x15c:bltu 0x16e:beqz 0x180:bne 0x198:bltu 0x1a8:beqz 0x1ba:bne"}}
+      {"sha256": "144005a27d6124fd5eb7302d1c7a0cb6d555d661f8e9356cb6f5713d6d3a60b7", "public": {"Public parameter set, exact seed and output lengths and copy bounds": "0x2c:bne 0x30:bne 0x34:bne 0x40:bne 0x4a:bne 0xba:bltu 0xce:beqz 0xe0:bne 0xf8:bltu 0x10c:beqz 0x11e:bne 0x126:bltu 0x134:beqz 0x144:bne 0x15c:bltu 0x16e:beqz 0x180:bne 0x198:bltu 0x1a8:beqz 0x1ba:bne"}}
     ],
     "qum::slhdsa::tree::chain": [
-      {"sha256": "d0e77d60960275141582abfa27396509bef69be2edba782a673a45e7cb7273f5", "public": {"Public 15-step counter, byte count and slice bounds": "0x9e:beqz 0xb0:bltu 0x17e:beqz 0x19a:bne 0x1d4:bne 0x2ca:bne"}}
+      {"sha256": "d6b59f22c7aaf8a0b242c1ef957f0a378af707af83d8ebe7da89fe85a00f159a", "public": {"Public 15-step counter, byte count and slice bounds": "0x9e:beqz 0xb0:bltu 0x17e:beqz 0x19a:bne 0x1d4:bne 0x2ca:bne"}}
     ],
     "qum::slhdsa::tree::hash_address": [
-      {"sha256": "4ead30196b1c155b520e2975334a452d9a769b6c6b1d95159c399558a0d8ce55", "public": {"Public parameter-set output length and copy bounds": "0x56:bgeu 0x5a:beqz 0x64:bne 0xb2:bne 0x1d6:beq 0x1e0:beq 0x1ea:beq 0x1f4:beq 0x1fe:beq 0x208:beq 0x214:beq 0x220:beq 0x22c:beq 0x238:beq 0x244:beq 0x250:beq 0x25c:beq 0x268:beq 0x274:beq 0x280:beq 0x28c:beq 0x298:beq 0x2a4:beq 0x2b0:beq 0x2bc:beq 0x2c8:beq 0x2d4:beq 0x2e0:beq 0x2ec:bne 0x31c:bne 0x332:bne 0x346:bne 0x356:bne 0x362:bne"}}
+      {"sha256": "016a5dc67e6b725e41c8f79b2dabf21a0575ae54678d8b270620e80ebfc4acef", "public": {"Public parameter-set output length and copy bounds": "0x56:bgeu 0x5a:beqz 0x64:bne 0xb2:bne 0x1d6:beq 0x1e0:beq 0x1ea:beq 0x1f4:beq 0x1fe:beq 0x208:beq 0x214:beq 0x220:beq 0x22c:beq 0x238:beq 0x244:beq 0x250:beq 0x25c:beq 0x268:beq 0x274:beq 0x280:beq 0x28c:beq 0x298:beq 0x2a4:beq 0x2b0:beq 0x2bc:beq 0x2c8:beq 0x2d4:beq 0x2e0:beq 0x2ec:bne 0x31c:bne 0x332:bne 0x346:bne 0x356:bne 0x362:bne"}}
     ],
     "qum::slhdsa::tree::wots_digits": [
-      {"sha256": "080af9f8ffa2008070475544fd7982f96f61bb3da0023ba83d43db89d4a85c7f", "public": {"Public digit counts, bit positions and input bounds": "0x3e:bgeu 0x44:beqz 0x4e:bgeu 0x9a:bnez 0xae:bne 0xb6:bgeu"}}
+      {"sha256": "0b7cdbc690785bc4b317d0b8fa8cd6b52989cf988cf98e048df26f4cf0921f1a", "public": {"Public digit counts, bit positions and input bounds": "0x3e:bgeu 0x44:beqz 0x4e:bgeu 0x9a:bnez 0xae:bne 0xb6:bgeu"}}
     ],
     "qum::v3::encrypt_bytes_derand_with_composite_hedging": [
-      {"sha256": "b835d1f30df811a451a559296e22ef44e032783f71f7c2e6380775ceacc5aee9", "public": {"Public driver outcome, output allocation and cleanup": "0x34:bne 0x58:beqz"}}
+      {"sha256": "7f675d42448a270bb4238c30d83b166a39c46d260b23147a84d013cd85e75b24", "public": {"Public driver outcome, output allocation and cleanup": "0x34:bne 0x58:beqz"}}
     ],
     "qum::v3::encrypt_using": [
-      {"sha256": "2d80b8ce6002519098923ff1ecdb54d77177d486ce17745131f3ea711ced9e69", "public": {"Public signer and hedge presence, header and record layout, input and output counts or status, allocation and wipe lengths, and the completed signer result": "0x42:beqz 0x52:bne 0x8c:bne 0x96:beqz 0xfc:bltu 0x100:beqz 0x168:beqz 0x190:beqz 0x19c:bltu 0x1a6:bltu 0x1aa:bltu 0x1c2:bne 0x1cc:bnez 0x1d6:bltu 0x1e0:bltu 0x1e6:bltu 0x200:beqz 0x208:bnez 0x212:bltu 0x21c:bltu 0x220:bgeu 0x230:bnez 0x234:bltu 0x23a:bne 0x23e:beq 0x2d8:bgeu 0x314:bltu 0x318:beqz 0x332:beqz 0x356:beqz 0x3ac:bne 0x3fa:beqz 0x430:bne 0x454:beqz 0x4ae:beq 0x4e0:beqz 0x4f6:bne 0x4fe:beqz 0x518:beqz 0x566:beqz"}}
+      {"sha256": "456bfc5e5ac06086d7dc6b405018daa4eb1021c76171c76d0981bf0102ff07b4", "public": {"Public signer and hedge presence, header and record layout, input and output counts or status, allocation and wipe lengths, and the completed signer result": "0x42:beqz 0x52:bne 0x8c:bne 0x96:beqz 0xfc:bltu 0x100:beqz 0x168:beqz 0x190:beqz 0x19c:bltu 0x1a6:bltu 0x1aa:bltu 0x1c2:bne 0x1cc:bnez 0x1d6:bltu 0x1e0:bltu 0x1e6:bltu 0x200:beqz 0x208:bnez 0x212:bltu 0x21c:bltu 0x220:bgeu 0x230:bnez 0x234:bltu 0x23a:bne 0x23e:beq 0x2d8:bgeu 0x314:bltu 0x318:beqz 0x332:beqz 0x356:beqz 0x3ac:bne 0x3fa:beqz 0x430:bne 0x454:beqz 0x4ae:beq 0x4e0:beqz 0x4f6:bne 0x4fe:beqz 0x518:beqz 0x566:beqz"}}
     ],
     "qum::v3::sign_trailer": [
-      {"sha256": "fe1f9b55096fa849fd7993cd284b5f13d6f90c870776237ff17fe38613ea0ce7", "public": {"Public profile, hedge presence, fixed signature and key splits, allocation and cleanup. Signing status follows the permitted ML-DSA attempt verdict or SLH-DSA length admission": "0x22:bltz 0x2e:bltu 0x88:beqz 0x90:bgez 0xee:beqz 0x12e:beq 0x150:beqz 0x156:beqz 0x178:bgeu 0x182:bgez 0x1b4:beqz 0x1da:beqz 0x220:bne 0x262:beqz 0x286:beqz 0x2d8:bne 0x31a:beqz 0x330:beq 0x338:beqz"}}
+      {"sha256": "3a83d86e284c23dbaf471337e7ae046b89f324fb6c45667b504cae091df89663", "public": {"Public profile, hedge presence, fixed signature and key splits, allocation and cleanup. Signing status follows the permitted ML-DSA attempt verdict or SLH-DSA length admission": "0x22:bltz 0x2e:bltu 0x88:beqz 0x90:bgez 0xee:beqz 0x12e:beq 0x150:beqz 0x156:beqz 0x178:bgeu 0x182:bgez 0x1b4:beqz 0x1da:beqz 0x220:bne 0x262:beqz 0x286:beqz 0x2d8:bne 0x31a:beqz 0x330:beq 0x338:beqz"}}
     ],
     "qum::x25519::extend": [
       {"sha256": "0a0c4f178ba66ae1ef3b05d64cc402feb46a3e62dac92aae02c9f8b4a8546a0f", "public": {"Fixed inversion-chain squaring count": "0xe5c:bnez"}}
@@ -498,24 +498,24 @@
       {"sha256": "b3eb7fbe3eacfd2bb8b2b08c3d00ea9fa51d42ac1e7bc074ba438e63ef2707a1", "public": {}}
     ],
     "qum::x25519::x25519": [
-      {"sha256": "c1bf418e92e6546843f64e3811e97f4c9fb3bd8a73fdff802b4db0c489a80a0e", "public": {"Public bit indices for decode, ladder and encode, including 32-bit half selection for public shifts": "0x1f6:bne 0x68e:bne 0x49aa:beq 0x49d0:bgez"}}
+      {"sha256": "f1f5d1285c1985dbd402938a460d4d085a23ff22788b31b995d74ee534a2272e", "public": {"Public bit indices for decode, ladder and encode, including 32-bit half selection for public shifts": "0x1f6:bne 0x68e:bne 0x49aa:beq 0x49d0:bgez"}}
     ],
     "qum::x25519::x25519_base": [
-      {"sha256": "ea1825848cc565fdea13bc496d27e24db1d80c46fc810e5502e6a182da1eabd5", "public": {}}
+      {"sha256": "79e0070000bda39572cea5b90989aefc61836256141c3265e329864c61daf6a3", "public": {}}
     ]
   },
   "wasm32-unknown-unknown": {
     "qum::chacha::aead_open": [
-      {"sha256": "0e71f86fea8cfb24122c241e23c1ab85d9e1cf2f559dd5b6db4cacfb237975d9", "public": {"Public input length is at least 16 bytes": "0x20:br_if", "Released equality bit after the full 16-byte XOR and OR fold": "0x1a9:br_if"}}
+      {"sha256": "ff4f396d58afdc38c7d3f5a13827702b2af1ea392e10b255b6722865748949a8", "public": {"Public input length is at least 16 bytes": "0x20:br_if", "Released equality bit after the full 16-byte XOR and OR fold": "0x1a9:br_if"}}
     ],
     "qum::chacha::open_masked": [
-      {"sha256": "40c8ecf73481b04f61fd48cef9fe99178774deb26aff3b4cd67ac321ecdc5c6b", "public": {"Public sealed input has at least 16 tag bytes": "0x25:br_if"}}
+      {"sha256": "afccfb5c206ad460c287e401dc070b25363b246d13b81684d1d8f80559ec6773", "public": {"Public sealed input has at least 16 tag bytes": "0x25:br_if"}}
     ],
     "qum::envelope::scan": [
-      {"sha256": "2b28e8ea64d677276b26d7540dc7619ba5aef574bf19f8a1e47e5a4f505ef5e4", "public": {"Public stanza count and scan index": "0x47:br_if 0x73:br_if"}}
+      {"sha256": "1574f8f4e2cee3d410a03d34eda8fce34a97d9500ac02f95a1d6762b2a10ea7b", "public": {"Public stanza count and scan index": "0x47:br_if 0x73:br_if"}}
     ],
     "qum::envelope::scan_stanza": [
-      {"sha256": "1adbf1275455d999e2293813ee0568fe973e822ab3d168b2e2b69acc854937d4", "public": {"Public stanza index is within the descriptor array": "0x23:br_if", "Public key algorithm matches the stanza algorithm": "0x42:br_if", "Public KEM ciphertext and wrap slice bounds": "0x53:br_if 0x5a:br_if 0x66:br_if"}}
+      {"sha256": "2328ac4f53c9e29f45bfbba92bcdf5f85ecd59d15f77fe2b78f303435fa80c1b", "public": {"Public stanza index is within the descriptor array": "0x23:br_if", "Public key algorithm matches the stanza algorithm": "0x42:br_if", "Public KEM ciphertext and wrap slice bounds": "0x53:br_if 0x5a:br_if 0x66:br_if"}}
     ],
     "qum::envelope::select_key": [
       {"sha256": "444ace4af4da68a840114a0adde01d40bdfc69c124f67608cb72e896c6dfdf2d", "public": {}}
@@ -528,7 +528,7 @@
       {"sha256": "b3cc7ee2b921a499cac4402056fe312b502547f42021eb85c007ba4a7db51230", "public": {}}
     ],
     "qum::frodokem::decaps_internal": [
-      {"sha256": "5d9c41d05cb62ca11f71e44ebce9410484108935e6017ad3c822901ed3e85a88", "public": {"Public key and ciphertext lengths, and fixed wipe bounds": "0x24:br_if 0x2d:br_if 0x3b3:br_if 0x429:br_if 0x49f:br_if 0x515:br_if 0x58b:br_if 0x601:br_if 0x677:br_if 0x6ed:br_if"}}
+      {"sha256": "c3d9bb428c28e7b038a7ce7b684110ee54d02105e37d9cfe5bd17067e9d9aeaf", "public": {"Public key and ciphertext lengths, and fixed wipe bounds": "0x24:br_if 0x2d:br_if 0x3b3:br_if 0x429:br_if 0x49f:br_if 0x515:br_if 0x58b:br_if 0x601:br_if 0x677:br_if 0x6ed:br_if"}}
     ],
     "qum::frodokem::decode": [
       {"sha256": "8b5c502d2fc90e2dac6dabf57020228a3d3851858a37de12d5ada68abb07c736", "public": {}}
@@ -537,13 +537,13 @@
       {"sha256": "4253b052a4739d0b46cb49e2156a4eff0d65193354cd69c6dc68ab3280374fc7", "public": {"Public fixed product width": "0x74:br_if"}}
     ],
     "qum::frodokem::encaps_internal": [
-      {"sha256": "daf1732b564517b45d0e065355cc9a023d5f5f442e86407e90be2dc4b612ff65", "public": {"Public key and ciphertext buffer lengths, and fixed wipe bounds": "0x24:br_if 0x2d:br_if 0x116:br_if 0x18c:br_if 0x202:br_if 0x278:br_if 0x2ee:br_if 0x364:br_if 0x3da:br_if 0x450:br_if"}}
+      {"sha256": "3bfb7a4271b41ce213d08807188b262a825701b950c79a33f9d96f829bf26be5", "public": {"Public key and ciphertext buffer lengths, and fixed wipe bounds": "0x24:br_if 0x2d:br_if 0x116:br_if 0x18c:br_if 0x202:br_if 0x278:br_if 0x2ee:br_if 0x364:br_if 0x3da:br_if 0x450:br_if"}}
     ],
     "qum::frodokem::generate_row": [
-      {"sha256": "400854abd9bf58c2046f9e1ef639e286369b5b23b4fda3f47dd08b05ea5a3ad8", "public": {}}
+      {"sha256": "d1ead046fc6acf8957d93a3f06db7bcecdd25c1fb3759549513b15149c7317b8", "public": {}}
     ],
     "qum::frodokem::keygen_internal": [
-      {"sha256": "5239b965815564c27d59d2094cf2ce61fc05c3075e6f4aaaf617b97ca77b0df3", "public": {"Public output lengths, hash framing and fixed wipe bounds": "0x24:br_if 0x2d:br_if 0x44a:br_if 0x4b8:br_if 0x526:br_if 0x59c:br_if 0x612:br_if 0x688:br_if 0x6fe:br_if 0x774:br_if 0x7ea:br_if 0x860:br_if 0x8d6:br_if 0x94c:br_if 0x9c2:br_if 0xa38:br_if 0xaae:br_if 0xb24:br_if"}}
+      {"sha256": "9885933aec59abe4f71a6ecd83bfd1f8a2f53b7a7d34c708fa3601aea22a1b8a", "public": {"Public output lengths, hash framing and fixed wipe bounds": "0x24:br_if 0x2d:br_if 0x44a:br_if 0x4b8:br_if 0x526:br_if 0x59c:br_if 0x612:br_if 0x688:br_if 0x6fe:br_if 0x774:br_if 0x7ea:br_if 0x860:br_if 0x8d6:br_if 0x94c:br_if 0x9c2:br_if 0xa38:br_if 0xaae:br_if 0xb24:br_if"}}
     ],
     "qum::frodokem::pack": [
       {"sha256": "25e10e4d1b391b5c925048244700559b29db592f7c025e994967e67b32d14ac7", "public": {"Public coefficient and row counters and fixed widths": "0x6b:br_if 0xe0:br_if 0x155:br_if 0x1ca:br_if 0x245:br_if 0x2c0:br_if 0x33b:br_if 0x3b6:br_if"}},
@@ -551,23 +551,23 @@
       {"sha256": "898c10d80564b73463124f1f0a41693b89d90d2c1a47c630c79d6ea8f2a07537", "public": {"Public coefficient and row counters and fixed widths": "0x3a:br_if 0x7c:br_if 0xbe:br_if 0x100:br_if 0x146:br_if 0x18c:br_if 0x1d2:br_if 0x218:br_if"}}
     ],
     "qum::frodokem::product_as": [
-      {"sha256": "f195036741737502b72e9faa9f91762a491d3fd2bf02be3bab5946258a167fbc", "public": {"Public generated row counter": "0x20e:br_if"}}
+      {"sha256": "4c3ed94c7bc1cab66dd1d7d2d525c403ac417d6a8d34d13ae383261af4482698", "public": {"Public generated row counter": "0x20e:br_if"}}
     ],
     "qum::frodokem::product_sa": [
-      {"sha256": "9db9631d3330108afdfb6999e02787c9e3610fa90516cbd58ed45908e6007021", "public": {"Public generated row counter": "0x126:br_if"}}
+      {"sha256": "05316e08a5f588382fe10305804c7076ae1704ef78b02cb8142d9ae60c376605", "public": {"Public generated row counter": "0x126:br_if"}}
     ],
     "qum::frodokem::product_sb": [
-      {"sha256": "9c8658dabd6aa102c77b895a6294bf647b4c628d4609c1fb3ec1ed53841c1edf", "public": {"Public packed public-key row counter": "0x110:br_if"}}
+      {"sha256": "c66c4afdd7c3fe36fc0cf7d90c4e1be6ef722cc8b83ab3a2d417a16a241ae319", "public": {"Public packed public-key row counter": "0x110:br_if"}}
     ],
     "qum::frodokem::recover_product": [
-      {"sha256": "c9ef9d8671fb8a0b3a3d301d65ae9093be77bfbcfde46f498b09b306f20d6561", "public": {"Public ciphertext and expanded-key row bounds, and fixed wipe bounds": "0x234:br_if 0x2a2:br_if 0x310:br_if 0x37e:br_if 0x3f4:br_if 0x46a:br_if 0x4e0:br_if 0x556:br_if 0x5cc:br_if"}}
+      {"sha256": "d157651a17369fad6f0667f9b7b407c30906f4164a5fd00fbdf56add43d5fec9", "public": {"Public ciphertext and expanded-key row bounds, and fixed wipe bounds": "0x234:br_if 0x2a2:br_if 0x310:br_if 0x37e:br_if 0x3f4:br_if 0x46a:br_if 0x4e0:br_if 0x556:br_if 0x5cc:br_if"}}
     ],
     "qum::frodokem::reencrypt": [
-      {"sha256": "7b33db902ecb680ed6d266e0ee3dd4e87e061dbe621ee078525316abfdd69a64", "public": {"Public fixed-length expansion, matrix and wipe bounds": "0x515:br_if 0x583:br_if 0x5f1:br_if 0x667:br_if 0x6dd:br_if 0x753:br_if 0x7c9:br_if 0x83f:br_if"}}
+      {"sha256": "df170e6818bc8a8539220bfea87f90549153d7ebd9298a0c2a94cf67a6c6dd63", "public": {"Public fixed-length expansion, matrix and wipe bounds": "0x515:br_if 0x583:br_if 0x5f1:br_if 0x667:br_if 0x6dd:br_if 0x753:br_if 0x7c9:br_if 0x83f:br_if"}}
     ],
     "qum::frodokem::sample_matrix": [
-      {"sha256": "584136587fedd1a3ad8c96c12cc56d2a7b599061733c98fc74c225e4e02bd7da", "public": {"Public row counters, SHAKE block cursor, refill and slice bounds": "0x2f:br_if 0x84:br_if 0xa4:br_if 0xac:br_if 0xe0:br_if 0x111:br_table 0x16a:br_if 0x1b3:br_if 0x1ce:br_table 0x227:br_if 0x270:br_if 0x28b:br_table 0x2e4:br_if 0x32d:br_if 0x349:br_table 0x3a2:br_if 0x3eb:br_if 0x407:br_table 0x460:br_if 0x4a9:br_if 0x4c5:br_table 0x51e:br_if 0x567:br_if 0x583:br_table 0x5dc:br_if 0x625:br_if"}},
-      {"sha256": "46c83eb383ce9755121e104a539ffb457465746c9bc593a93660594266b7f567", "public": {"Public row counters, SHAKE block cursor, refill and slice bounds": "0x2d:br_if 0x82:br_if 0xa2:br_if 0xaa:br_if 0xdf:br_table 0x138:br_if 0x17a:br_table 0x1d3:br_if 0x215:br_table 0x26e:br_if 0x2b0:br_table 0x309:br_if 0x34b:br_table 0x3a4:br_if 0x3e6:br_table 0x43f:br_if 0x481:br_table 0x4da:br_if 0x51c:br_if"}}
+      {"sha256": "55328f30384969e94c9146e2e0f6534d512688996613897c3d8d469cd8fdd083", "public": {"Public row counters, SHAKE block cursor, refill and slice bounds": "0x2f:br_if 0x84:br_if 0xa4:br_if 0xac:br_if 0xe0:br_if 0x111:br_table 0x16a:br_if 0x1b3:br_if 0x1ce:br_table 0x227:br_if 0x270:br_if 0x28b:br_table 0x2e4:br_if 0x32d:br_if 0x349:br_table 0x3a2:br_if 0x3eb:br_if 0x407:br_table 0x460:br_if 0x4a9:br_if 0x4c5:br_table 0x51e:br_if 0x567:br_if 0x583:br_table 0x5dc:br_if 0x625:br_if"}},
+      {"sha256": "f641d7409376b8b0e0208a01fd3cb273307fbb43ddd80d5539cd91a559db2b9a", "public": {"Public row counters, SHAKE block cursor, refill and slice bounds": "0x2d:br_if 0x82:br_if 0xa2:br_if 0xaa:br_if 0xdf:br_table 0x138:br_if 0x17a:br_table 0x1d3:br_if 0x215:br_table 0x26e:br_if 0x2b0:br_table 0x309:br_if 0x34b:br_table 0x3a4:br_if 0x3e6:br_table 0x43f:br_if 0x481:br_table 0x4da:br_if 0x51c:br_if"}}
     ],
     "qum::frodokem::sample_word": [
       {"sha256": "628c84960e5221eadc0800556b7063c54d3e2c5905576427160af30c4ff6a48c", "public": {}}
@@ -577,7 +577,7 @@
     ],
     "qum::frodokem::unpack_row": [
       {"sha256": "e110136a867bc9aa386da181bc72d07efa725fbefec641b97bcc98927af5a9ac", "public": {}},
-      {"sha256": "ed879643f9d6d7550d7370049080136c910cb21c3f1c0e588a0540a20d7f4682", "public": {"Public row and slice bounds, fixed widths and vectorization checks": "0x1b:br_if 0x25:br_if 0x49:br_if"}},
+      {"sha256": "165de94602cb95151ca026b8160b2db74f1d17785429af020f4ffddaf2653c74", "public": {"Public row and slice bounds, fixed widths and vectorization checks": "0x1b:br_if 0x25:br_if 0x49:br_if"}},
       {"sha256": "0f2296dc2c91d1f5eaaebf405f365e357fbc9e83e22e5f7bade558c0d273581d", "public": {"Public row and slice bounds, fixed widths and vectorization checks": "0x60:br_if"}}
     ],
     "qum::implicit_rejection::ct_select": [
@@ -585,10 +585,10 @@
       {"sha256": "1dd074ac5d1ca38010a77c78fe10e9480ddc52423902edf1f6db23ed2b466dbc", "public": {"Public ciphertext scan and key selection bounds": "0x75:br_if 0xff:br_if"}}
     ],
     "qum::keys::_$LT$impl$u20$qum..keys..wire..SecretKey$GT$::unlock": [
-      {"sha256": "8f3b94631a11d7682fb8d1ae6757584ec3d3d7435c2782e6ba7ed33ee0e51fb7", "public": {"Public key-file framing, parameters and slice bounds": "0x34:br_if 0x91:br_if 0x10e:br_if", "Public passphrase length": "0x6d:br_if", "KDF status from public parameters and allocation": "0xbf:br_if", "AAD allocation and cleanup": "0x138:br_if", "Released full-tag verdict returned by aead_open": "0x220:br_if", "Authenticated seed buffer length, capacity and wipe counters": "0x252:br_if 0x275:br_if 0x2af:br_if 0x2b8:br_if 0x333:br_if 0x388:br_if 0x3a4:br_if 0x3c1:br_if 0x3ca:br_if 0x42c:br_if 0x435:br_if 0x445:br_if 0x462:br_if 0x46b:br_if 0x4c6:br_if 0x4cd:br_if"}}
+      {"sha256": "bbf002063ae999909c4b6325fe0993ad60fb15e0b83b39793ea3b5249a9c2aa1", "public": {"Public key-file framing, parameters and slice bounds": "0x34:br_if 0x91:br_if 0x10e:br_if", "Public passphrase length": "0x6d:br_if", "KDF status from public parameters and allocation": "0xbf:br_if", "AAD allocation and cleanup": "0x138:br_if", "Released full-tag verdict returned by aead_open": "0x220:br_if", "Authenticated seed buffer length, capacity and wipe counters": "0x252:br_if 0x275:br_if 0x2af:br_if 0x2b8:br_if 0x333:br_if 0x388:br_if 0x3a4:br_if 0x3c1:br_if 0x3ca:br_if 0x42c:br_if 0x435:br_if 0x445:br_if 0x462:br_if 0x46b:br_if 0x4c6:br_if 0x4cd:br_if"}}
     ],
     "qum::keys::wire::SecretKey::from_seed": [
-      {"sha256": "783f1ad479a22b56a62aca7d3b4d1c2a020945b84e4bca202b2232b358eabac5", "public": {"Public algorithm, seed and buffer widths, allocation and copy or wipe schedules. Primitive expansion status includes the existing ML-DSA sampling outcome": "0x4b:br_table 0x5b:br_if 0x76:br_if 0x91:br_if 0xad:br_if 0xc4:br_if 0xe1:br_table 0x1af:br_if 0x21f:br_if 0x503:br_if 0x584:br_if 0x5a0:br_if 0x5e6:br_if 0x5f5:br_table 0x65d:br_if 0x669:br_table 0x675:br_if 0x6ff:br_if 0x70b:br_if 0x713:br_if 0x79c:br_if 0x7a7:br_if 0x7e7:br_if 0x802:br_table 0x810:br_if 0x81e:br_if 0x82d:br_if 0x83c:br_if 0x84b:br_if 0x85c:br_if 0x88a:br_if 0x8a8:br_if 0x8c5:br_if 0x8d0:br_if 0x932:br_if 0x9f9:br_if 0xa0c:br_if 0xa57:br_if"}}
+      {"sha256": "a810d17d7626cd219f3cfd930da0a0ed502fce6835ce88d863ab77927da03a2a", "public": {"Public algorithm, seed and buffer widths, allocation and copy or wipe schedules. Primitive expansion status includes the existing ML-DSA sampling outcome": "0x4b:br_table 0x5b:br_if 0x76:br_if 0x91:br_if 0xad:br_if 0xc4:br_if 0xe1:br_table 0x1af:br_if 0x21f:br_if 0x503:br_if 0x584:br_if 0x5a0:br_if 0x5e6:br_if 0x5f5:br_table 0x65d:br_if 0x669:br_table 0x675:br_if 0x6ff:br_if 0x70b:br_if 0x713:br_if 0x79c:br_if 0x7a7:br_if 0x7e7:br_if 0x802:br_table 0x810:br_if 0x81e:br_if 0x82d:br_if 0x83c:br_if 0x84b:br_if 0x85c:br_if 0x88a:br_if 0x8a8:br_if 0x8c5:br_if 0x8d0:br_if 0x932:br_if 0x9f9:br_if 0xa0c:br_if 0xa57:br_if"}}
     ],
     "qum::kpke::compress_poly": [
       {"sha256": "2b227cc9b561fed049ca75928981634e933a3b62a4b890b4a5e4d8e2c0e00efe", "public": {"Loop over 256 coefficients": "0x67:br_if"}},
@@ -598,70 +598,70 @@
       {"sha256": "d43dd4a3403ed3bd19fd73079afe2821d53df32077893ba16b6fcd4d2e43d5d3", "public": {"Loop over 256 coefficients": "0x63:br_if"}}
     ],
     "qum::mldsa::arith::ntt": [
-      {"sha256": "88feb51400fcf5d757fdbc13d264e68a4946ac987be7bb1a92e56726f510e9e3", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0x38:f32.select 0x6a:br_if 0x91:br_if 0x167:br_if 0x187:br_if 0x195:br_if"}}
+      {"sha256": "552d61793c6c4af17fa13e43c6bc471fbbcc46df63353230ffe0c3c4182aef12", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0x38:f32.select 0x6a:br_if 0x91:br_if 0x167:br_if 0x187:br_if 0x195:br_if"}}
     ],
     "qum::mldsa::arith::ntt_inv": [
-      {"sha256": "9cc4140812af1d9b88c6826482df683a50bfe0a2eb752056f771b0fa4c93ab8e", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0x57:br_if 0x85:br_if 0x92:br_if 0x15a:br_if 0x16f:br_if 0x180:br_if 0x1fd:br_if"}}
+      {"sha256": "d77e43fa9d7cce7f45e6044a1b753eb731b65228129eb98dfa4fd3866b49ae26", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0x57:br_if 0x85:br_if 0x92:br_if 0x15a:br_if 0x16f:br_if 0x180:br_if 0x1fd:br_if"}}
     ],
     "qum::mldsa::matrix_product_row": [
-      {"sha256": "a7aaabf73d20b58e598e5fcf5041c86ef3519917888bd3478b78dac70669ba85", "public": {"Public column count, coefficient index and matrix row bounds": "0x2f:br_if 0x38:br_if 0xe9:br_if 0x106:br_if"}}
+      {"sha256": "698b8c7f09f739344cc999a6b7f966ff7240a1327b76e147ea0e9f42c8e48054", "public": {"Public column count, coefficient index and matrix row bounds": "0x2f:br_if 0x38:br_if 0xe9:br_if 0x106:br_if"}}
     ],
     "qum::mldsa::sampling::sample_in_ball": [
-      {"sha256": "2156541fd3b72c1b409bb2588114b096b43fc4f74081df3440e3b61d20779b91", "public": {"Public tau, XOF scan index, coefficient scan index and their bounds checks": "0x51:br_if 0x13c:br_if 0x150:br_if 0x175:br_if 0x19c:br_if 0x1d7:br_if 0x21a:br_if 0x24a:br_if"}}
+      {"sha256": "64803daf54eed196d11739bb775dca3cb14b2dfd351df0ba3c039549abf8d1f8", "public": {"Public tau, XOF scan index, coefficient scan index and their bounds checks": "0x51:br_if 0x13c:br_if 0x150:br_if 0x175:br_if 0x19c:br_if 0x1d7:br_if 0x21a:br_if 0x24a:br_if"}}
     ],
     "qum::ntt::multiply_ntts_dispatched": [
-      {"sha256": "c17e78c46c2099847dc4245c3002768a2a15fa2e2b5f9ec943370165119dddfe", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0xcb:br_if"}}
+      {"sha256": "3abded9e9f86a3fa05d08a59a7750d6d588f043cc15962d8a4b141a3b6c865d7", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0xcb:br_if"}}
     ],
     "qum::ntt::ntt": [
-      {"sha256": "113e04ce5684a6aa92065a2dbd8465e5a907825c3aa20d4859bddde66c9eb547", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0x21:f32.select 0x41:br_if 0x6f:br_if 0x7c:br_if 0x103:br_if 0x11c:br_if 0x133:br_if"}}
+      {"sha256": "082edac9f885d6a0ee3bffd572faebdf601d41136b2a299d65eae0513054b4a6", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0x21:f32.select 0x41:br_if 0x6f:br_if 0x7c:br_if 0x103:br_if 0x11c:br_if 0x133:br_if"}}
     ],
     "qum::ntt::ntt_inv": [
-      {"sha256": "3faae8dc869fe8226aab65a52e6855fddb01ee139c06df133a459887980041ab", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0x34:br_if 0x62:br_if 0x6f:br_if 0xf6:br_if 0x10f:br_if 0x124:br_if 0x18c:br_if"}}
+      {"sha256": "0697052dfbf198e1584cddacc24020ec3d39fd69f540b1c0eaee653808822c7d", "public": {"Public transform layer, twiddle and butterfly indices and bounds, and SIMD trip counts and alias checks": "0x34:br_if 0x62:br_if 0x6f:br_if 0xf6:br_if 0x10f:br_if 0x124:br_if 0x18c:br_if"}}
     ],
     "qum::poly1305::authenticate": [
-      {"sha256": "40c673870bd511e586a84095a24999868553417329ccc6a01d258784f9f23b4a", "public": {}}
+      {"sha256": "f2a582ee23218053d90dd1fc291cf33cb51854c16016ba1d5c118b58185accef", "public": {}}
     ],
     "qum::poly1305::padded": [
-      {"sha256": "0107e3fc651e01202d7bb07a22e418c3986176255619ec36b9fca3f44ce4feae", "public": {"Public input length, block counter, padded-tail length and slice bounds": "0x24:br_if 0x70:f32.select 0x7b:br_if 0x82:br_if 0x91:br_if 0x14d:br_if 0x15d:br_if 0x1a8:br_if 0x1ef:br_if 0x232:br_if 0x271:br_if 0x2ac:br_if 0x2e3:br_if 0x316:br_if 0x345:br_if 0x370:br_if 0x397:br_if 0x3ba:br_if 0x3d9:br_if 0x3f4:br_if 0x7f9:br_if"}}
+      {"sha256": "c1f8a5397e22db6f2e989b884dfc57e4a67297893e3d65da61b22372408825b6", "public": {"Public input length, block counter, padded-tail length and slice bounds": "0x24:br_if 0x70:f32.select 0x7b:br_if 0x82:br_if 0x91:br_if 0x14d:br_if 0x15d:br_if 0x1a8:br_if 0x1ef:br_if 0x232:br_if 0x271:br_if 0x2ac:br_if 0x2e3:br_if 0x316:br_if 0x345:br_if 0x370:br_if 0x397:br_if 0x3ba:br_if 0x3d9:br_if 0x3f4:br_if 0x7f9:br_if"}}
     ],
     "qum::slhdsa::hash_message": [
-      {"sha256": "d0d9bdf229ac59c224d208ad9e8da0d5fbc94f984b610d8f207ec8859d866936", "public": {"Public message framing, optional context and fragment lengths": "0x55:br_if 0x5d:br_if 0x91:br_if 0x9e:br_if 0xb0:br_if 0xd7:br_if 0xeb:br_if 0xfa:br_if 0x12c:br_if"}}
+      {"sha256": "0c04ba7700dbdb7225d47ec5bd1f3360a913104ffec948687aac7dc786e98945", "public": {"Public message framing, optional context and fragment lengths": "0x55:br_if 0x5d:br_if 0x91:br_if 0x9e:br_if 0xb0:br_if 0xd7:br_if 0xeb:br_if 0xfa:br_if 0x12c:br_if"}}
     ],
     "qum::slhdsa::sign_inner": [
-      {"sha256": "c5bb27b1174a9f660996400f2b07f34c95df162d80892fc2adb58e3024fcc9cd", "public": {"Public parameter set, optional fields, buffer lengths and copy bounds": "0x28:br_if 0x30:br_if 0x57:br_table 0x6b:br_if 0x73:br_if 0x7b:br_if 0x97:br_if 0xa0:br_if 0xa8:br_if 0xc4:br_if 0xcd:br_if 0xd5:br_if 0xf1:br_if 0xfa:br_if 0x102:br_if 0x11e:br_if 0x127:br_if 0x12f:br_if 0x154:br_if 0x15d:br_if 0x166:br_if 0x16e:br_if 0x224:br_if 0x273:br_if 0x2ba:br_if 0x2d9:br_if 0x3b5:br_if 0x3c1:br_if"}}
+      {"sha256": "50c4364ac4faaffb0333e5ea4b78dc01d8059e7441b5f3aa7b6ddc501bc8370e", "public": {"Public parameter set, optional fields, buffer lengths and copy bounds": "0x28:br_if 0x30:br_if 0x57:br_table 0x6b:br_if 0x73:br_if 0x7b:br_if 0x97:br_if 0xa0:br_if 0xa8:br_if 0xc4:br_if 0xcd:br_if 0xd5:br_if 0xf1:br_if 0xfa:br_if 0x102:br_if 0x11e:br_if 0x127:br_if 0x12f:br_if 0x154:br_if 0x15d:br_if 0x166:br_if 0x16e:br_if 0x224:br_if 0x273:br_if 0x2ba:br_if 0x2d9:br_if 0x3b5:br_if 0x3c1:br_if"}}
     ],
     "qum::slhdsa::sign_with_randomness": [
-      {"sha256": "bb9794aa9c4f74677ec14108041d8de0b2860be18b1e73c3fac4db47a31d3c6e", "public": {}}
+      {"sha256": "9acf8cabdd5451ff531602d98dc7d50732daf05550a3ad39556e290fb4cf0acf", "public": {}}
     ],
     "qum::slhdsa::slh_keygen_internal": [
-      {"sha256": "ca238020a40248325b37be9ea901cbbe7ec75016d05768f334e52a2f65fe45ff", "public": {"Public parameter set, exact seed and output lengths and copy bounds": "0x3e:br_if 0x45:br_if 0x4c:br_if 0x56:br_if 0x60:br_if 0xdb:br_if 0xf7:br_if 0x10c:f32.select 0x11d:br_if 0x13c:br_if 0x14a:br_if 0x166:br_if 0x17b:f32.select 0x18c:br_if 0x1a8:br_if 0x1bd:f32.select 0x1ce:br_if 0x1ea:br_if"}}
+      {"sha256": "4482664a78b78f3f9e45fcd6ec270447946d702c177bcaf147b8c3e989276e90", "public": {"Public parameter set, exact seed and output lengths and copy bounds": "0x3e:br_if 0x45:br_if 0x4c:br_if 0x56:br_if 0x60:br_if 0xdb:br_if 0xf7:br_if 0x10c:f32.select 0x11d:br_if 0x13c:br_if 0x14a:br_if 0x166:br_if 0x17b:f32.select 0x18c:br_if 0x1a8:br_if 0x1bd:f32.select 0x1ce:br_if 0x1ea:br_if"}}
     ],
     "qum::slhdsa::tree::chain": [
-      {"sha256": "c74afcdbef0938645ab8ca2683f8e68cfa14ccb791afa45fe3a3414046615024", "public": {"Public 15-step counter, byte count and slice bounds": "0x18a:br_if 0x1a5:br_if 0x1d4:br_if 0x1fe:br_if 0x256:br_if"}}
+      {"sha256": "e4914faaeac13e967e4f58322bce5581a58ebff31c4f0005298a8c9d9820527b", "public": {"Public 15-step counter, byte count and slice bounds": "0x18a:br_if 0x1a5:br_if 0x1d4:br_if 0x1fe:br_if 0x256:br_if"}}
     ],
     "qum::slhdsa::tree::hash_address": [
-      {"sha256": "76e78122c9abe629f54bf665d73cc347cc4581ad9d38b0d9f20159aed5226224", "public": {"Public parameter-set output length and copy bounds": "0x6d:br_if 0x7d:br_if 0x104:br_if 0x187:br_if 0x206:br_if 0x281:br_if 0x2f8:br_if 0x36b:br_if 0x3da:br_if 0x445:br_if 0x4ac:br_if 0x50f:br_if 0x56e:br_if 0x5c9:br_if 0x620:br_if 0x673:br_if 0x6c2:br_if 0x70d:br_if 0x754:br_if 0x797:br_if 0x7d6:br_if 0x811:br_if 0x848:br_if 0x87b:br_if 0x8aa:br_if 0x8d5:br_if 0x8fc:br_if 0x91f:br_if 0x93e:br_if 0x959:br_if 0x96e:br_if 0x98a:br_if 0x99f:br_if 0x9a6:br_if"}}
+      {"sha256": "0c8734203a3becab2deaff5586850b365b2253f3648a52f1df8a2c2768143ff5", "public": {"Public parameter-set output length and copy bounds": "0x6d:br_if 0x7d:br_if 0x104:br_if 0x187:br_if 0x206:br_if 0x281:br_if 0x2f8:br_if 0x36b:br_if 0x3da:br_if 0x445:br_if 0x4ac:br_if 0x50f:br_if 0x56e:br_if 0x5c9:br_if 0x620:br_if 0x673:br_if 0x6c2:br_if 0x70d:br_if 0x754:br_if 0x797:br_if 0x7d6:br_if 0x811:br_if 0x848:br_if 0x87b:br_if 0x8aa:br_if 0x8d5:br_if 0x8fc:br_if 0x91f:br_if 0x93e:br_if 0x959:br_if 0x96e:br_if 0x98a:br_if 0x99f:br_if 0x9a6:br_if"}}
     ],
     "qum::slhdsa::tree::wots_digits": [
-      {"sha256": "ad15ac3f3ddf5ccecc5911db1665bbcb577b22400ab8c840f59c827c2e9974e4", "public": {"Public digit counts, bit positions and input bounds": "0x39:br_if 0x44:br_if 0x5a:br_if 0xba:br_if 0xd2:br_if 0x12d:br_if 0x133:br_if 0x15f:br_if 0x169:br_if"}}
+      {"sha256": "90a01a1681a506b6aeb0587a114faa4094204ddd443b5e2ad3b1cf5f6fc6176b", "public": {"Public digit counts, bit positions and input bounds": "0x39:br_if 0x44:br_if 0x5a:br_if 0xba:br_if 0xd2:br_if 0x12d:br_if 0x133:br_if 0x15f:br_if 0x169:br_if"}}
     ],
     "qum::v3::encrypt_bytes_derand_with_composite_hedging": [
-      {"sha256": "bc477146cf42a8003735548826d550a77a8a188b09806c9ab73369d3eea3b5ad", "public": {"Public driver outcome, output allocation and cleanup": "0x64:br_if 0x80:br_if"}}
+      {"sha256": "24cd39cb86cd37273a6356522666f825931a1b02ba7cefc0d53934f7e88fa5a3", "public": {"Public driver outcome, output allocation and cleanup": "0x64:br_if 0x80:br_if"}}
     ],
     "qum::v3::encrypt_using": [
-      {"sha256": "e3bf26670a4960b4d46dff1e5e29e92b77e245117a5df3fd0567f1038a1564b2", "public": {"Public signer and hedge presence, header and record layout, input and output counts or status, allocation and wipe lengths, and the completed signer result": "0x1f:br_if 0x28:br_if 0x3f:br_if 0x55:f32.select 0x81:br_if 0xc9:br_if 0xe8:br_if 0xee:br_if 0x15f:br_if 0x1b6:f32.select 0x1c1:br_if 0x1d1:br_if 0x1df:br_if 0x1fd:br_if 0x213:br_if 0x233:f32.select 0x23e:br_if 0x250:br_if 0x25d:br_if 0x273:br_if 0x281:br_if 0x29a:f32.select 0x2a5:br_if 0x2b0:br_if 0x2e4:br_if 0x2ed:br_if 0x2f7:br_if 0x300:br_if 0x367:br_if 0x64b:br_if 0x6a3:br_if 0x6c9:br_if 0x6cf:br_if 0x6f0:br_if 0x722:br_if 0x73b:br_if 0x76a:br_if 0x793:br_if 0x80e:br_if 0x844:br_if 0x858:br_if 0x863:br_if 0x87d:br_if 0x8de:br_if 0x93c:br_if"}}
+      {"sha256": "83d5561ec356e45d990ac63cd0cb8c48cbf6f21cb03dfaa3790e13691efd3e54", "public": {"Public signer and hedge presence, header and record layout, input and output counts or status, allocation and wipe lengths, and the completed signer result": "0x1f:br_if 0x28:br_if 0x3f:br_if 0x55:f32.select 0x81:br_if 0xc9:br_if 0xe8:br_if 0xee:br_if 0x15f:br_if 0x1b6:f32.select 0x1c1:br_if 0x1d1:br_if 0x1df:br_if 0x1fd:br_if 0x213:br_if 0x233:f32.select 0x23e:br_if 0x250:br_if 0x25d:br_if 0x273:br_if 0x281:br_if 0x29a:f32.select 0x2a5:br_if 0x2b0:br_if 0x2e4:br_if 0x2ed:br_if 0x2f7:br_if 0x300:br_if 0x367:br_if 0x64b:br_if 0x6a3:br_if 0x6c9:br_if 0x6cf:br_if 0x6f0:br_if 0x722:br_if 0x73b:br_if 0x76a:br_if 0x793:br_if 0x80e:br_if 0x844:br_if 0x858:br_if 0x863:br_if 0x87d:br_if 0x8de:br_if 0x93c:br_if"}}
     ],
     "qum::v3::sign_trailer": [
-      {"sha256": "5a7c1b56f01fe8aa128b2db079f45a45c80d66252701f8899b30401608259f4a", "public": {"Public profile, hedge presence, fixed signature and key splits, allocation and cleanup. Signing status follows the permitted ML-DSA attempt verdict or SLH-DSA length admission": "0x42:br_if 0x74:br_table 0xcd:br_if 0xd1:br_if 0x124:br_if 0x134:br_if 0x15b:br_if 0x194:br_if 0x199:br_if 0x1dc:br_if 0x21b:br_if 0x254:br_if 0x27c:br_if 0x291:br_if 0x2b1:br_if 0x2f8:br_if 0x2fd:br_if 0x342:br_if 0x382:br_if 0x39c:br_if 0x3c1:br_if"}}
+      {"sha256": "4e2141421d0d4ef8081a2c078298b3f7be756d47ca601e122882a9c18ed6d8bc", "public": {"Public profile, hedge presence, fixed signature and key splits, allocation and cleanup. Signing status follows the permitted ML-DSA attempt verdict or SLH-DSA length admission": "0x42:br_if 0x74:br_table 0xcd:br_if 0xd1:br_if 0x124:br_if 0x134:br_if 0x15b:br_if 0x194:br_if 0x199:br_if 0x1dc:br_if 0x21b:br_if 0x254:br_if 0x27c:br_if 0x291:br_if 0x2b1:br_if 0x2f8:br_if 0x2fd:br_if 0x342:br_if 0x382:br_if 0x39c:br_if 0x3c1:br_if"}}
     ],
     "qum::x25519::extend": [
       {"sha256": "a6becb61c535571cc1cdaa8ff5de820d8a3c4af9f44cc6dd53f69bf3d7a1cff9", "public": {"Fixed inversion-chain squaring count": "0x43d:br_if"}}
     ],
     "qum::x25519::x25519": [
-      {"sha256": "0958bb51e452a98783b7158161bf1057a962c068f1618e31f739c7720e395fb6", "public": {"Public bit indices for decode, ladder and encode, including 32-bit half selection for public shifts": "0xe8:br_if 0x3db1:br_if 0x55e2:br_if"}}
+      {"sha256": "4154cf4411a9b94e33cc3724735fd78c2d2d1c38eb6a797618f11dc92ff4e09b", "public": {"Public bit indices for decode, ladder and encode, including 32-bit half selection for public shifts": "0xe8:br_if 0x3db1:br_if 0x55e2:br_if"}}
     ],
     "qum::x25519::x25519_base": [
-      {"sha256": "bab89f9e175b37f50b643bc1d075c282da4ba7f15a11a9d01512b512eb4c17cf", "public": {}}
+      {"sha256": "272b1b17c19e1fa12d4f050df73cf1a07d8c37bc495418c9be0d7a3f08b261f1", "public": {}}
     ]
   }
 }

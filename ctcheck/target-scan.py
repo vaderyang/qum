@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check reviewed conditional instructions and the code that computes their predicates."""
+"""Check reviewed control flow and reject integer division in secret-handling code."""
 
 import argparse
 from collections import Counter, defaultdict
@@ -86,6 +86,13 @@ PATTERNS = (
     r"qum::v3_bytes::generate_seed",
 )
 SELECTED = re.compile("|".join(PATTERNS))
+# Signing has a released retry decision and target-specific data predication.
+# Check it and its ML-DSA helpers for division independently of the branch ledger.
+DIVISION_ONLY = re.compile(
+    r"qum::mldsa::(?:sign(?:_\w+)?|keygen(?:_internal)?|commitment_hash|message_hash|ntt_vector"
+    r"|(?:arith|codec|sampling)::\w+)"
+)
+DIVISION_REQUIRED = ("qum::mldsa::sign_core", "qum::mldsa::sign_internal", "qum::mldsa::keygen_internal")
 SYMBOL_SUFFIX = re.compile(r"::h[0-9a-f]{16}(?=$|\s|\+|\.)")
 LLVM_SUFFIX = re.compile(r"(?: \(\.llvm\.\d+\)|\.llvm\.\d+)")
 SYMBOL = re.compile(r"^([0-9a-f]+) <(.+)>:$")
@@ -103,6 +110,27 @@ CONDITIONAL = {
     # The pinned llvm-objdump prints the untyped select opcode as f32.select.
     "wasm": re.compile(r"if|br_if|br_table|br_on_\w+|select(?:_t)?|f32\.select"),
 }
+DIVISION = {
+    "elf64-x86-64": re.compile(r"i?div[bwlq]?"),
+    "elf32-littlearm": re.compile(
+        r"[su]div(?:eq|ne|cs|hs|cc|lo|mi|pl|vs|vc|hi|ls|ge|lt|gt|le|al)?(?:\.[nw])?"
+    ),
+    "elf32-littleriscv": re.compile(r"(?:div|rem)u?w?"),
+    "wasm": re.compile(r"i(?:32|64)\.(?:div|rem)_[su]"),
+}
+DIVISION_HELPER = re.compile(
+    r"\b(?:__aeabi_(?:u?idiv(?:mod)?|u?ldivmod)|__u?(?:div(?:mod)?|mod)(?:si|di|ti)[34])\b"
+)
+PUBLIC_DIVISIONS = {
+    ("wasm32-unknown-unknown", "qum::frodokem::product_as"): {
+        "0x87:i32.div_u": "Public row counter in the row-major error offset",
+        "0x91:i32.div_u": "Public column-loop offset in the row-major error index",
+    },
+    ("wasm32-unknown-unknown", "qum::x25519::x25519"): {
+        "0xa8:i32.div_u": "Public bit counter divided by the limb width during decoding",
+        "0x55ac:i32.div_u": "Public bit counter divided by the limb width during encoding",
+    },
+}
 
 
 @dataclass
@@ -113,6 +141,7 @@ class Function:
     cursor: int | None = None
     code: list[str] = field(default_factory=list)
     decisions: list[str] = field(default_factory=list)
+    divisions: list[str] = field(default_factory=list)
 
     def read(self, line):
         if line.lstrip().startswith("#"):
@@ -122,14 +151,17 @@ class Function:
             return
         if reloc := RELOCATION.fullmatch(line):
             addr, kind, target = reloc.groups()
+            offset = int(addr, 16) - self.start
             # LLVM's suffix identifies the codegen unit, not the callee or
             # its monomorphization. Keep the Rust symbol's hash and addend.
-            self.code.append(f"{int(addr, 16) - self.start:x} {kind} {LLVM_SUFFIX.sub('', target)}")
+            self.code.append(f"{offset:x} {kind} {LLVM_SUFFIX.sub('', target)}")
+            if helper := DIVISION_HELPER.search(target):
+                self.divisions.append(f"{offset:#x}:{helper[0]}")
             return
         insn = INSTRUCTION.fullmatch(line)
         if insn is None or "<unknown>" in line:
             raise ValueError(f"{self.name}: undecoded instruction {line.strip()}")
-        addr, raw, op, _ = insn.groups()
+        addr, raw, op, operands = insn.groups()
         pc = int(addr, 16)
         if self.cursor is None:
             if pc < self.start or (self.format != "wasm" and pc != self.start):
@@ -141,12 +173,16 @@ class Function:
         self.code.append(f"{pc - self.start:x} {raw.hex()}")
         if CONDITIONAL[self.format].fullmatch(op):
             self.decisions.append(f"{pc - self.start:#x}:{op}")
+        if DIVISION[self.format].fullmatch(op):
+            self.divisions.append(f"{pc - self.start:#x}:{op}")
+        if helper := DIVISION_HELPER.search(operands):
+            self.divisions.append(f"{pc - self.start:#x}:{helper[0]}")
 
     def record(self):
         if self.cursor is None:
             raise ValueError(f"empty symbol {self.name}")
         return {"sha256": sha256("\n".join(self.code).encode()).hexdigest(),
-                "decisions": self.decisions}
+                "decisions": self.decisions, "divisions": self.divisions}
 
 
 def inventory(path, expected_format):
@@ -162,7 +198,7 @@ def inventory(path, expected_format):
             function = None
             addr, name = symbol.groups()
             name = SYMBOL_SUFFIX.sub("", LLVM_SUFFIX.sub("", name))
-            if SELECTED.fullmatch(name):
+            if SELECTED.fullmatch(name) or DIVISION_ONLY.fullmatch(name):
                 function = Function(name, int(addr, 16), expected_format)
                 found[name].append(function)
         elif not line and function is not None and expected_format == "wasm" and function.cursor is None:
@@ -209,10 +245,23 @@ def check(artifact, actual, reviewed):
     print(f"{artifact}: {sum(map(len, actual.values()))} function bodies checked")
 
 
+def check_divisions(artifact, functions):
+    for name in DIVISION_REQUIRED:
+        if name not in functions:
+            raise ValueError(f"{artifact}: missing division scan symbol {name}")
+    for name, bodies in functions.items():
+        allowed = PUBLIC_DIVISIONS.get((artifact, name), {})
+        for body in bodies:
+            unexpected = [division for division in body["divisions"] if division not in allowed]
+            if unexpected:
+                raise ValueError(f"{artifact}: integer division in {name}: {' '.join(unexpected)}")
+    print(f"{artifact}: {sum(map(len, functions.values()))} function bodies passed the division check")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("disassembly", type=Path)
-    parser.add_argument("--inspect", action="store_true", help="print observations for manual review")
+    parser.add_argument("--inspect", action="store_true", help="print decisions and divisions for manual review")
     args = parser.parse_args()
     try:
         observed = {name: inventory(args.disassembly / f"{name}.asm", fmt) for name, fmt in FORMATS.items()}
@@ -223,7 +272,10 @@ def main():
         if reviewed.keys() != observed.keys():
             raise ValueError("target inventory changed")
         for name, functions in observed.items():
-            check(name, functions, reviewed[name])
+            check_divisions(name, functions)
+        for name, functions in observed.items():
+            check(name, {symbol: bodies for symbol, bodies in functions.items() if SELECTED.fullmatch(symbol)},
+                  reviewed[name])
     except (OSError, TypeError, KeyError, ValueError) as error:
         print(f"target scan: {error}", file=sys.stderr)
         return 1

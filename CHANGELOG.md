@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.10.0 (2026-12-08)
+
+### Breaking changes
+
+- `qum::Error::Allocation` reports failed reservations for staged plaintext.
+- `qum::Error` is `#[non_exhaustive]`. Downstream matches require a catch-all arm.
+
+### Security
+
+- ML-DSA signing replaces division on secret coefficients with exact
+  multiply-and-shift decomposition for both rounding parameters, avoiding
+  operand-dependent division timing on Cortex-M. The release target scan
+  rejects integer division in signing and other selected secret-handling routines.
+- Argon2id reduces password-derived reference indexes without division.
+- `v3::decrypt_bytes` reserves plaintext storage only as records authenticate.
+  It returns `Error::Allocation` if growth fails and wipes each retired
+  plaintext buffer before freeing it.
+- `qum reprotect` rejects symbolic links. On Unix, it also rejects key files
+  with multiple hard links and checks file identity before replacement.
+- `qum reprotect` preserves the authenticated QSK's Argon2id memory, pass
+  and lane costs.
+
+### Packaging
+
+- The crates.io package includes registry metadata, the library and CLI
+  sources, the lockfile and library test fixtures. Docs.rs builds with all
+  features, and the README uses release-tagged links.
+- GitHub Actions uses crates.io Trusted Publishing for version tags.
+  [Release instructions](docs/RELEASE.md#cratesio-package)
+
 ## 0.9.0 (2026-12-02)
 
 ### Added
@@ -62,7 +92,7 @@
   Oversized read counts return an I/O error and unrepresentable Wasm
   allocations raise JavaScript errors.
 - QUM wipes named key-generation, hash, X25519 and AEAD state and
-  preallocates whole-file decryption output to avoid reallocating
+  preallocates v2 byte decryption output to avoid reallocating
   plaintext during growth. Compiler copies remain outside the guarantee.
 - The library's only `unsafe` sites are the two guarded calls in
   `src/simd.rs`. The Memcheck harness owns the Valgrind client requests,
@@ -77,7 +107,7 @@
 - AVX-512 symbolic checking stops at an unsupported instruction.
   Shared-host dudect timing signals await dedicated-host follow-up.
   Argon2id uses data-dependent addresses, ML-DSA signing exposes its
-  retry count and Thumb signing has secret-dependent predication outside
-  the reviewed bodies. [Timing coverage](VERIFICATION.md#3-constant-time-ctcheck-valgrind-ctgrind-method)
+  retry count and the Thumb signing body has secret-dependent predication.
+  [Timing coverage](VERIFICATION.md#3-constant-time-ctcheck-valgrind-ctgrind-method)
 - FrodoKEM is available through the standalone Rust API. A v3 recipient
   profile and the clause-by-clause ISO review remain open. [Design](docs/FRODOKEM-DESIGN.md)

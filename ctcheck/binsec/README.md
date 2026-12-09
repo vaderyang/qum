@@ -26,69 +26,93 @@ A completed row requires the expected endpoints on every path, a secure result, 
 
 The v3 regions cover the full masked 32-byte selector and two 32-stanza scans. The scanner substitutes secret candidate bytes and a private mask at the fixed-width open boundary. It checks control flow and memory addresses of every actual selection and asserts the exact count of compatible opens.
 
-The QUM 0.9.0 baseline has 39 completed regions, two detection controls and the known AVX-512 decoder stop. Two clean builds reproduce the four ELF hashes and the replay passes `compare.py`. Memcheck and the cross-target disassembly inventory cover the marked v3 SLH-DSA signing paths. [Release binary audit](AUDIT-2026-11-30.md) · [Cross-target review](../TARGETS.md)
+The QUM 0.10.0 baseline has 39 completed regions, two detection controls and the known AVX-512 decoder stop. Two clean locked builds reproduce the four ELF hashes, and both runs pass `compare.py`. Memcheck and the cross-target disassembly inventory cover the marked v3 SLH-DSA signing paths. [QUM 0.9.0 release binary audit](AUDIT-2026-11-30.md) · [Cross-target review](../TARGETS.md)
 
 | ELF | SHA-256 |
 |---|---|
-| `qum` | `d0b371bada1f622afcb4402a5d259dab326902afb1263019f3b180f3f9620084` |
-| `binsec_mlkem1024` | `a3609c4fbe40436d387457ca902f80ed018f64a2e7517bb7d5f85461af9f30d5` |
-| `binsec_mldsa` | `4adf68af93c5865f7b3dec2685f8d2346852819e5b44ac482ad5d5cda3ed255b` |
-| `binsec_frodokem` | `6cdeb6106da276f4846810788726894e25638a964a0a95e406f1158f6e2545b3` |
+| `qum` | `61e5817b4a457519d5f7ea41a8fe2a6352c94d0f50c9b47d280661611b3e4616` |
+| `binsec_mlkem1024` | `107dd7d4ea3fabc63f531451f1a949fd029a88f277dce9d493bb34a9275a0371` |
+| `binsec_mldsa` | `31f98e876b3de0fa1b25938149bf3a713649439e7b83f74311dacc951e64cc2f` |
+| `binsec_frodokem` | `3522879f6efd7da626aafe172e2227820eb061e7730c096772e5ad06095cca5f` |
 
 The recorded builds use rustc 1.96.0 (`ac68faa20`, LLVM 22.1.2), x86_64-unknown-linux-gnu, opt-level 3, the ordinary Cargo release profile and no extra rustflags. The global target features are fxsr, sse and sse2. AVX2 and AVX-512 code comes from function-level runtime dispatch. Counts are dynamic BINSEC checks passed/attempted. Times are checker seconds in the baseline. Refresh the lockfile and script digests and audit the ELFs and their instruction layouts when rerunning qualification. [Baseline](baseline.json) · [Layout ledger](layouts.json)
 
 | Region | Result | Paths completed | Control | Memory | Seconds |
 |---|---|---:|---:|---:|---:|
-| keccak | completed | 1 | 25/25 | 2168/2168 | 0.147 |
-| ntt-avx2 | completed | 1 | 9/9 | 1320/1320 | 0.106 |
-| ntt-avx512 | unknown | 0 | 0/0 | 0/0 | 0.040 |
+| keccak | completed | 1 | 25/25 | 2168/2168 | 0.170 |
+| ntt-avx2 | completed | 1 | 9/9 | 1320/1320 | 0.131 |
+| ntt-avx512 | unknown | 0 | 0/0 | 0/0 | 0.035 |
 | tag-prefix | completed | 1 | 0/0 | 8/8 | 0.063 |
-| tag-verdict | finding | 2 | 0/1 | 8/8 | 0.112 |
+| tag-verdict | finding | 2 | 0/1 | 8/8 | 0.115 |
 | leaky-control | finding | 2 | 0/1 | 0/0 | 0.052 |
-| ct-select | completed | 1 | 18/18 | 285/285 | 0.043 |
-| x25519-cswap | completed | 1 | 0/0 | 32/32 | 0.085 |
-| x25519-ladder-step | completed | 1 | 0/0 | 914/914 | 0.784 |
-| poly1305-avx2 | completed | 1 | 29/29 | 111/111 | 0.162 |
-| poly1305-generic | completed | 1 | 28/28 | 101/101 | 0.158 |
-| chacha-batch-avx2 | completed | 1 | 28/28 | 5572/5572 | 1.315 |
-| chacha-batch-generic | completed | 1 | 540/540 | 6310/6310 | 0.256 |
-| ntt-reductions | completed | 1 | 1980/1980 | 4838/4838 | 0.173 |
-| compress-1 | completed | 1 | 65/65 | 394/394 | 0.069 |
-| compress-4 | completed | 1 | 97/97 | 586/586 | 0.069 |
-| compress-10 | completed | 1 | 97/97 | 608/608 | 0.071 |
-| ct-select-1024 | completed | 1 | 26/26 | 405/405 | 0.045 |
-| compress-5 | completed | 1 | 97/97 | 586/586 | 0.070 |
+| ct-select | completed | 1 | 18/18 | 285/285 | 0.044 |
+| x25519-cswap | completed | 1 | 0/0 | 32/32 | 0.087 |
+| x25519-ladder-step | completed | 1 | 0/0 | 914/914 | 0.813 |
+| poly1305-avx2 | completed | 1 | 29/29 | 111/111 | 0.163 |
+| poly1305-generic | completed | 1 | 28/28 | 101/101 | 0.171 |
+| chacha-batch-avx2 | completed | 1 | 28/28 | 5572/5572 | 1.389 |
+| chacha-batch-generic | completed | 1 | 540/540 | 6310/6310 | 0.253 |
+| ntt-reductions | completed | 1 | 1980/1980 | 4838/4838 | 0.174 |
+| compress-1 | completed | 1 | 65/65 | 394/394 | 0.052 |
+| compress-4 | completed | 1 | 97/97 | 586/586 | 0.070 |
+| compress-10 | completed | 1 | 97/97 | 608/608 | 0.092 |
+| ct-select-1024 | completed | 1 | 26/26 | 405/405 | 0.046 |
+| compress-5 | completed | 1 | 97/97 | 586/586 | 0.071 |
 | compress-11 | completed | 1 | 97/97 | 608/608 | 0.077 |
-| mldsa-ntt | completed | 1 | 2567/2567 | 12079/12079 | 0.125 |
-| mldsa-ntt-inv | completed | 1 | 3847/3847 | 11533/11533 | 0.205 |
-| mldsa-matrix-y | completed | 1 | 1807/1807 | 14336/14336 | 0.110 |
-| mldsa-product-s1 | completed | 1 | 258/258 | 1281/1281 | 0.059 |
-| mldsa-product-s2 | completed | 1 | 257/257 | 1282/1282 | 0.187 |
-| mldsa-product-t0 | completed | 1 | 256/256 | 1281/1281 | 0.054 |
-| mldsa-power2round | completed | 1 | 256/256 | 2048/2048 | 0.055 |
-| mldsa-highbits-44 | completed | 1 | 33/33 | 265/265 | 0.083 |
-| mldsa-highbits-65-87 | completed | 1 | 33/33 | 265/265 | 0.079 |
+| mldsa-ntt | completed | 1 | 2567/2567 | 12079/12079 | 0.119 |
+| mldsa-ntt-inv | completed | 1 | 3847/3847 | 11533/11533 | 0.133 |
+| mldsa-matrix-y | completed | 1 | 1807/1807 | 14336/14336 | 0.104 |
+| mldsa-product-s1 | completed | 1 | 258/258 | 1281/1281 | 0.056 |
+| mldsa-product-s2 | completed | 1 | 257/257 | 1283/1283 | 0.078 |
+| mldsa-product-t0 | completed | 1 | 256/256 | 1280/1280 | 0.052 |
+| mldsa-power2round | completed | 1 | 256/256 | 2048/2048 | 0.051 |
+| mldsa-highbits-44 | completed | 1 | 64/64 | 268/268 | 0.044 |
+| mldsa-highbits-65-87 | completed | 1 | 64/64 | 268/268 | 0.043 |
 | mldsa-norm-z | completed | 1 | 256/256 | 1282/1282 | 0.053 |
-| mldsa-hints-44 | completed | 1 | 768/768 | 5889/5889 | 0.156 |
-| mldsa-hints-65-87 | completed | 1 | 768/768 | 5889/5889 | 0.112 |
-| mldsa-verdict-prefix | completed | 1 | 352/352 | 2818/2818 | 0.147 |
-| mldsa-ball-44 | completed | 1 | 26872/26872 | 95219/95219 | 4.123 |
-| mldsa-ball-65 | completed | 1 | 33272/33272 | 118639/118639 | 5.001 |
-| mldsa-ball-87 | completed | 1 | 40081/40081 | 143939/143939 | 5.894 |
-| v3-select | completed | 1 | 1/1 | 13/13 | 0.139 |
-| v3-scan-xwing | completed | 1 | 290/290 | 1645/1645 | 0.074 |
+| mldsa-hints-44 | completed | 1 | 256/256 | 6149/6149 | 1.252 |
+| mldsa-hints-65-87 | completed | 1 | 256/256 | 6149/6149 | 1.311 |
+| mldsa-verdict-prefix | completed | 1 | 352/352 | 2818/2818 | 0.152 |
+| mldsa-ball-44 | completed | 1 | 26872/26872 | 95219/95219 | 4.327 |
+| mldsa-ball-65 | completed | 1 | 33272/33272 | 118639/118639 | 5.228 |
+| mldsa-ball-87 | completed | 1 | 40081/40081 | 143939/143939 | 5.978 |
+| v3-select | completed | 1 | 1/1 | 13/13 | 0.043 |
+| v3-scan-xwing | completed | 1 | 290/290 | 1645/1645 | 0.072 |
 | v3-scan-mixed | completed | 1 | 210/210 | 1101/1101 | 0.072 |
 | frodo-cdf | completed | 1 | 1/1 | 13/13 | 0.053 |
-| frodo-row-mac | completed | 1 | 43/43 | 1009/1009 | 0.044 |
-| frodo-compare-select | completed | 1 | 673/673 | 24265/24265 | 0.369 |
+| frodo-row-mac | completed | 1 | 43/43 | 1009/1009 | 0.049 |
+| frodo-compare-select | completed | 1 | 673/673 | 24265/24265 | 0.358 |
 
 - **Keccak and ML-KEM NTT.** The full Keccak-f[1600] leaf takes 200 secret bytes. AVX2 NTT-domain multiplication takes two secret 512-byte polynomials. The forward generic NTT covers all seven layers and their inlined reciprocal reductions on a secret 512-byte polynomial. The ML-KEM implementation uses a reciprocal multiply and shift in `div_q` and `modq`.
 - **ML-KEM select and codec.** Each checked selector runs from entry through return. The 768 scan reads 17 groups of 64 bytes from each ciphertext. The 1024 scan reads 24 groups of 64 bytes and a 32-byte tail. The received ciphertexts are symbolic public inputs, and both recomputed ciphertexts and candidate keys are secret. The final masks, candidate-key loads and writes of the selected 32 bytes are in scope. The five regions follow the specialized compression calls through all 256 coefficients. Widths 4, 5, 10 and 11 include the preceding addition with both inputs secret. All five include the scratch wipe before compression.
-- **FrodoKEM.** The CDF sampler takes a symbolic secret 16-bit draw. The row kernel runs all 1,344 updates with symbolic secret row, accumulator and scalar. The comparison scans all 21,632 received matrix bytes and the two secret reconstructed matrices, and selects between two secret 32-byte keys before returning. The final SHAKE256 and the complete API calls are outside these regions. [Probe and entry states](AUDIT-2026-11-30.md#standalone-frodokem-probe)
+- **FrodoKEM.** The CDF sampler takes a symbolic secret 16-bit draw. The row kernel runs all 1,344 updates with symbolic secret row, accumulator and scalar. The comparison scans all 21,632 received matrix bytes and the two secret reconstructed matrices, and selects between two secret 32-byte keys before returning. The final SHAKE256 and the complete API calls are outside these regions. [Selector entry state](#frodokem-selector-entry-state)
 - **X25519.** Two nested prefixes of a single ladder iteration start at the scalar-byte load setup. The public bit index ranges from 0 to 254. The frame, private limbs, swap state and scalar bytes are symbolic secret. The shorter check ends after the two inlined coordinate swaps. The longer includes the field arithmetic and decrement up to the loop-back branch. Final swaps after the loop, inversion, encoding and the full scalar multiplication remain open.
 - **Poly1305.** Both regions cover all updates, the length block and finish with arbitrary one-time key, 32 bytes of AAD and 17 ciphertext bytes. The generic region starts at the dispatch arm and ends at its join. The AVX2 region covers the selected closure through return. Other length schedules remain open.
 - **ChaCha20.** Each inlined region starts after allocation, copying and scratch zeroing, with a secret 64-byte base state and 1024 secret message bytes. It covers initialization, ten double rounds and XOR serialization for one full batch. Allocation, partial batches, tails and composition with tag generation remain open.
 - **AEAD release and control.** The comparison starts with a secret computed tag and symbolic public received tag. At the release instruction it asserts ZF equals equality of both entire 128-bit operands. Including the branch with the verdict still secret must produce exactly one finding. The separate deliberately leaky assembly function must also trigger a control-flow finding. Inverting the equality assertion in a scratch run produced one failed assertion. Cutting Keccak at depth five produced one discontinued path. Changing the control's test operand triggered a layout rejection.
-- **ML-DSA.** The probe checks the two full transforms, the seven-column matrix product row and the products with `s1_hat`, `s2_hat` and `t0_hat`, including the shift-and-mask folds modulo 8380417. It checks one full Power2Round row in key generation and one full HighBits row for each `gamma2` in signing. The `z` norm and fused LowBits, residual norm and MakeHint loops process all 256 coefficients of a row. The attempt-verdict prefix checks the accumulated norm, hint weight and sampler predicates before release. SampleInBall covers every scan and insertion for each supported `tau`, starting at the secret SHAKE output and ending after the byte wipe. Full signing and microarchitectural timing remain open. [Per-region inputs and endpoints](AUDIT-2026-11-30.md#ml-dsa-signing-probe)
+- **ML-DSA.** The probe checks the two full transforms, the seven-column matrix product row and the products with `s1_hat`, `s2_hat` and `t0_hat`, including the shift-and-mask folds modulo 8380417. It checks one full Power2Round row in key generation and one full HighBits row for each `gamma2` in signing. The `z` norm and fused LowBits, residual norm and MakeHint loops process all 256 coefficients of a row. The attempt-verdict prefix checks the accumulated norm, hint weight and sampler predicates before release. SampleInBall covers every scan and insertion for each supported `tau`, starting at the secret SHAKE output and ending after the byte wipe. Full signing and microarchitectural timing remain open. [Signing entry states and endpoints](#ml-dsa-signing-entry-states)
 - **v3 lookup.** The full selector uses two symbolic secret keys and an arbitrary secret byte mask. The two scanner regions execute the production iteration, compatibility check, selector, index and count updates, and candidate wipes. They model independent secret primitive outputs for each of 32 or 16 compatible opens and assert that call count at return. [Entry states](regions.py)
-- **AVX-512.** The NTT probe encountered an uninterpreted EVEX `vmovups [rdi+0x1c0],zmm0` at entry `+0x4`. It completed zero paths. AVX-512 qualification remains unknown, including ChaCha20 and Poly1305. Full KEM/stream paths, alternate layouts, other targets and microarchitectural timing are outside this ledger. The dedicated-host timing screen runs separately. [Statistical screen](../dudect/README.md)
+- **AVX-512.** The NTT probe stops at an uninterpreted EVEX `vmovups [rdi+0x1c0],zmm0` at entry `+0x4`. It completes zero paths. AVX-512 qualification remains unknown, including ChaCha20 and Poly1305. Full KEM/stream paths, alternate layouts, other targets and microarchitectural timing are outside this ledger. The dedicated-host timing screen runs separately. [Statistical screen](../dudect/README.md)
+
+### ML-DSA signing entry states
+
+The inline regions use offsets from `qum::mldsa::sign_core` and halt before the endpoint instruction. Each polynomial occupies 1,024 bytes. The products write one full row of reduced coefficients and stop at the loop exit before the corresponding inverse transform. HighBits stops at the next row test. The response norm and hint regions stop at the next row's index update. [Executable models](regions.py)
+
+| Region | Entry → endpoint | Secret inputs | Public entry state |
+|---|---|---|---|
+| `mldsa-product-s1` | `+0x2412 → +0x24ce` | Challenge at `rsp+0x9f0` and `s1_hat` at `rsp+0x9638` | Column count 7 at `rsp+0x28` and response base `rbp=rsp+0xdf0`. |
+| `mldsa-product-s2` | `+0x25b0 → +0x2657` | Challenge at `rsp+0x9f0` and `s2_hat` at `rsp+0xb638` | Row index `rcx=0`, `rbp=rsp+0xb638`, hint output base `r13=rsp+0x2df0` and `w` base `rax=rsp+0x3638`. |
+| `mldsa-product-t0` | `+0x266c → +0x26f7` | Challenge at `rsp+0x9f0` and `t0_hat` at `rsp+0xd638` | `r12=rsp+0xd638`. |
+| `mldsa-highbits-44`, `mldsa-highbits-65-87` | `+0x1531 → +0x15eb` | `w` at `rsp+0x3638` | Input and output shifts at `rsp+0x80/+0xc0` and four lanes each of `2*gamma2`, reciprocal and `gamma2-1` at `rsp+0x90/+0xa0/+0xb0`. |
+| `mldsa-norm-z` | `+0x24db → +0x2553` | `y` at `rbx=rsp+0xdf0`, `cs1` at `rsp+0x5f0` and accumulated norm flags in `r14d` | Response base in `rbx` and symbolic norm bounds at `rsp+0xec/+0xe8`. |
+| `mldsa-hints-44`, `mldsa-hints-65-87` | `+0x270f → +0x28ac` | `w`, `cs2` and `ct0` at `rsp+0x3638/+0x5f0/+0x1f0`, hint weight in `rbx` and accumulated norm flags in `r14d` | `r12d=q`. The hint and `w` row pointers are at `rsp+0x30/+0x40`. Input shift, reciprocal, output shift, `2*gamma2` and `gamma2-1` are at `rsp+0xe4/+0x78/+0x10/+0xe0/+0x110`. Symbolic LowBits norm bounds are at `rsp+0x5c/+0x70`, and `gamma2` and `q-gamma2` are at `rsp+0xd8/+0x68`. |
+| `mldsa-verdict-prefix` | `+0x28f4 → +0x2de7` | Hint weight in `rbx`, norm flags in `r14d` and 0/1 sampler result at `rsp+0x1f` | Symbolic `omega` at `rsp+0xf8`. |
+
+The HighBits and hint models use the values selected before the signing loop from public `gamma2`. The input shift, reciprocal and output shift are `(11, 2819, 18)` for 44 and `(9, 32801, 25)` for 65 and 87. The shared SSE2 HighBits loop processes four coefficients at a time, masks the wrap at `q-1` using ELF read-only data, and writes all 256 outputs. The scalar hint loop uses the same reciprocal arithmetic for LowBits and the two HighBits calculations that produce each MakeHint byte. It accumulates both residual norm tests and every hint byte's contribution to the weight. [Decomposition and hint arithmetic](../../src/mldsa/arith.rs) · [Signing loop](../../src/mldsa.rs)
+
+The verdict region folds `weight > omega` into the norm accumulator and wipes `ct0`, `cs1/cs2` scratch, the challenge and all eight `w` rows. It asserts at the first release branch that ZF equals sampler exhaustion and that the norm accumulator is zero exactly when the norms pass and the hint weight is at most `omega`. [Public inputs and releases](../POLICY.md)
+
+### FrodoKEM selector entry state
+
+`qum::frodokem::decaps_internal+0x38e` calls `qum::frodokem::select_key` directly. The caller passes its stack output in `rdi` and the received ciphertext in `rsi`. It passes the reconstructed matrices in `rdx` (workspace at `r14+0x5400`) and `rcx` (stack at `rsp+0xc0`), and the candidate and fallback keys in `r8` and `r9`. The caller's fingerprint includes its `Ok(())` return tag in `eax` at `+0xae8`. [Caller and selector](../../src/frodokem.rs) · [Layout guard](layout.py)
+
+The leaf starts at `select_key+0x0` and runs through the `ret` at `+0x124e` to the synthetic return at `0x900000`. It takes fixed, disjoint pointers and 21,632 symbolic public received matrix bytes. The reconstructed matrices (21,504 and 128 bytes) and both 32-byte keys are independently symbolic secret. The comparison reduces the full difference to a private mask and uses it to write the complete selected key. [Executable model](regions.py)

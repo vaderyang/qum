@@ -6,7 +6,7 @@ use crate::keys::{
 };
 #[cfg(feature = "rng")]
 use crate::primitives::random_fill;
-use crate::primitives::{wipe_bytes, wipe_vec};
+use crate::primitives::{try_reserve_private, wipe_bytes, wipe_vec};
 use crate::{Error, chacha, envelope, format, mldsa, slhdsa};
 use alloc::{vec, vec::Vec};
 
@@ -218,7 +218,7 @@ fn verify_trailer(pin: &PublicKey, message: &[u8], sig: &[u8]) -> bool {
 struct PrivateBuffer(Vec<u8>);
 impl Drop for PrivateBuffer {
     fn drop(&mut self) {
-        wipe_vec(&mut self.0);
+        self.abort();
     }
 }
 
@@ -762,6 +762,9 @@ impl Output for Vec<u8> {
 }
 impl Staging for PrivateBuffer {
     fn stage(&mut self, bytes: &[u8]) -> Result<(), Error> {
+        if !try_reserve_private(&mut self.0, bytes.len()) {
+            return Err(Error::Allocation);
+        }
         self.0.extend_from_slice(bytes);
         Ok(())
     }
@@ -772,7 +775,9 @@ impl Staging for PrivateBuffer {
         Ok(())
     }
     fn abort(&mut self) {
-        wipe_vec(&mut self.0);
+        if !self.0.is_empty() {
+            wipe_vec(&mut self.0);
+        }
     }
 }
 
@@ -830,13 +835,14 @@ pub fn encrypt_bytes(
     )?;
     Ok(out)
 }
+/// Buffer authenticated records privately and return them after staged decryption succeeds.
 #[allow(clippy::mem_replace_with_default)] // The extracted model supports replace on Vec.
 pub fn decrypt_bytes(
     sk: &SecretKey,
     policy: &Policy,
     file: &[u8],
 ) -> Result<(Sender, Vec<u8>), Error> {
-    let mut sink = PrivateBuffer(Vec::with_capacity(file.len()));
+    let mut sink = PrivateBuffer(Vec::new());
     match decrypt_staged(sk, policy, &mut SliceInput::new(file), &mut sink) {
         Ok(sender) => Ok((sender, core::mem::replace(&mut sink.0, Vec::new()))),
         Err(e) => Err(e),

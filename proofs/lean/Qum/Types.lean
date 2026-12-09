@@ -107,7 +107,7 @@ structure keccak.Sha3State where
   used : Std.Usize
 
 /-- [qum::Error]
-    Source: 'src/lib.rs', lines 121:0-132:1
+    Source: 'src/lib.rs', lines 122:0-135:1
     Visibility: public -/
 @[discriminant isize]
 inductive Error where
@@ -116,6 +116,7 @@ inductive Error where
 | Decryption : Error
 | Rng : Error
 | Io : core.io.error.Error → Error
+| Allocation : Error
 
 /-- [qum::ntt::multiply_ntts_dispatched::{closure}]
     Source: 'src/ntt.rs', lines 165:8-165:30 -/

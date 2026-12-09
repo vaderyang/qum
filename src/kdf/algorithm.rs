@@ -224,11 +224,22 @@ fn independent_word(
     addresses[offset as usize]
 }
 
-fn reference_lane(rand: u64, pass: u32, slice: u32, lane: u32, lanes: u32) -> u32 {
+// Reduce x < 2*modulus for a nonzero u32 modulus. The high bit of the
+// widened difference is set exactly when subtraction needs to be undone.
+fn reduce_index(x: u64, modulus: u32) -> u32 {
+    let reduced = x.wrapping_sub(modulus as u64);
+    reduced.wrapping_add((reduced >> 63) * modulus as u64) as u32
+}
+
+fn reference_lane(rand: u64, pass: u32, slice: u32, lane: u32, lanes: u32, reciprocal: u32) -> u32 {
     if pass == 0 && slice == 0 {
         lane
     } else {
-        ((rand >> 32) as u32) % lanes
+        let j2 = rand >> 32;
+        // reciprocal = floor((2^32 - 1) / lanes). The quotient is at most
+        // one below floor(j2 / lanes), so one conditional subtraction suffices.
+        let quotient = (j2 * reciprocal as u64) >> 32;
+        reduce_index(j2 - quotient * lanes as u64, lanes)
     }
 }
 
@@ -250,7 +261,7 @@ fn reference_column(j1: u32, pass: u32, slice: u32, same_lane: bool, i: u32, s: 
     } else {
         (slice + 1) * s
     };
-    ((start as u64 + relative as u64) % (4 * s) as u64) as u32
+    reduce_index(start as u64 + relative as u64, 4 * s)
 }
 
 fn fill_segment(
@@ -266,6 +277,7 @@ fn fill_segment(
     let lane_start = lane * lane_len;
     let independent = pass == 0 && slice < 2;
     let first = if pass == 0 && slice == 0 { 2 } else { 0 };
+    let reciprocal = u32::MAX / lanes; // Public lane count.
     let mut addresses = [0; 128];
     let mut i = first;
     while i < s {
@@ -289,7 +301,7 @@ fn fill_segment(
         } else {
             memory[prev as usize][0]
         };
-        let ref_lane = reference_lane(rand, pass, slice, lane, lanes);
+        let ref_lane = reference_lane(rand, pass, slice, lane, lanes, reciprocal);
         let ref_column = reference_column(rand as u32, pass, slice, ref_lane == lane, i, s);
         let reference = ref_lane * lane_len + ref_column;
         let current = lane_start + column;

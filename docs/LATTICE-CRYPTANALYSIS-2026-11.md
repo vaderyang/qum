@@ -67,7 +67,7 @@ The trusted base listed by the authors includes the statements, their definition
 
 ## QUM's response
 
-### QUM 0.9.0
+### QUM 0.10.0
 
 - **Standalone SLH-DSA.** QUM implements all six pure FIPS 205 SHAKE sets. Lean runs the executable FIPS 205 specification and proves refinement of the internal key generation, signing and verification operations. Rust and Lean check 18 SLH-DSA ACVP vectors. [Standalone API](../src/slhdsa.rs) · [Verification coverage](../VERIFICATION.md#slh-dsa)
 - **Standalone FrodoKEM.** `qum::frodokem` implements salted FrodoKEM-1344-SHAKE, which uses plain LWE with a dense matrix over `ℤ/qℤ`. Lean checks byte-exact refinement of deterministic key generation, encapsulation and decapsulation. Rust and Lean check a shared C-reference fixture. The public API is separate from the envelope registries. [Standalone API](../src/frodokem.rs) · [Verification coverage](../VERIFICATION.md#frodokem-1344-shake)

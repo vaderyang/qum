@@ -15,7 +15,7 @@ public advisories with reporters.
 
 | Version | Security support |
 |---|---|
-| QUM 0.9.x | Reports and fixes on a best-effort basis |
+| QUM 0.10.x | Reports and fixes on a best-effort basis |
 | Older releases | Upgrade to the latest release |
 
 The CLI writes QUM v3 and supports opt-in reads of the legacy v2 format.

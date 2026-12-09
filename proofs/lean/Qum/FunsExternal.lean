@@ -59,6 +59,12 @@ def primitives.wipe_polyvec {k : Std.Usize} (_ : Array (Array Std.U16 256#usize)
 def primitives.wipe_vec (_ : alloc.vec.Vec Std.U8) : Result (alloc.vec.Vec Std.U8) :=
   ok ⟨.from [] (by simp)⟩
 
+/-- The reservation preserves the vector's bytes. The model checks the length limit and
+    assumes the allocator can supply every representable reservation. -/
+def primitives.try_reserve_private (x : alloc.vec.Vec Std.U8) (additional : Usize) :
+    Result (Bool × alloc.vec.Vec Std.U8) :=
+  ok (decide (x.length + additional.val ≤ Isize.max.toNat), x)
+
 def primitives.wipe_bytes (x : Slice Std.U8) : Result (Slice Std.U8) :=
   ok (.from (List.replicate x.val.length 0#u8) (by have := x.property; simp [*]))
 

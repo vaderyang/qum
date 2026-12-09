@@ -45,15 +45,22 @@ def intval (h : Limbs) : Nat := value (limb h 0) (limb h 1) (limb h 2)
 def Bounded (h : Limbs) : Prop :=
   limb h 0 < radix ∧ limb h 1 < 2*radix ∧ limb h 2 < top
 
-@[step] theorem base_spec : B ⦃ v => v = 17592186044416#u128 ⦄ := by unfold B; step*
-@[step] theorem top_spec : TOP ⦃ v => v = 4398046511104#u128 ⦄ := by unfold TOP; step*
+@[step] theorem mask_spec : MASK ⦃ v => v = 17592186044415#u128 ⦄ := by unfold MASK; step*
+@[step] theorem top_mask_spec : TOP_MASK ⦃ v => v = 4398046511103#u128 ⦄ := by unfold TOP_MASK; step*
+
+theorem and_mask (x : Nat) : x &&& 17592186044415 = x % radix :=
+  Nat.and_two_pow_sub_one_eq_mod x 44
+
+theorem and_top_mask (x : Nat) : x &&& 4398046511103 = x % top :=
+  Nat.and_two_pow_sub_one_eq_mod x 42
 
 @[step] theorem limbs_spec (x : U128) : limbs x ⦃ r =>
     intval r = x.val ∧ limb r 0 < radix ∧ limb r 1 < radix ∧ limb r 2 < top ⦄ := by
   unfold limbs
   step*
   subst_vars
-  simp_all [limb, intval, value, Array.make_val, UScalar.cast_val_eq, UScalarTy.numBits, radix, top]
+  simp_all [limb, intval, value, Array.make_val, UScalar.cast_val_eq, UScalarTy.numBits,
+    UScalar.val_and, and_mask, Nat.shiftRight_eq_div_pow, radix, top]
   have := x.hBounds
   simp at *
   omega

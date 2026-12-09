@@ -24,12 +24,12 @@ pub(super) fn sub_q(x: u32, y: u32) -> u32 {
 
 // 2^23 = q + 8191. Each fold preserves the residue modulo q.
 fn fold_q(x: u64) -> u64 {
-    x % 8_388_608 + x / 8_388_608 * 8191
+    (x & 8_388_607) + (x >> 23) * 8191
 }
 
 fn reduce_product(x: u64) -> u32 {
     // For x < 2^46, the first fold is < 2^36, the second is < 9 * 2^23
-    // and the third is < 2q. These are constant-divisor shifts and masks.
+    // and the third is < 2q.
     let r = fold_q(fold_q(fold_q(x)));
     reduce_once(r as u32)
 }
@@ -55,7 +55,7 @@ pub(super) fn outside_bound(x: u32, bound: u32) -> u32 {
 
 /// Algorithm 35, with a tie rounded toward the smaller high part.
 pub(super) fn power2round(x: u32) -> (u32, u32) {
-    let high = (x + 4095) / 8192;
+    let high = (x + 4095) >> 13;
     (high, from_signed(x as i32 - (high * 8192) as i32))
 }
 
@@ -64,10 +64,13 @@ pub(super) fn power2round(x: u32) -> (u32, u32) {
 pub(super) fn decompose(x: u32, gamma2: u32) -> (u32, i32) {
     let alpha = 2 * gamma2;
     let shifted = x + gamma2 - 1;
+    // Factor out powers of two from alpha. For the odd divisor d, use
+    // m = ceil(2^k / d). The remaining input n satisfies n*(m*d - 2^k) < 2^k,
+    // so (n*m) >> k equals floor(n/d) and the product fits in u32.
     let high = if gamma2 == 95_232 {
-        shifted / 190_464
+        ((shifted >> 11) * 2_819) >> 18 // alpha = 2^11 * 93
     } else {
-        shifted / 523_776
+        ((shifted >> 9) * 32_801) >> 25 // alpha = 2^9 * 1023
     };
     let multiple = high * alpha;
     let wrap = (multiple == Q - 1) as u32;
@@ -91,11 +94,12 @@ pub(super) fn use_hint(hint: u8, x: u32, gamma2: u32) -> u32 {
     if hint == 0 {
         high
     } else {
-        let m = (Q - 1) / (2 * gamma2);
+        let m = if gamma2 == 95_232 { 44 } else { 16 };
         if low > 0 {
-            (high + 1) % m
+            let next = high + 1;
+            next - (next == m) as u32 * m
         } else {
-            (high + m - 1) % m
+            high + (high == 0) as u32 * m - 1
         }
     }
 }
@@ -207,5 +211,28 @@ pub(super) fn add_product(a: &Poly, b: &Poly, out: &mut Poly) {
     while j < N {
         out[j] = add_q(out[j], mul_q(a[j], b[j]));
         j += 1;
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn decompose_matches_division_on_all_residues() {
+        for gamma2 in [95_232, 261_888] {
+            let alpha = 2 * gamma2;
+            for x in 0..Q {
+                let high = (x + gamma2 - 1) / alpha;
+                let multiple = high * alpha;
+                let low = x as i32 - multiple as i32;
+                let expected = if multiple == Q - 1 {
+                    (0, low - 1)
+                } else {
+                    (high, low)
+                };
+                assert_eq!(decompose(x, gamma2), expected, "x={x}, gamma2={gamma2}");
+            }
+        }
     }
 }

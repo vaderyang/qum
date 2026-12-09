@@ -4,8 +4,8 @@ use crate::kpke::copy_bytes;
 use crate::primitives::{wipe_bytes, wipe_lanes};
 use crate::wide::{add128, wrapping_add128};
 
-const B: u128 = 1 << 44;
-const TOP: u128 = 1 << 42;
+const MASK: u128 = (1 << 44) - 1;
+const TOP_MASK: u128 = (1 << 42) - 1;
 const CLAMP: u128 = 0x0ffffffc_0ffffffc_0ffffffc_0fffffff;
 
 fn load(input: &[u8]) -> u128 {
@@ -20,7 +20,11 @@ fn load(input: &[u8]) -> u128 {
 }
 
 fn limbs(x: u128) -> [u64; 3] {
-    [(x % B) as u64, (x / B % B) as u64, (x / (B * B)) as u64]
+    [
+        (x & MASK) as u64,
+        ((x >> 44) & MASK) as u64,
+        (x >> 88) as u64,
+    ]
 }
 
 // Both the message digit and its sum with the accumulator limb fit in u64.
@@ -30,9 +34,9 @@ fn add_digit(limb: u64, digit: u128) -> u128 {
 }
 
 fn update(h: &mut [u64; 3], r: &[u64; 3], word: u128) {
-    let a = add_digit(h[0], word % B);
-    let b = add_digit(h[1], word / B % B);
-    let c = add_digit(h[2], word / (B * B) + (1 << 40)); // append the 129th bit
+    let a = add_digit(h[0], word & MASK);
+    let b = add_digit(h[1], (word >> 44) & MASK);
+    let c = add_digit(h[2], (word >> 88) + (1 << 40)); // append the 129th bit
     let x = r[0] as u128;
     let y = r[1] as u128;
     let z = r[2] as u128;
@@ -40,13 +44,13 @@ fn update(h: &mut [u64; 3], r: &[u64; 3], word: u128) {
     let z20 = (20 * r[2]) as u128;
     // B^3 = 4 * 2^130 = 20 (mod p). Products fit in 128 bits.
     let d0 = add128(add128(a * x, b * z20), c * y20);
-    let d1 = add128(add128(add128(a * y, b * x), c * z20), d0 / B);
-    let d2 = add128(add128(add128(a * z, b * y), c * x), d1 / B);
+    let d1 = add128(add128(add128(a * y, b * x), c * z20), d0 >> 44);
+    let d2 = add128(add128(add128(a * z, b * y), c * x), d1 >> 44);
     // The limb bounds put the folded carry and the low digit together below 2^54.
-    let low = (d0 % B) as u64 + 5 * (d2 / TOP) as u64;
-    h[0] = low % B as u64;
-    h[1] = (d1 % B) as u64 + low / B as u64;
-    h[2] = (d2 % TOP) as u64;
+    let low = (d0 & MASK) as u64 + 5 * (d2 >> 42) as u64;
+    h[0] = low & MASK as u64;
+    h[1] = (d1 & MASK) as u64 + (low >> 44);
+    h[2] = (d2 & TOP_MASK) as u64;
 }
 
 #[cfg_attr(target_arch = "x86_64", inline(always))]
@@ -65,7 +69,7 @@ fn finish(h: &[u64; 3], s: u128) -> [u8; 16] {
     let c = h[2] as u128;
     // h < 2p. Carrying h+5 out of bit 129 means h >= p. In the
     // low 128 bits subtraction of p is just addition of 5.
-    let carry = add128(c, add128(b, add128(a, 5) / B) / B) / TOP;
+    let carry = add128(c, add128(b, add128(a, 5) >> 44) >> 44) >> 42;
     let correction = 5 & 0u128.wrapping_sub(carry);
     let low = wrapping_add128(wrapping_add128(a, b << 44), c << 88);
     wrapping_add128(wrapping_add128(low, correction), s).to_le_bytes()

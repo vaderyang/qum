@@ -6,7 +6,8 @@ use crate::wide::add128;
 
 type Fe = [u64; 5];
 const B: u64 = 1 << 51;
-const RADIX: u128 = 1 << 51;
+const RADIX_MASK: u128 = (1 << 51) - 1;
+const LIMB_MASK: u64 = B - 1;
 const ONE: Fe = [1, 0, 0, 0, 0];
 
 // Each input is below 2^115. After the first pass the top carry is below
@@ -14,17 +15,17 @@ const ONE: Fe = [1, 0, 0, 0, 0];
 // loose (below 2^51 + 2^20); the other four limbs are below 2^51.
 #[inline(always)]
 fn carry(a: u128, b: u128, c: u128, d: u128, e: u128) -> Fe {
-    let b = add128(b, a / RADIX);
-    let c = add128(c, b / RADIX);
-    let d = add128(d, c / RADIX);
-    let e = add128(e, d / RADIX);
-    let a = add128(a % RADIX, 19 * (e / RADIX));
+    let b = add128(b, a >> 51);
+    let c = add128(c, b >> 51);
+    let d = add128(d, c >> 51);
+    let e = add128(e, d >> 51);
+    let a = add128(a & RADIX_MASK, 19 * (e >> 51));
     [
-        (a % RADIX) as u64,
-        add128(b % RADIX, a / RADIX) as u64,
-        (c % RADIX) as u64,
-        (d % RADIX) as u64,
-        (e % RADIX) as u64,
+        (a & RADIX_MASK) as u64,
+        add128(b & RADIX_MASK, a >> 51) as u64,
+        (c & RADIX_MASK) as u64,
+        (d & RADIX_MASK) as u64,
+        (e & RADIX_MASK) as u64,
     ]
 }
 
@@ -110,17 +111,23 @@ fn square(x: &Fe) -> Fe {
 fn canonical(x: &Fe) -> Fe {
     // 0 <= value(x) < 2p. Adding 19 carries out of bit 254 iff value >= p.
     let [a, b, c, d, e] = *x;
-    let q = (a + 19) / B;
-    let q = (b + q) / B;
-    let q = (c + q) / B;
-    let q = (d + q) / B;
-    let q = (e + q) / B;
+    let q = (a + 19) >> 51;
+    let q = (b + q) >> 51;
+    let q = (c + q) >> 51;
+    let q = (d + q) >> 51;
+    let q = (e + q) >> 51;
     let a = a + 19 * q;
-    let b = b + a / B;
-    let c = c + b / B;
-    let d = d + c / B;
-    let e = e + d / B;
-    [a % B, b % B, c % B, d % B, e % B]
+    let b = b + (a >> 51);
+    let c = c + (b >> 51);
+    let d = d + (c >> 51);
+    let e = e + (d >> 51);
+    [
+        a & LIMB_MASK,
+        b & LIMB_MASK,
+        c & LIMB_MASK,
+        d & LIMB_MASK,
+        e & LIMB_MASK,
+    ]
 }
 
 fn decode(u: &[u8; 32]) -> Fe {

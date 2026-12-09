@@ -47,6 +47,11 @@ pub(super) fn expand_a(p: Params, rho: &[u8], a: &mut Matrix) -> bool {
     ok
 }
 
+fn mod5_nibble(b: u32) -> u32 {
+    // ceil(2^6 / 5) = 13, with an exact quotient on [0, 16).
+    b - ((b * 13) >> 6) * 5
+}
+
 // ExpandS is only used in key generation. Like Algorithm 31 it uses
 // rejection-dependent control flow and writes.
 fn rej_bounded_poly(input: &[u8; 66], eta: u32, out: &mut Poly) -> bool {
@@ -58,7 +63,7 @@ fn rej_bounded_poly(input: &[u8; 66], eta: u32, out: &mut Poly) -> bool {
     while n < N && i < 2 * REJ_BOUNDED_BYTES {
         let b = ((bytes[i / 2] >> ((i % 2) * 4)) & 15) as u32;
         if b < limit {
-            let residue = if eta == 2 { b % 5 } else { b };
+            let residue = if eta == 2 { mod5_nibble(b) } else { b };
             out[n] = from_signed(eta as i32 - residue as i32);
             n += 1;
         }

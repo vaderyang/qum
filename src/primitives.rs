@@ -55,6 +55,27 @@ pub(crate) fn wipe_vec(x: &mut Vec<u8>) {
     x.zeroize()
 }
 
+#[cfg(feature = "alloc")]
+pub(crate) fn try_reserve_private(x: &mut Vec<u8>, additional: usize) -> bool {
+    let capacity = x.capacity();
+    if additional <= capacity - x.len() {
+        return true;
+    }
+    let Some(needed) = x.len().checked_add(additional) else {
+        return false;
+    };
+    // Reserve in an empty buffer so the allocator never moves live secrets.
+    let mut next = Vec::new();
+    let target = needed.max(capacity.saturating_mul(2).min(isize::MAX as usize));
+    if next.try_reserve_exact(target).is_err() {
+        return false;
+    }
+    next.extend_from_slice(x);
+    wipe_vec(x);
+    *x = next;
+    true
+}
+
 pub(crate) fn wipe_lanes<const N: usize>(lanes: &mut [u64; N]) {
     lanes.as_mut_slice().zeroize()
 }

@@ -5,6 +5,42 @@ use qum::{
 };
 use std::io::{self, Read, Write};
 
+#[cfg(target_os = "linux")]
+#[test]
+fn large_non_qum_input_rejects_without_input_sized_allocation() {
+    use std::{env, process::Command};
+
+    const CHILD: &str = "QUM_TEST_V3_ALLOCATION_CHILD";
+    if env::var_os(CHILD).is_some() {
+        let sk = key(Algorithm::XWing, 7);
+        let file = vec![0x42; 64 * 1024 * 1024];
+        assert!(matches!(
+            v3::decrypt_bytes(&sk, &Policy::default(), &file),
+            Err(qum::Error::Format)
+        ));
+        return;
+    }
+
+    // The 112 MiB address-space limit leaves room for the input and the test
+    // runtime, but an additional 64 MiB plaintext reservation must fail.
+    let result = Command::new("sh")
+        .args([
+            "-c",
+            r#"ulimit -c 0 && ulimit -v 114688 && exec "$0" --exact large_non_qum_input_rejects_without_input_sized_allocation --test-threads=1"#,
+        ])
+        .arg(env::current_exe().unwrap())
+        .env(CHILD, "1")
+        .env("MALLOC_ARENA_MAX", "1")
+        .output()
+        .unwrap();
+    assert!(
+        result.status.success(),
+        "{}\n{}",
+        String::from_utf8_lossy(&result.stdout),
+        String::from_utf8_lossy(&result.stderr)
+    );
+}
+
 fn key(alg: Algorithm, byte: u8) -> SecretKey {
     SecretKey::from_seed(alg, &vec![byte; alg.seed_len()]).unwrap()
 }

@@ -13,7 +13,7 @@ Use `qum = { path = "../qum", default-features = false }` (adjust the path) for 
 | Add `rng` to either | Also randomized KEM wrappers, plus `encrypt_bytes` when allocating | Supported `getrandom` backend |
 | Default `std` | Existing library paths, randomized APIs, `Read`/`Write` streams and CLI | Host I/O, RNG, allocator. x86-64 also uses runtime SIMD dispatch |
 
-The portable device-backed streaming driver is a research experiment. QUM 0.9.0 file APIs require allocation. Cargo features are additive across users of the same dependency. Inspect the final firmware dependency tree when another crate may enable QUM's defaults.
+The portable device-backed streaming driver is a research experiment. QUM 0.10.0 file APIs require allocation. Cargo features are additive across users of the same dependency. Inspect the final firmware dependency tree when another crate may enable QUM's defaults.
 
 ## V2 and KEM implementation boundaries
 
@@ -28,7 +28,7 @@ The portable device-backed streaming driver is a research experiment. QUM 0.9.0 
 | SIMD and other opaque helpers | On std x86-64, `is_x86_feature_detected!` detects CPU/OS support and `OnceLock` caches the chosen backend. Test/ctgrind builds can consult the environment or log the choice. Other architectures and all no_std builds invoke the closure directly. `declassify` has a ctgrind-only external hook. The release uses in-tree byte comparison and selection. QUM disables default features on `zeroize`, enables `zeroize/alloc` with its allocating profile and retains array and slice wipes and `Zeroizing` without a heap. |
 | Host-only code | `main.rs` uses files, buffered I/O, arguments, Unix file permissions and process exit status. The binary requires `std`. Unit/integration tests and benchmarks use host facilities such as time, vectors, subprocesses and reference implementations. FFI, Wasm, fuzzing, comparison and ctgrind are separate consumers with their existing defaults. |
 
-The bare Thumb footprint experiment links `zeroize 1.9.2` and `subtle 2.6.1` (with `i128`). In that experiment `subtle` defaults to `std` and `i128` and `zeroize` defaults to `alloc`. The experiment disables their defaults and forwards the needed features. Its combined ELF has no named undefined symbols or allocator or entropy imports. The QUM 0.9.0 heap-free production dependency is `zeroize`. Dev dependencies can enable additional features in a host test build, so the separate target builds and link matter.
+The bare Thumb footprint experiment links `zeroize 1.9.2` and `subtle 2.6.1` (with `i128`). In that experiment `subtle` defaults to `std` and `i128` and `zeroize` defaults to `alloc`. The experiment disables their defaults and forwards the needed features. Its combined ELF has no named undefined symbols or allocator or entropy imports. The QUM 0.10.0 heap-free production dependency is `zeroize`. Dev dependencies can enable additional features in a host test build, so the separate target builds and link matter.
 
 ## Footprint
 

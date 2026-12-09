@@ -66,9 +66,10 @@ private theorem fold_residue (x : Nat) : foldResidue x % Fips204.q = x % Fips204
 
 private theorem fold_q_spec (x : U64) :
     fold_q x ⦃ r => r.val = foldResidue x.val ⦄ := by
+  have hmask (n : Nat) : n &&& 8388607 = n % 8388608 := Nat.and_two_pow_sub_one_eq_mod n 23
   unfold fold_q
   step*
-  simp [foldResidue, *]
+  simp_all [foldResidue, UScalar.val_and, Nat.shiftRight_eq_div_pow]
 
 @[step] theorem reduce_product_spec (x : U64) (hx : x.val < 2^46) :
     reduce_product x ⦃ r => r.val = x.val % Fips204.q ∧ r.val < Fips204.q ⦄ := by
@@ -193,6 +194,8 @@ theorem round8192 (x : Nat) :
   have hx' : x.val < 8380417 := hx
   step as ⟨plus, hp⟩
   step as ⟨high, hh⟩
+  rw [Nat.shiftRight_eq_div_pow] at hh
+  change high.val = plus.val / 8192 at hh
   step as ⟨sx, hsx⟩
   have hsx' : sx.val = x.val := hsx ▸ hcast
   step as ⟨multiple, hm⟩
@@ -242,7 +245,13 @@ private theorem decompose_formula (g x : Nat) (hg : g = 95232 ∨ g = 261888) :
     step as ⟨alpha, ha⟩
     step as ⟨plus, hp⟩
     step as ⟨shifted, hs, _⟩
-    step as ⟨high, hh⟩
+    step as ⟨n, hn, _⟩
+    step as ⟨product, hproduct⟩
+    step as ⟨high, hhigh, _⟩
+    have hh : high.val = shifted.val / alpha.val := by
+      simp [Nat.shiftRight_eq_div_pow, hhigh, hproduct, hn, ha]
+      omega
+    clear hn hproduct hhigh
     step as ⟨multiple, hm⟩
     step as ⟨q1, hq1, _⟩
     have hsmall : multiple.val < 2^31 := by
@@ -307,6 +316,10 @@ theorem decompose_bounds (x g : Nat) (hx : x < Fips204.q)
   simp only [← he]
   by_cases h : high = high' <;> simp [h]
 
+private theorem decide_toNat (p : Prop) [Decidable p] :
+    (decide p).toNat = if p then 1 else 0 := by
+  split <;> simp_all
+
 @[step] theorem use_hint_spec (hint : U8) (x g : U32) (hx : x.val < Fips204.q)
     (hg : g = 95232#u32 ∨ g = 261888#u32) :
     use_hint hint x g ⦃ r => r.val = Fips204.useHint g.val hint.val x.val ⦄ := by
@@ -319,14 +332,14 @@ theorem decompose_bounds (x g : Nat) (hx : x < Fips204.q)
   unfold Fips204.useHint
   rcases hg with rfl | rfl
   all_goals
-    simp only [Q, Fips204.q] at *
+    simp only [Fips204.q, show (261888#u32 = 95232#u32) = False by decide, ↓reduceIte] at *
     split
     · rename_i h
       simpa [hh0.mp h] using hh
     · rename_i h
       have hnot := mt hh0.mpr h
       step*
-      all_goals simp_all
-      all_goals omega
+      all_goals simp_all [UScalar.eq_equiv, decide_toNat, U32.max, U32.numBits]
+      all_goals split_ifs at * <;> omega
 
 end qum.mldsa.arith

@@ -257,64 +257,74 @@ rbx := 0x600000
 
     f = img.function(MLDSA + "sign_core")
     products = {
-        "mldsa-product-s1": (0x3012, 0x30ce, 0x99f8, "@[rsp + 0x20, 8] := 7"),
-        "mldsa-product-s2": (0x3215, 0x32a7, 0xb9f8,
-                            f"rax := 0\nr14 := rsp + 0xb9f8\nr12 := rsp + 0xd9f8\nedi := {MLDSA_Q}"),
-        "mldsa-product-t0": (0x32bc, 0x3347, 0xd9f8, "@[rsp + 0x78, 8] := rsp + 0xd9f8"),
+        "mldsa-product-s1": (0x2412, 0x24ce, 0x9638, "rbp := rsp + 0xdf0\n@[rsp + 0x28, 8] := 7"),
+        "mldsa-product-s2": (0x25b0, 0x2657, 0xb638, """
+rcx := 0
+rbp := rsp + 0xb638
+r13 := rsp + 0x2df0
+rax := rsp + 0x3638"""),
+        "mldsa-product-t0": (0x266c, 0x26f7, 0xd638, "r12 := rsp + 0xd638"),
     }
     if case in products:
         first, end, slot, setup = products[case]
         return block(f, first, end, f"""
 {setup}
-@[rsp + 0x49b0, 1024] := secret as challenge
+@[rsp + 0x9f0, 1024] := secret as challenge
 @[rsp + {slot:#x}, 1024] := secret as secret_poly""")
     if case == "mldsa-norm-z":
-        return block(f, 0x30db, 0x3153, """
-rbx := rsp + 0x4db0
-r15d := secret as norm_bad
-@[rsp + 0xbc, 4] := nondet as lower
-@[rsp + 0xb8, 4] := nondet as upper
+        return block(f, 0x24db, 0x2553, """
+rbx := rsp + 0xdf0
+r14d := secret as norm_bad
+@[rsp + 0xec, 4] := nondet as lower
+@[rsp + 0xe8, 4] := nondet as upper
 @[rbx, 1024] := secret as y
-@[rsp + 0x5b0, 1024] := secret as cs1""")
+@[rsp + 0x5f0, 1024] := secret as cs1""")
     if case == "mldsa-verdict-prefix":
         # The first branch distinguishes exhaustion. The next branch, taken
         # only with a sampled challenge, uses the aggregated norm/weight bit.
-        stop = f.pc(0x3a77)
-        return block(f, 0x3580, 0x3a77, f"""
-r13 := secret as weight
-r15d := secret as norms
-@[rsp + 0xc8, 8] := nondet as omega
-@[rsp + 0x2f, 1] := secret as ball_ok
+        stop = f.pc(0x2de7)
+        return block(f, 0x28f4, 0x2de7, f"""
+rbx := secret as weight
+r14d := secret as norms
+@[rsp + 0xf8, 8] := nondet as omega
+@[rsp + 0x1f, 1] := secret as ball_ok
 assume ball_ok <=u 1
 at {stop:#x} assert zf = (ball_ok = 0)
-at {stop:#x} assert (r15d = 0) = ((norms = 0) && (weight <=u omega))""")
+at {stop:#x} assert (r14d = 0) = ((norms = 0) && (weight <=u omega))""")
     gamma2 = 95_232 if case.endswith("-44") else 261_888
+    input_shift, reciprocal, output_shift = (11, 2819, 18) if gamma2 == 95_232 else (9, 32801, 25)
     if case.startswith("mldsa-highbits-"):
-        end = 0x1644 if gamma2 == 95_232 else 0x1fc0
+        # sign_core selects these public parameters before entering the attempt.
         alpha_lanes = f"{2 * gamma2:08x}" * 4
         bias_lanes = f"{gamma2 - 1:08x}" * 4
-        return block(f, 0x153e, end, f"""
-@[rsp + 0x8, 8] := {gamma2}
-@[rsp + 0x50, 16] := 0x{alpha_lanes}
-@[rsp + 0x90, 16] := 0x{bias_lanes}
-@[rsp + 0x9b0, 1024] := secret as w""")
+        reciprocal_lanes = f"{reciprocal:08x}" * 4
+        return block(f, 0x1531, 0x15eb, f"""
+@[rsp + 0x80, 16] := {input_shift}
+@[rsp + 0x90, 16] := 0x{alpha_lanes}
+@[rsp + 0xa0, 16] := 0x{reciprocal_lanes}
+@[rsp + 0xb0, 16] := 0x{bias_lanes}
+@[rsp + 0xc0, 16] := {output_shift}
+@[rsp + 0x3638, 1024] := secret as w""")
     if case.startswith("mldsa-hints-"):
         # LowBits (Decompose), both residual norm checks and MakeHint are fused.
-        return block(f, 0x3354, 0x31d0, f"""
-ebp := {2 * gamma2}
-rbx := rsp + 0x14
-r13 := secret as weight
-r15d := secret as norm_bad
-@[rsp + 0x8, 8] := {gamma2}
-@[rsp + 0x30, 8] := rsp + 0x9b0
-@[rsp + 0x48, 8] := rsp + 0x6db0
-@[rsp + 0x88, 8] := {gamma2 - 1}
-@[rsp + 0xa8, 4] := nondet as low_norm_lower
-@[rsp + 0xa0, 4] := nondet as low_norm_upper
-@[rsp + 0x6c, 4] := {MLDSA_Q - gamma2}
-@[rsp + 0x9b0, 1024] := secret as w
-@[rsp + 0x5b0, 1024] := secret as cs2
-@[rsp + 0x1b0, 1024] := secret as ct0""")
+        return block(f, 0x270f, 0x28ac, f"""
+r12d := {MLDSA_Q}
+rbx := secret as weight
+r14d := secret as norm_bad
+@[rsp + 0x10, 4] := {output_shift}
+@[rsp + 0x30, 8] := rsp + 0x2df0
+@[rsp + 0x40, 8] := rsp + 0x3638
+@[rsp + 0x5c, 4] := nondet as low_norm_lower
+@[rsp + 0x68, 4] := {MLDSA_Q - gamma2}
+@[rsp + 0x70, 4] := nondet as low_norm_upper
+@[rsp + 0x78, 4] := {reciprocal}
+@[rsp + 0xd8, 4] := {gamma2}
+@[rsp + 0xe0, 4] := {2 * gamma2}
+@[rsp + 0xe4, 4] := {input_shift}
+@[rsp + 0x110, 8] := {gamma2 - 1}
+@[rsp + 0x3638, 1024] := secret as w
+@[rsp + 0x5f0, 1024] := secret as cs2
+@[rsp + 0x1f0, 1024] := secret as ct0""")
     raise ValueError(case)
 
 def lookup_scan(img, mixed):

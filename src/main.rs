@@ -2,7 +2,10 @@
 
 use qum::{
     Error,
-    keys::{Algorithm, MAX_PUBLIC_FILE_LEN, MAX_SECRET_FILE_LEN, Protection, PublicKey, SecretKey},
+    keys::{
+        Algorithm, MAX_PUBLIC_FILE_LEN, MAX_SECRET_FILE_LEN, Protection, PublicKey, SecretKey,
+        secret_parameters,
+    },
     v3::{self, Policy, Staging},
 };
 use std::{
@@ -283,11 +286,14 @@ fn secret(path: &str, opts: &Options, legacy: bool) -> CliResult<SecretKey> {
     if legacy && bytes.len() == 32 && !bytes.starts_with(b"QSK\x01") {
         return Ok(checked!(SecretKey::import_v2(&bytes)));
     }
-    checked!(qum::keys::secret_parameters(&bytes));
-    Ok(checked!(SecretKey::unlock(
-        &bytes,
-        &checked!(read_password(opts.password.as_deref()))
-    )))
+    unlock(&bytes, opts).map(|(sk, _)| sk)
+}
+
+fn unlock(bytes: &[u8], opts: &Options) -> CliResult<(SecretKey, Protection)> {
+    let (_, protection) = checked!(secret_parameters(bytes));
+    let password = checked!(read_password(opts.password.as_deref()));
+    let sk = checked!(SecretKey::unlock(bytes, &password));
+    Ok((sk, protection))
 }
 
 fn pair_files(
@@ -499,21 +505,49 @@ fn decrypt(opts: &Options) -> CliResult<()> {
     Ok(())
 }
 
+fn reprotect_metadata(path: &Path) -> CliResult<fs::Metadata> {
+    let metadata = checked!(fs::symlink_metadata(path));
+    if metadata.file_type().is_symlink() {
+        return Err("cannot reprotect a symbolic link".into());
+    }
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt;
+        if metadata.nlink() > 1 {
+            return Err("cannot reprotect a key file with multiple hard links".into());
+        }
+    }
+    Ok(metadata)
+}
+
 fn reprotect(opts: &Options) -> CliResult<()> {
     let [path] = &opts.files[..] else {
         return Err(USAGE.into());
     };
     let name = PathBuf::from(format!("{path}.partial"));
+    let path = Path::new(path);
+    let original = checked!(reprotect_metadata(path));
     let mut private = Stage {
         file: checked!(private_file(&name)),
         temp: Some(name.clone()),
         destination: None,
     };
-    let sk = checked!(secret(path, opts, false));
+    let bytes = checked!(limited(path, MAX_SECRET_FILE_LEN));
+    let (sk, protection) = checked!(unlock(&bytes, opts));
     let password = checked!(read_password(opts.new_password.as_deref()));
-    let wrapped = checked!(sk.lock(&password, Protection::default()));
+    let wrapped = checked!(sk.lock(&password, protection));
     checked!(private.stage(&wrapped));
     checked!(private.flush());
+    let current = checked!(reprotect_metadata(path));
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt;
+        if (original.dev(), original.ino()) != (current.dev(), current.ino()) {
+            return Err("key file changed during reprotect".into());
+        }
+    }
+    #[cfg(not(unix))]
+    let _ = (original, current);
     checked!(fs::rename(&name, path));
     private.temp = None;
     Ok(())

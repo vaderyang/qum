@@ -32,10 +32,10 @@
       "strip=debuginfo"
     ]
   },
-  "commit": "025a209a6e476b776e2ba5bc319400da1cc76883",
+  "commit": "7e2850f866fc1e958194922dc39c1adbfdefc965",
   "control_sha256": "46957d56848601140c568a5fa120864eff49b7153009f5b4b12bb0ed8e104ca4",
-  "date_utc": "2026-12-02T02:04:01.934036+00:00",
-  "elf_sha256": "d0b371bada1f622afcb4402a5d259dab326902afb1263019f3b180f3f9620084",
+  "date_utc": "2026-12-09T06:34:37.539048+00:00",
+  "elf_sha256": "61e5817b4a457519d5f7ea41a8fe2a6352c94d0f50c9b47d280661611b3e4616",
   "frodokem_build": [
     "cargo",
     "build",
@@ -67,22 +67,22 @@
       "strip=debuginfo"
     ]
   },
-  "frodokem_elf_sha256": "6cdeb6106da276f4846810788726894e25638a964a0a95e406f1158f6e2545b3",
+  "frodokem_elf_sha256": "3522879f6efd7da626aafe172e2227820eb061e7730c096772e5ad06095cca5f",
   "leaves": {
     "chacha-batch-avx2": {
       "accepted": true,
-      "checker_seconds": 1.315,
+      "checker_seconds": 1.389,
       "checker_status": "secure",
       "control": [
         28,
         28
       ],
       "discontinued": 0,
-      "entry": 391816,
+      "entry": 348840,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
-        395781
+        352805
       ],
       "expected_leak": null,
       "explored": 1,
@@ -95,27 +95,27 @@
       "paths": 1,
       "pending": 0,
       "reached": [
-        395781
+        352805
       ],
       "static": 641,
       "status": "completed",
       "unrolled": 5421,
-      "wall_seconds": 1.407
+      "wall_seconds": 1.498
     },
     "chacha-batch-generic": {
       "accepted": true,
-      "checker_seconds": 0.256,
+      "checker_seconds": 0.253,
       "checker_status": "secure",
       "control": [
         540,
         540
       ],
       "discontinued": 0,
-      "entry": 408788,
+      "entry": 379476,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
-        415767
+        386455
       ],
       "expected_leak": null,
       "explored": 1,
@@ -128,7 +128,7 @@
       "paths": 1,
       "pending": 0,
       "reached": [
-        415767
+        386455
       ],
       "static": 1242,
       "status": "completed",
@@ -137,18 +137,18 @@
     },
     "compress-1": {
       "accepted": true,
-      "checker_seconds": 0.069,
+      "checker_seconds": 0.052,
       "checker_status": "secure",
       "control": [
         65,
         65
       ],
       "discontinued": 0,
-      "entry": 237785,
+      "entry": 245449,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
-        237897
+        245561
       ],
       "expected_leak": null,
       "explored": 1,
@@ -161,27 +161,27 @@
       "paths": 1,
       "pending": 0,
       "reached": [
-        237897
+        245561
       ],
       "static": 70,
       "status": "completed",
       "unrolled": 1837,
-      "wall_seconds": 0.138
+      "wall_seconds": 0.139
     },
     "compress-10": {
       "accepted": true,
-      "checker_seconds": 0.071,
+      "checker_seconds": 0.092,
       "checker_status": "secure",
       "control": [
         97,
         97
       ],
       "discontinued": 0,
-      "entry": 229669,
+      "entry": 222421,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
-        230156
+        222908
       ],
       "expected_leak": null,
       "explored": 1,
@@ -194,12 +194,12 @@
       "paths": 1,
       "pending": 0,
       "reached": [
-        230156
+        222908
       ],
       "static": 145,
       "status": "completed",
       "unrolled": 3772,
-      "wall_seconds": 0.139
+      "wall_seconds": 0.191
     },
     "compress-11": {
       "accepted": true,
@@ -210,11 +210,11 @@
         97
       ],
       "discontinued": 0,
-      "entry": 95760,
+      "entry": 95776,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
-        96252
+        96268
       ],
       "expected_leak": null,
       "explored": 1,
@@ -227,7 +227,7 @@
       "paths": 1,
       "pending": 0,
       "reached": [
-        96252
+        96268
       ],
       "static": 161,
       "status": "completed",
@@ -236,39 +236,6 @@
     },
     "compress-4": {
       "accepted": true,
-      "checker_seconds": 0.069,
-      "checker_status": "secure",
-      "control": [
-        97,
-        97
-      ],
-      "discontinued": 0,
-      "entry": 232272,
-      "exhaustive": true,
-      "exit": 0,
-      "expected_ends": [
-        232657
-      ],
-      "expected_leak": null,
-      "explored": 1,
-      "failed_assertions": 0,
-      "leaks": [],
-      "memory": [
-        586,
-        586
-      ],
-      "paths": 1,
-      "pending": 0,
-      "reached": [
-        232657
-      ],
-      "static": 133,
-      "status": "completed",
-      "unrolled": 3760,
-      "wall_seconds": 0.17
-    },
-    "compress-5": {
-      "accepted": true,
       "checker_seconds": 0.07,
       "checker_status": "secure",
       "control": [
@@ -276,11 +243,11 @@
         97
       ],
       "discontinued": 0,
-      "entry": 98464,
+      "entry": 225024,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
-        98849
+        225409
       ],
       "expected_leak": null,
       "explored": 1,
@@ -293,7 +260,40 @@
       "paths": 1,
       "pending": 0,
       "reached": [
-        98849
+        225409
+      ],
+      "static": 133,
+      "status": "completed",
+      "unrolled": 3760,
+      "wall_seconds": 0.168
+    },
+    "compress-5": {
+      "accepted": true,
+      "checker_seconds": 0.071,
+      "checker_status": "secure",
+      "control": [
+        97,
+        97
+      ],
+      "discontinued": 0,
+      "entry": 98480,
+      "exhaustive": true,
+      "exit": 0,
+      "expected_ends": [
+        98865
+      ],
+      "expected_leak": null,
+      "explored": 1,
+      "failed_assertions": 0,
+      "leaks": [],
+      "memory": [
+        586,
+        586
+      ],
+      "paths": 1,
+      "pending": 0,
+      "reached": [
+        98865
       ],
       "static": 133,
       "status": "completed",
@@ -302,14 +302,14 @@
     },
     "ct-select": {
       "accepted": true,
-      "checker_seconds": 0.043,
+      "checker_seconds": 0.044,
       "checker_status": "secure",
       "control": [
         18,
         18
       ],
       "discontinued": 0,
-      "entry": 358880,
+      "entry": 378304,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
@@ -335,14 +335,14 @@
     },
     "ct-select-1024": {
       "accepted": true,
-      "checker_seconds": 0.045,
+      "checker_seconds": 0.046,
       "checker_status": "secure",
       "control": [
         26,
         26
       ],
       "discontinued": 0,
-      "entry": 121664,
+      "entry": 132112,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
@@ -364,7 +364,7 @@
       "static": 59,
       "status": "completed",
       "unrolled": 529,
-      "wall_seconds": 0.14
+      "wall_seconds": 0.138
     },
     "frodo-cdf": {
       "accepted": true,
@@ -375,7 +375,7 @@
         1
       ],
       "discontinued": 0,
-      "entry": 94448,
+      "entry": 94752,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
@@ -397,18 +397,18 @@
       "static": 46,
       "status": "completed",
       "unrolled": 46,
-      "wall_seconds": 0.125
+      "wall_seconds": 0.126
     },
     "frodo-compare-select": {
       "accepted": true,
-      "checker_seconds": 0.369,
+      "checker_seconds": 0.358,
       "checker_status": "secure",
       "control": [
         673,
         673
       ],
       "discontinued": 0,
-      "entry": 88928,
+      "entry": 89232,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
@@ -430,18 +430,18 @@
       "static": 982,
       "status": "completed",
       "unrolled": 61406,
-      "wall_seconds": 0.439
+      "wall_seconds": 0.442
     },
     "frodo-row-mac": {
       "accepted": true,
-      "checker_seconds": 0.044,
+      "checker_seconds": 0.049,
       "checker_status": "secure",
       "control": [
         43,
         43
       ],
       "discontinued": 0,
-      "entry": 98800,
+      "entry": 99104,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
@@ -463,18 +463,18 @@
       "static": 30,
       "status": "completed",
       "unrolled": 973,
-      "wall_seconds": 0.132
+      "wall_seconds": 0.133
     },
     "keccak": {
       "accepted": true,
-      "checker_seconds": 0.147,
+      "checker_seconds": 0.17,
       "checker_status": "secure",
       "control": [
         25,
         25
       ],
       "discontinued": 0,
-      "entry": 365504,
+      "entry": 336800,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
@@ -496,7 +496,7 @@
       "static": 358,
       "status": "completed",
       "unrolled": 5901,
-      "wall_seconds": 0.229
+      "wall_seconds": 0.234
     },
     "leaky-control": {
       "accepted": true,
@@ -537,18 +537,18 @@
     },
     "mldsa-ball-44": {
       "accepted": true,
-      "checker_seconds": 4.123,
+      "checker_seconds": 4.327,
       "checker_status": "secure",
       "control": [
         26872,
         26872
       ],
       "discontinued": 0,
-      "entry": 124440,
+      "entry": 120936,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
-        124985
+        121481
       ],
       "expected_leak": null,
       "explored": 1,
@@ -561,27 +561,27 @@
       "paths": 1,
       "pending": 0,
       "reached": [
-        124985
+        121481
       ],
       "static": 144,
       "status": "completed",
       "unrolled": 442528,
-      "wall_seconds": 4.188
+      "wall_seconds": 4.385
     },
     "mldsa-ball-65": {
       "accepted": true,
-      "checker_seconds": 5.001,
+      "checker_seconds": 5.228,
       "checker_status": "secure",
       "control": [
         33272,
         33272
       ],
       "discontinued": 0,
-      "entry": 124440,
+      "entry": 120936,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
-        124985
+        121481
       ],
       "expected_leak": null,
       "explored": 1,
@@ -594,27 +594,27 @@
       "paths": 1,
       "pending": 0,
       "reached": [
-        124985
+        121481
       ],
       "static": 144,
       "status": "completed",
       "unrolled": 551333,
-      "wall_seconds": 5.079
+      "wall_seconds": 5.333
     },
     "mldsa-ball-87": {
       "accepted": true,
-      "checker_seconds": 5.894,
+      "checker_seconds": 5.978,
       "checker_status": "secure",
       "control": [
         40081,
         40081
       ],
       "discontinued": 0,
-      "entry": 124440,
+      "entry": 120936,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
-        124985
+        121481
       ],
       "expected_leak": null,
       "explored": 1,
@@ -627,159 +627,159 @@
       "paths": 1,
       "pending": 0,
       "reached": [
-        124985
+        121481
       ],
       "static": 144,
       "status": "completed",
       "unrolled": 668824,
-      "wall_seconds": 5.981
+      "wall_seconds": 6.082
     },
     "mldsa-highbits-44": {
       "accepted": true,
-      "checker_seconds": 0.083,
+      "checker_seconds": 0.044,
       "checker_status": "secure",
       "control": [
-        33,
-        33
+        64,
+        64
       ],
       "discontinued": 0,
-      "entry": 112126,
+      "entry": 111809,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
-        112388
+        111995
       ],
       "expected_leak": null,
       "explored": 1,
       "failed_assertions": 0,
       "leaks": [],
       "memory": [
-        265,
-        265
+        268,
+        268
       ],
       "paths": 1,
       "pending": 0,
       "reached": [
-        112388
+        111995
       ],
-      "static": 247,
+      "static": 34,
       "status": "completed",
-      "unrolled": 1353,
-      "wall_seconds": 0.172
+      "unrolled": 1609,
+      "wall_seconds": 0.125
     },
     "mldsa-highbits-65-87": {
       "accepted": true,
-      "checker_seconds": 0.079,
+      "checker_seconds": 0.043,
       "checker_status": "secure",
       "control": [
-        33,
-        33
+        64,
+        64
       ],
       "discontinued": 0,
-      "entry": 112126,
+      "entry": 111809,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
-        114816
+        111995
       ],
       "expected_leak": null,
       "explored": 1,
       "failed_assertions": 0,
       "leaks": [],
       "memory": [
-        265,
-        265
+        268,
+        268
       ],
       "paths": 1,
       "pending": 0,
       "reached": [
-        114816
+        111995
       ],
-      "static": 247,
+      "static": 34,
       "status": "completed",
-      "unrolled": 1417,
-      "wall_seconds": 0.127
+      "unrolled": 1609,
+      "wall_seconds": 0.125
     },
     "mldsa-hints-44": {
       "accepted": true,
-      "checker_seconds": 0.156,
+      "checker_seconds": 1.252,
       "checker_status": "secure",
       "control": [
-        768,
-        768
+        256,
+        256
       ],
       "discontinued": 0,
-      "entry": 119828,
+      "entry": 116383,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
-        119440
+        116796
       ],
       "expected_leak": null,
       "explored": 1,
       "failed_assertions": 0,
       "leaks": [],
       "memory": [
-        5889,
-        5889
+        6149,
+        6149
       ],
       "paths": 1,
       "pending": 0,
       "reached": [
-        119440
+        116796
       ],
-      "static": 127,
+      "static": 109,
       "status": "completed",
-      "unrolled": 27396,
-      "wall_seconds": 0.227
+      "unrolled": 25864,
+      "wall_seconds": 1.328
     },
     "mldsa-hints-65-87": {
       "accepted": true,
-      "checker_seconds": 0.112,
+      "checker_seconds": 1.311,
       "checker_status": "secure",
       "control": [
-        768,
-        768
+        256,
+        256
       ],
       "discontinued": 0,
-      "entry": 119828,
+      "entry": 116383,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
-        119440
+        116796
       ],
       "expected_leak": null,
       "explored": 1,
       "failed_assertions": 0,
       "leaks": [],
       "memory": [
-        5889,
-        5889
+        6149,
+        6149
       ],
       "paths": 1,
       "pending": 0,
       "reached": [
-        119440
+        116796
       ],
-      "static": 127,
+      "static": 109,
       "status": "completed",
-      "unrolled": 27140,
-      "wall_seconds": 0.171
+      "unrolled": 25864,
+      "wall_seconds": 1.376
     },
     "mldsa-matrix-y": {
       "accepted": true,
-      "checker_seconds": 0.11,
+      "checker_seconds": 0.104,
       "checker_status": "secure",
       "control": [
         1807,
         1807
       ],
       "discontinued": 0,
-      "entry": 106404,
+      "entry": 106100,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
-        106640
+        106336
       ],
       "expected_leak": null,
       "explored": 1,
@@ -792,12 +792,12 @@
       "paths": 1,
       "pending": 0,
       "reached": [
-        106640
+        106336
       ],
       "static": 60,
       "status": "completed",
       "unrolled": 69959,
-      "wall_seconds": 0.175
+      "wall_seconds": 0.177
     },
     "mldsa-norm-z": {
       "accepted": true,
@@ -808,11 +808,11 @@
         256
       ],
       "discontinued": 0,
-      "entry": 119195,
+      "entry": 115819,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
-        119315
+        115939
       ],
       "expected_leak": null,
       "explored": 1,
@@ -825,23 +825,23 @@
       "paths": 1,
       "pending": 0,
       "reached": [
-        119315
+        115939
       ],
       "static": 29,
       "status": "completed",
       "unrolled": 5639,
-      "wall_seconds": 0.131
+      "wall_seconds": 0.125
     },
     "mldsa-ntt": {
       "accepted": true,
-      "checker_seconds": 0.125,
+      "checker_seconds": 0.119,
       "checker_status": "secure",
       "control": [
         2567,
         2567
       ],
       "discontinued": 0,
-      "entry": 135312,
+      "entry": 130592,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
@@ -867,14 +867,14 @@
     },
     "mldsa-ntt-inv": {
       "accepted": true,
-      "checker_seconds": 0.205,
+      "checker_seconds": 0.133,
       "checker_status": "secure",
       "control": [
         3847,
         3847
       ],
       "discontinued": 0,
-      "entry": 135776,
+      "entry": 131056,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
@@ -896,22 +896,22 @@
       "static": 141,
       "status": "completed",
       "unrolled": 68164,
-      "wall_seconds": 0.277
+      "wall_seconds": 0.226
     },
     "mldsa-power2round": {
       "accepted": true,
-      "checker_seconds": 0.055,
+      "checker_seconds": 0.051,
       "checker_status": "secure",
       "control": [
         256,
         256
       ],
       "discontinued": 0,
-      "entry": 92364,
+      "entry": 92060,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
-        92484
+        92180
       ],
       "expected_leak": null,
       "explored": 1,
@@ -924,27 +924,27 @@
       "paths": 1,
       "pending": 0,
       "reached": [
-        92484
+        92180
       ],
       "static": 31,
       "status": "completed",
       "unrolled": 7171,
-      "wall_seconds": 0.134
+      "wall_seconds": 0.143
     },
     "mldsa-product-s1": {
       "accepted": true,
-      "checker_seconds": 0.059,
+      "checker_seconds": 0.056,
       "checker_status": "secure",
       "control": [
         258,
         258
       ],
       "discontinued": 0,
-      "entry": 118994,
+      "entry": 115618,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
-        119182
+        115806
       ],
       "expected_leak": null,
       "explored": 1,
@@ -957,93 +957,93 @@
       "paths": 1,
       "pending": 0,
       "reached": [
-        119182
+        115806
       ],
-      "static": 52,
+      "static": 53,
       "status": "completed",
       "unrolled": 7950,
-      "wall_seconds": 0.148
+      "wall_seconds": 0.14
     },
     "mldsa-product-s2": {
       "accepted": true,
-      "checker_seconds": 0.187,
+      "checker_seconds": 0.078,
       "checker_status": "secure",
       "control": [
         257,
         257
       ],
       "discontinued": 0,
-      "entry": 119509,
+      "entry": 116032,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
-        119655
+        116199
       ],
       "expected_leak": null,
       "explored": 1,
       "failed_assertions": 0,
       "leaks": [],
       "memory": [
-        1282,
-        1282
+        1283,
+        1283
       ],
       "paths": 1,
       "pending": 0,
       "reached": [
-        119655
+        116199
       ],
-      "static": 42,
+      "static": 45,
       "status": "completed",
-      "unrolled": 7943,
-      "wall_seconds": 0.278
+      "unrolled": 7946,
+      "wall_seconds": 0.157
     },
     "mldsa-product-t0": {
       "accepted": true,
-      "checker_seconds": 0.054,
+      "checker_seconds": 0.052,
       "checker_status": "secure",
       "control": [
         256,
         256
       ],
       "discontinued": 0,
-      "entry": 119676,
+      "entry": 116220,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
-        119815
+        116359
       ],
       "expected_leak": null,
       "explored": 1,
       "failed_assertions": 0,
       "leaks": [],
       "memory": [
-        1281,
-        1281
+        1280,
+        1280
       ],
       "paths": 1,
       "pending": 0,
       "reached": [
-        119815
+        116359
       ],
-      "static": 36,
+      "static": 35,
       "status": "completed",
-      "unrolled": 7941,
-      "wall_seconds": 0.13
+      "unrolled": 7940,
+      "wall_seconds": 0.125
     },
     "mldsa-verdict-prefix": {
       "accepted": true,
-      "checker_seconds": 0.147,
+      "checker_seconds": 0.152,
       "checker_status": "secure",
       "control": [
         352,
         352
       ],
       "discontinued": 0,
-      "entry": 120384,
+      "entry": 116868,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
-        121655
+        118135
       ],
       "expected_leak": null,
       "explored": 1,
@@ -1056,23 +1056,23 @@
       "paths": 1,
       "pending": 0,
       "reached": [
-        121655
+        118135
       ],
       "static": 152,
       "status": "completed",
       "unrolled": 3903,
-      "wall_seconds": 0.227
+      "wall_seconds": 0.22
     },
     "ntt-avx2": {
       "accepted": true,
-      "checker_seconds": 0.106,
+      "checker_seconds": 0.131,
       "checker_status": "secure",
       "control": [
         9,
         9
       ],
       "discontinued": 0,
-      "entry": 399296,
+      "entry": 356320,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
@@ -1094,18 +1094,18 @@
       "static": 186,
       "status": "completed",
       "unrolled": 1285,
-      "wall_seconds": 0.181
+      "wall_seconds": 0.238
     },
     "ntt-avx512": {
       "accepted": true,
-      "checker_seconds": 0.04,
+      "checker_seconds": 0.035,
       "checker_status": "unknown",
       "control": [
         0,
         0
       ],
       "discontinued": 1,
-      "entry": 400288,
+      "entry": 364304,
       "exhaustive": false,
       "exit": 0,
       "expected_ends": [
@@ -1126,18 +1126,18 @@
       "static": 2,
       "status": "unknown",
       "unrolled": 2,
-      "wall_seconds": 0.126
+      "wall_seconds": 0.133
     },
     "ntt-reductions": {
       "accepted": true,
-      "checker_seconds": 0.173,
+      "checker_seconds": 0.174,
       "checker_status": "secure",
       "control": [
         1980,
         1980
       ],
       "discontinued": 0,
-      "entry": 385888,
+      "entry": 342912,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
@@ -1159,18 +1159,18 @@
       "static": 395,
       "status": "completed",
       "unrolled": 35968,
-      "wall_seconds": 0.231
+      "wall_seconds": 0.28
     },
     "poly1305-avx2": {
       "accepted": true,
-      "checker_seconds": 0.162,
+      "checker_seconds": 0.163,
       "checker_status": "secure",
       "control": [
         29,
         29
       ],
       "discontinued": 0,
-      "entry": 390016,
+      "entry": 347040,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
@@ -1192,22 +1192,22 @@
       "static": 475,
       "status": "completed",
       "unrolled": 631,
-      "wall_seconds": 0.254
+      "wall_seconds": 0.252
     },
     "poly1305-generic": {
       "accepted": true,
-      "checker_seconds": 0.158,
+      "checker_seconds": 0.171,
       "checker_status": "secure",
       "control": [
         28,
         28
       ],
       "discontinued": 0,
-      "entry": 419535,
+      "entry": 390223,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
-        420986
+        391674
       ],
       "expected_leak": null,
       "explored": 1,
@@ -1220,12 +1220,12 @@
       "paths": 1,
       "pending": 0,
       "reached": [
-        420986
+        391674
       ],
       "static": 451,
       "status": "completed",
       "unrolled": 614,
-      "wall_seconds": 0.228
+      "wall_seconds": 0.226
     },
     "tag-prefix": {
       "accepted": true,
@@ -1236,11 +1236,11 @@
         0
       ],
       "discontinued": 0,
-      "entry": 422237,
+      "entry": 392925,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
-        422322
+        393010
       ],
       "expected_leak": null,
       "explored": 1,
@@ -1253,34 +1253,34 @@
       "paths": 1,
       "pending": 0,
       "reached": [
-        422322
+        393010
       ],
       "static": 19,
       "status": "completed",
       "unrolled": 19,
-      "wall_seconds": 0.129
+      "wall_seconds": 0.128
     },
     "tag-verdict": {
       "accepted": true,
-      "checker_seconds": 0.112,
+      "checker_seconds": 0.115,
       "checker_status": "insecure",
       "control": [
         0,
         1
       ],
       "discontinued": 0,
-      "entry": 422237,
+      "entry": 392925,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
-        422324,
-        422355
+        393012,
+        393043
       ],
-      "expected_leak": 422322,
+      "expected_leak": 393010,
       "explored": 2,
       "failed_assertions": 0,
       "leaks": [
-        422322
+        393010
       ],
       "memory": [
         8,
@@ -1289,13 +1289,13 @@
       "paths": 2,
       "pending": 0,
       "reached": [
-        422324,
-        422355
+        393012,
+        393043
       ],
       "static": 21,
       "status": "finding",
       "unrolled": 21,
-      "wall_seconds": 0.226
+      "wall_seconds": 0.171
     },
     "v3-scan-mixed": {
       "accepted": true,
@@ -1306,7 +1306,7 @@
         210
       ],
       "discontinued": 0,
-      "entry": 210080,
+      "entry": 211456,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
@@ -1328,18 +1328,18 @@
       "static": 142,
       "status": "completed",
       "unrolled": 1942,
-      "wall_seconds": 0.14
+      "wall_seconds": 0.139
     },
     "v3-scan-xwing": {
       "accepted": true,
-      "checker_seconds": 0.074,
+      "checker_seconds": 0.072,
       "checker_status": "secure",
       "control": [
         290,
         290
       ],
       "discontinued": 0,
-      "entry": 210080,
+      "entry": 211456,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
@@ -1361,18 +1361,18 @@
       "static": 142,
       "status": "completed",
       "unrolled": 2854,
-      "wall_seconds": 0.166
+      "wall_seconds": 0.158
     },
     "v3-select": {
       "accepted": true,
-      "checker_seconds": 0.139,
+      "checker_seconds": 0.043,
       "checker_status": "secure",
       "control": [
         1,
         1
       ],
       "discontinued": 0,
-      "entry": 192784,
+      "entry": 194160,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
@@ -1394,22 +1394,22 @@
       "static": 19,
       "status": "completed",
       "unrolled": 19,
-      "wall_seconds": 0.227
+      "wall_seconds": 0.128
     },
     "x25519-cswap": {
       "accepted": true,
-      "checker_seconds": 0.085,
+      "checker_seconds": 0.087,
       "checker_status": "secure",
       "control": [
         0,
         0
       ],
       "discontinued": 0,
-      "entry": 342128,
+      "entry": 406896,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
-        342538
+        407306
       ],
       "expected_leak": null,
       "explored": 1,
@@ -1422,27 +1422,27 @@
       "paths": 1,
       "pending": 0,
       "reached": [
-        342538
+        407306
       ],
       "static": 92,
       "status": "completed",
       "unrolled": 92,
-      "wall_seconds": 0.199
+      "wall_seconds": 0.239
     },
     "x25519-ladder-step": {
       "accepted": true,
-      "checker_seconds": 0.784,
+      "checker_seconds": 0.813,
       "checker_status": "secure",
       "control": [
         0,
         0
       ],
       "discontinued": 0,
-      "entry": 342128,
+      "entry": 406896,
       "exhaustive": true,
       "exit": 0,
       "expected_ends": [
-        354017
+        418785
       ],
       "expected_leak": null,
       "explored": 1,
@@ -1455,15 +1455,15 @@
       "paths": 1,
       "pending": 0,
       "reached": [
-        354017
+        418785
       ],
       "static": 2585,
       "status": "completed",
       "unrolled": 2585,
-      "wall_seconds": 0.881
+      "wall_seconds": 0.872
     }
   },
-  "lock_sha256": "1d6fc4e878fb9676f88e27089c9626f16d159345a654755b93bdeca758b13f68",
+  "lock_sha256": "bbc897a1cb32d6d0c8d63cb200f78e078a47a41f22b8b41fed88f6182d8dd5e4",
   "mldsa_build": [
     "cargo",
     "build",
@@ -1495,7 +1495,7 @@
       "strip=debuginfo"
     ]
   },
-  "mldsa_elf_sha256": "4adf68af93c5865f7b3dec2685f8d2346852819e5b44ac482ad5d5cda3ed255b",
+  "mldsa_elf_sha256": "31f98e876b3de0fa1b25938149bf3a713649439e7b83f74311dacc951e64cc2f",
   "mlkem1024_build": [
     "cargo",
     "build",
@@ -1517,7 +1517,7 @@
       "strip=debuginfo"
     ]
   },
-  "mlkem1024_elf_sha256": "a3609c4fbe40436d387457ca902f80ed018f64a2e7517bb7d5f85461af9f30d5",
+  "mlkem1024_elf_sha256": "107dd7d4ea3fabc63f531451f1a949fd029a88f277dce9d493bb34a9275a0371",
   "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2",
   "rustflags": [],
   "schema": 3,
@@ -1527,10 +1527,10 @@
     "frodokem.rs": "3bf27913b9e5f0b1ca7851c775599d3ff0c77a2aac4afb4e0bd7999bee8552aa",
     "install.sh": "bc0268c0bc0c68d6634980b3148b155206089af0923061942250942540a3c25c",
     "layout.py": "0b768d664e4ed1a736802bd7a1fcf19e7e635cd18f3a770911ae989f948bb90c",
-    "layouts.json": "81d64ad15b90d008ac8a1c821215602763c8247e7aa36cfd83d24cd1cf62e1a2",
+    "layouts.json": "b7bc980268f7167bb278a1d21c5d34c35393e2e146e1a6de819fd5fcd5a9ccfd",
     "mldsa.rs": "f88fa631a6554ba3d4d2481a896e54d6542254041e21d354d68ae8299d2193e7",
     "mlkem1024.rs": "bdd03b5e452f956318ddab70037c7b6c7fd21924fe9079b7704e02d3cfff84b9",
-    "regions.py": "310dfc51014a0edae827b2fbc6c4c7cdbaf7b190e01a703e7066ff8eafd1f853",
+    "regions.py": "37d83d12ff5823dbdcf25d8a377c73ccd8f769541c8b4063bc040a44233ca1c3",
     "run.py": "732f6fa4014dfa06406cf315db27f940f4c0000beacfdef27d9edfeb08c03be8"
   },
   "target": "x86_64-unknown-linux-gnu",

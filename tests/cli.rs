@@ -439,3 +439,93 @@ fn explicit_import_preserves_a_seed_beginning_with_locked_magic() {
         assert!(!dir.join("new.sec.partial").exists());
     });
 }
+
+fn reprotect(dir: &Path, path: &str) -> std::process::Output {
+    Command::new(env!("CARGO_BIN_EXE_qum"))
+        .current_dir(dir)
+        .args([
+            "reprotect",
+            "--passphrase-file",
+            "pass",
+            "--new-passphrase-file",
+            "new.pass",
+            path,
+        ])
+        .output()
+        .unwrap()
+}
+
+#[cfg(unix)]
+fn assert_reprotect_rejects_link(link: impl FnOnce(&Path, &Path), message: &str) {
+    use qum::keys::{Algorithm, Protection, SecretKey};
+
+    with_dir(|dir| {
+        let bytes = SecretKey::from_seed(Algorithm::XWing, &[7; 32])
+            .unwrap()
+            .lock(b"test password", Protection::default())
+            .unwrap();
+        fs::write(dir.join("new.pass"), b"new password").unwrap();
+        let original = dir.join("key.sec");
+        let alias = dir.join("alias.sec");
+        fs::write(&original, &bytes).unwrap();
+        link(&original, &alias);
+        let result = reprotect(dir, "alias.sec");
+        assert_eq!(result.status.code(), Some(1));
+        let stderr = String::from_utf8_lossy(&result.stderr);
+        assert!(stderr.contains(message), "{stderr}");
+        assert_eq!(fs::read(original).unwrap(), bytes);
+        assert_eq!(fs::read(alias).unwrap(), bytes);
+        assert!(!dir.join("alias.sec.partial").exists());
+    });
+}
+
+#[cfg(unix)]
+#[test]
+fn reprotect_rejects_symbolic_link() {
+    assert_reprotect_rejects_link(
+        |original, alias| std::os::unix::fs::symlink(original, alias).unwrap(),
+        "cannot reprotect a symbolic link",
+    );
+}
+
+#[cfg(unix)]
+#[test]
+fn reprotect_rejects_hard_link() {
+    assert_reprotect_rejects_link(
+        |original, alias| fs::hard_link(original, alias).unwrap(),
+        "cannot reprotect a key file with multiple hard links",
+    );
+}
+
+#[test]
+fn reprotect_preserves_argon2id_costs() {
+    use qum::keys::{Algorithm, Protection, SecretKey, secret_parameters};
+
+    with_dir(|dir| {
+        let protection = Protection {
+            memory_kib: 128 * 1024,
+            passes: 4,
+            lanes: 2,
+        };
+        let sk = SecretKey::from_seed(Algorithm::XWing, &[7; 32]).unwrap();
+        let original = sk.lock(b"test password", protection).unwrap();
+        let path = dir.join("key.sec");
+        fs::write(&path, &original).unwrap();
+        fs::write(dir.join("new.pass"), b"new password").unwrap();
+
+        let result = reprotect(dir, "key.sec");
+        assert!(
+            result.status.success(),
+            "{}",
+            String::from_utf8_lossy(&result.stderr)
+        );
+        let wrapped = fs::read(path).unwrap();
+        assert_eq!(
+            secret_parameters(&wrapped).unwrap(),
+            (Algorithm::XWing, protection)
+        );
+        let reopened = SecretKey::unlock(&wrapped, b"new password").unwrap();
+        assert_eq!(reopened.public_key().as_bytes(), sk.public_key().as_bytes());
+        assert!(SecretKey::unlock(&wrapped, b"test password").is_err());
+    });
+}

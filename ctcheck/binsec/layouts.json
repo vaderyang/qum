@@ -1,6 +1,6 @@
 {
   "frodokem/qum::frodokem::add_scaled_row": "479e15417d3f1b3c1c97d83f6bc5229c7ccd2f8c09fbc55a550dfc5a83a503d3",
-  "frodokem/qum::frodokem::decaps_internal": "1ea43a21c4ab2c0f87100a864089296b2b71e7faca5c2683246897e37291ea62",
+  "frodokem/qum::frodokem::decaps_internal": "2a31db16a914f86a253609c4cc451716329d69230590eff3cd8780df351afc93",
   "frodokem/qum::frodokem::sample_word": "2d4fb778391108eae52b6d9792bbd838b0ef8f96069b6eee0d7346f32eb13016",
   "frodokem/qum::frodokem::select_key": "112d3afa4c0d904a1d235158d184756754450ce135f5499a4201df059e4ba406",
   "leaky": "73c7c08c1863f41a360d9b0eb0cb3519f38e2bea66d0fb88b9e79e071916de29",
@@ -9,7 +9,7 @@
   "mldsa/qum::mldsa::keygen_internal": "1371c65c5824aca2d12dd5cd2a59f0eb50fb0a1c30ca2cb807f89ef2d1f18ae0",
   "mldsa/qum::mldsa::matrix_product_row": "ff97955942d6805eb4818535bd60c86ba4a58586e25d1da5ff41d333895deef5",
   "mldsa/qum::mldsa::sampling::sample_in_ball": "73627cf7ab792bf40bd2394a0488d7523c2a38afd07ad834b6a3205d306c5f91",
-  "mldsa/qum::mldsa::sign_core": "10e5d52ba12beae7ba831db9f8de56803ef2b97edf2aa5f9f8de449969b20bfe",
+  "mldsa/qum::mldsa::sign_core": "6315579e71022e1fda977fd91436581bc05dc97888f1f3a835ec98230a2bcf16",
   "mlkem1024/qum::implicit_rejection::ct_select": "93bd32d4ddb476be6ef84a347d875e2e59b39a29e89e92450124e289b2cb61f9",
   "mlkem1024/qum::kpke::compress_poly/11": "d69d0b6c221317f10e588232044478db1bebd20753e1ad11d509b96bb19b2217",
   "mlkem1024/qum::kpke::compress_poly/5": "737132dd89166598fa185a874b3769bddd17f86d9f8716d50b4fb491677cdd70",

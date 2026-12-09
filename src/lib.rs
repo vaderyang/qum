@@ -8,7 +8,7 @@
 //! * [`slhdsa`]: Hash-based SLH-DSA-SHAKE signatures (NIST FIPS 205).
 //! * `stream` (with `alloc`): file/stream encryption with ChaCha20-Poly1305 on top.
 //!
-//! **Not audited.** Prefer an audited implementation for production use.
+//! **To be audited soon.** Until the independent audit is complete, prefer an audited implementation for production use.
 
 #![cfg_attr(not(feature = "std"), no_std)]
 #![deny(unsafe_code)]
@@ -118,6 +118,7 @@ pub(crate) fn declassify(_data: &[u8]) {
 }
 
 #[derive(Debug)]
+#[non_exhaustive]
 pub enum Error {
     /// Malformed or inconsistent key.
     InvalidKey,
@@ -129,6 +130,8 @@ pub enum Error {
     Rng,
     #[cfg(feature = "std")]
     Io(std::io::Error),
+    /// Could not reserve space for the staged plaintext.
+    Allocation,
 }
 
 impl core::fmt::Display for Error {
@@ -140,6 +143,7 @@ impl core::fmt::Display for Error {
             Error::Rng => write!(f, "system random number generator failed"),
             #[cfg(feature = "std")]
             Error::Io(e) => write!(f, "I/O error: {e}"),
+            Error::Allocation => f.write_str("plaintext allocation failed"),
         }
     }
 }

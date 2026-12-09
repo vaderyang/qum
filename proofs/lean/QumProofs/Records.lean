@@ -55,7 +55,7 @@ theorem finite_seal (rs : Slice keys.wire.PublicKey) (signer : Option keys.wire.
 theorem finite_open (sk : keys.wire.SecretKey) (policy : envelope.Policy) (file : Slice U8) :
     decrypt_bytes sk policy file =
       (do let (r,_,out) ← decrypt_staged SliceInput.Insts.QumV3Input PrivateBuffer.Insts.QumV3Staging
-              sk policy ⟨file,0#usize⟩ (alloc.vec.Vec.with_capacity U8 file.len)
+              sk policy ⟨file,0#usize⟩ (alloc.vec.Vec.new U8)
           match r with
           | .Ok sender => ok (.Ok (sender,out))
           | .Err e => ok (.Err e)) := by

@@ -5,13 +5,13 @@ tar and coreutils, gzip, and Python 3.11 or later. Install the Rust version
 pinned in `rust-toolchain.toml` and the pinned SBOM tool below.
 Run from the intended tag's checkout. The tag name may use letters, numbers,
 dots, underscores and hyphens, and must start with a letter or number.
-The examples use `v0.9.0` as the tag for crate version `0.9.0`.
+The examples use `v0.10.0` as the tag for crate version `0.10.0`.
 
 ```sh
 cargo install --locked --version 0.5.9 cargo-cyclonedx
 
-./scripts/release.sh --unsigned v0.9.0 target/release-first
-./scripts/release.sh --unsigned v0.9.0 target/release-second
+./scripts/release.sh --unsigned v0.10.0 target/release-first
+./scripts/release.sh --unsigned v0.10.0 target/release-second
 cmp target/release-first/SHA256SUMS target/release-second/SHA256SUMS
 ```
 
@@ -29,7 +29,7 @@ workflow artifacts.
 
 ## Artifacts
 
-The tag sets the artifact stem (`qum-v0.9.0` in the examples) and the CBOM
+The tag sets the artifact stem (`qum-v0.10.0` in the examples) and the CBOM
 release component version. `qum --version` and the SBOMs use Cargo package
 versions. The C library, header and Wasm packages are released by the
 separate bindings repository. [QUM bindings release procedure](https://github.com/vaderyang/qum-bindings/blob/v0.9.0/README.md#release)
@@ -72,7 +72,7 @@ by the signing agent. The script signs `SHA256SUMS` under the
 is `SHA256SUMS.sig` and covers every file listed in the manifest.
 
 ```sh
-QUM_SIGNING_KEY=/path/to/signing-key ./scripts/release.sh v0.9.0 target/release-signed
+QUM_SIGNING_KEY=/path/to/signing-key ./scripts/release.sh v0.10.0 target/release-signed
 ```
 
 On the verification host, put the trusted public key in an OpenSSH
@@ -96,12 +96,12 @@ builds for x86-64 Linux with all features. [Package manifest](../Cargo.toml) · 
 
 ### First publication
 
-For the first `qum` upload, use a clean checkout of the 0.9.0 commit that
-contains the registry metadata. The `v0.9.0` Git tag identifies the GitHub
+For the first `qum` upload, use a clean checkout of the 0.10.0 commit that
+contains the registry metadata. The `v0.10.0` Git tag identifies the GitHub
 release artifacts. Inspect the package and verify its build before uploading.
 
 ```sh
-cargo package --list
+cargo package --list --locked
 cargo publish --dry-run --locked --registry crates-io
 ```
 

@@ -11,7 +11,7 @@ libcrux-ml-kem = { version = "0.0.12", features = ["simd256"] }
 ml-kem = { version = "0.3", features = ["hazmat"] }
 pqcrypto-mlkem = "0.1"
 pqcrypto-traits = "0.3.5"
-qum = { version = "0.9.0", path = ".." }
+qum = { version = "0.10.0", path = ".." }
 
 [workspace]
 
