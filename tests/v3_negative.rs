@@ -54,6 +54,28 @@ fn coins() -> Coins {
 }
 
 #[test]
+fn oversized_standard_read_is_an_io_error() {
+    struct Oversized;
+    impl Read for Oversized {
+        fn read(&mut self, out: &mut [u8]) -> io::Result<usize> {
+            Ok(out.len() + 1)
+        }
+    }
+    let key = key(Algorithm::XWing, 7);
+    let mut randomness = coins();
+    randomness.encapsulation.truncate(1);
+    let error = v3::encrypt_derand(
+        std::slice::from_ref(key.public_key()),
+        None,
+        &randomness,
+        &mut Reader(Oversized),
+        &mut Writer(Vec::new()),
+    )
+    .unwrap_err();
+    assert!(matches!(error, qum::Error::Io(e) if e.kind() == io::ErrorKind::InvalidData));
+}
+
+#[test]
 fn all_field_boundaries_and_well_framed_header_edits_reject() {
     let a = key(Algorithm::XWing, 0x29);
     let b = key(Algorithm::MlKem1024, 0x25);

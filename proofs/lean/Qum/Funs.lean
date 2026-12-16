@@ -1340,40 +1340,21 @@ def poly1305.authenticate
   let _ ← primitives.wipe_lanes h3
   ok t
 
-/-- [qum::chacha::tag::{impl core::ops::function::FnOnce<(), [u8; 16usize]> for qum::chacha::tag::{closure}<'_0, '_1, '_2, '_3, '_4, '_5, '_6>}::call_once]:
-    Source: 'src/chacha.rs', lines 219:8-219:47 -/
-def chacha.tag.closure.Insts.CoreOpsFunctionFnOnceTupleArrayU816.call_once
-  (c : chacha.tag.closure) (_ : Unit) : Result (Array Std.U8 16#usize) := do
-  let (a, s, s1) := c
-  poly1305.authenticate a s s1
-
-/-- Trait implementation: [qum::chacha::tag::{impl core::ops::function::FnOnce<(), [u8; 16usize]> for qum::chacha::tag::{closure}<'_0, '_1, '_2, '_3, '_4, '_5, '_6>}]
-    Source: 'src/chacha.rs', lines 219:8-219:47 -/
-@[reducible]
-def chacha.tag.closure.Insts.CoreOpsFunctionFnOnceTupleArrayU816 :
-  core.ops.function.FnOnce chacha.tag.closure Unit (Array Std.U8 16#usize) := {
-  call_once :=
-    chacha.tag.closure.Insts.CoreOpsFunctionFnOnceTupleArrayU816.call_once
-}
-
 /-- [qum::chacha::tag]:
-    Source: 'src/chacha.rs', lines 215:0-223:1 -/
+    Source: 'src/chacha.rs', lines 215:0-220:1 -/
 def chacha.tag
   (k : Array Std.U8 32#usize) (n : Array Std.U8 12#usize) (aad : Slice Std.U8)
   (c : Slice Std.U8) :
   Result (Array Std.U8 16#usize)
   := do
   let otk ← chacha.block k n 0#u32
-  let tag ←
-    simd.x86.dispatch
-      chacha.tag.closure.Insts.CoreOpsFunctionFnOnceTupleArrayU816 (otk, aad,
-      c)
+  let tag ← poly1305.authenticate otk aad c
   let (s, _) ← lift (Array.to_slice_mut otk)
   let _ ← primitives.wipe_bytes s
   ok tag
 
 /-- [qum::chacha::aead_seal]:
-    Source: 'src/chacha.rs', lines 225:0-230:1 -/
+    Source: 'src/chacha.rs', lines 222:0-227:1 -/
 def chacha.aead_seal
   (k : Array Std.U8 32#usize) (n : Array Std.U8 12#usize) (aad : Slice Std.U8)
   (m : Slice Std.U8) :
@@ -1386,7 +1367,7 @@ def chacha.aead_seal
   alloc.vec.Vec.extend_from_slice core.clone.CloneU8 c s1
 
 /-- [qum::chacha::valid_tag]: loop 0:
-    Source: 'src/chacha.rs', lines 235:4-238:5 -/
+    Source: 'src/chacha.rs', lines 232:4-235:5 -/
 @[rust_loop]
 def chacha.valid_tag_loop
   (t : Array Std.U8 16#usize) (input : Slice Std.U8) (diff : Std.U8)
@@ -1405,7 +1386,7 @@ def chacha.valid_tag_loop
 partial_fixpoint
 
 /-- [qum::chacha::valid_tag]:
-    Source: 'src/chacha.rs', lines 232:0-247:1 -/
+    Source: 'src/chacha.rs', lines 229:0-244:1 -/
 def chacha.valid_tag
   (t : Array Std.U8 16#usize) (input : Slice Std.U8) : Result Bool := do
   let diff ← chacha.valid_tag_loop t input 0#u8 0#usize
@@ -1417,7 +1398,7 @@ def chacha.valid_tag
   ok (i2 != 0#u8)
 
 /-- [qum::chacha::aead_open]:
-    Source: 'src/chacha.rs', lines 249:0-263:1 -/
+    Source: 'src/chacha.rs', lines 246:0-260:1 -/
 def chacha.aead_open
   (k : Array Std.U8 32#usize) (n : Array Std.U8 12#usize) (aad : Slice Std.U8)
   (input : Slice Std.U8) :
@@ -1481,7 +1462,7 @@ def envelope.eq_mask
   envelope.zero_mask diff
 
 /-- [qum::chacha::open_masked]:
-    Source: 'src/chacha.rs', lines 266:0-273:1 -/
+    Source: 'src/chacha.rs', lines 263:0-270:1 -/
 def chacha.open_masked
   (k : Array Std.U8 32#usize) (n : Array Std.U8 12#usize) (aad : Slice Std.U8)
   (sealed : Slice Std.U8) :

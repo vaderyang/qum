@@ -6,7 +6,7 @@ The file targets compare streaming and finite decryption for v2 and v3. The KEM 
 
 ## QUM v3
 
-The `format_v3` target bounds input at 256 KiB. It feeds the same bytes to QPK, QSK cost and concatenated-recipient parsers, then compares fragmented staged decryption with the finite API. Other inputs drive deterministic construction of an unsigned or ML-DSA-65-signed file, followed by an optional edit or truncation. Successful calls must agree on every plaintext byte and the verified sender. A rejected call must discard staging and publish zero bytes. The FIPS 203, FIPS 204 and envelope fixtures exercise the other registered algorithms. [Harness](fuzz/fuzz_targets/format_v3.rs) · [Interoperability files](tests/data/v3)
+The `format_v3` target bounds input at 256 KiB. It feeds the same bytes to QPK, QSK cost and concatenated-recipient parsers, then compares fragmented staged decryption with the finite API. Deterministically generated unsigned envelopes use an empty sender-pin set. Signed envelopes pin the sender and exercise ML-DSA-65 and the four SLH-DSA or composite signature widths. Intact files must recover the known plaintext. A changed, truncated or extended signature trailer must be rejected. In the separate comparison, successful calls must agree on every plaintext byte and the sender, and rejected calls must discard staging and publish zero bytes. [Harness](fuzz/fuzz_targets/format_v3.rs) · [Interoperability files](tests/data/v3)
 
 ```sh
 cargo +nightly-2026-11-25 fuzz run format_v3 -- -runs=256

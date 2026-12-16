@@ -14,9 +14,11 @@ mod x86 {
     use std::sync::OnceLock;
 
     #[derive(Clone, Copy, Debug)]
+    #[cfg_attr(test, derive(PartialEq, Eq))]
     enum Backend {
         Generic,
         Avx2,
+        #[cfg_attr(not(any(test, qum_ctgrind, qum_simd_test)), allow(dead_code))]
         Avx512,
     }
 
@@ -44,9 +46,7 @@ mod x86 {
                 return backend;
             }
 
-            if Self::Avx512.supported() {
-                Self::Avx512
-            } else if Self::Avx2.supported() {
+            if Self::Avx2.supported() {
                 Self::Avx2
             } else {
                 Self::Generic
@@ -58,6 +58,14 @@ mod x86 {
     // initialization and the production call sites for its chosen ISA.
     #[test]
     fn test_each_supported_backend() {
+        if std::env::var_os("QUM_SIMD").is_none() {
+            let expected = if Backend::Avx2.supported() {
+                Backend::Avx2
+            } else {
+                Backend::Generic
+            };
+            assert_eq!(Backend::detect(), expected);
+        }
         for (backend, name) in [
             (Backend::Generic, "generic"),
             (Backend::Avx2, "avx2"),

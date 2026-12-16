@@ -45,7 +45,6 @@ theorem tag_spec (k : Array U8 32#usize) (n : Array U8 12#usize)
     (a c : Slice U8) (ha : a.length < 2^64) (hc : c.length < 2^64) :
     tag k n a c ⦃ t => abytes t = RFC8439.tag (abytes k) (abytes n) (bvals a) (bvals c) ⦄ := by
   unfold tag
-  simp only [simd.x86.dispatch, tag.closure.Insts.CoreOpsFunctionFnOnceTupleArrayU816.call_once]
   step with block_spec as ⟨otk, ho⟩
   step with poly1305.authenticate_spec otk a c ha hc as ⟨t, ht⟩
   simp [lift, Array.to_slice_mut, primitives.wipe_bytes, ht, ho, RFC8439.tag, RFC8439.otk]

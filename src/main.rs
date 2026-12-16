@@ -11,13 +11,17 @@ use qum::{
 use std::{
     env,
     fs::{self, File, OpenOptions},
-    io::{self, BufRead, BufReader, Read, Seek, Write},
+    io::{self, Read, Seek, Write},
     path::{Path, PathBuf},
     process::ExitCode,
 };
+#[cfg(unix)]
+use zeroize::Zeroize;
 use zeroize::Zeroizing;
 
 type CliResult<T> = Result<T, Box<dyn std::error::Error>>;
+const MAX_PASSPHRASE_LEN: usize = 1024;
+const PASSPHRASE_LENGTH_ERROR: &str = "passphrase must contain 1 to 1024 bytes";
 const USAGE: &str = "Usage:
   qum --version
   qum keygen [--alg xwing|mlkem1024] [--sign [SIGN_ALG]] [--passphrase-file FILE] NAME
@@ -164,13 +168,54 @@ fn private_file(_: &Path) -> io::Result<File> {
 }
 
 fn limited(path: &Path, max: usize) -> CliResult<Zeroizing<Vec<u8>>> {
-    let mut buf = Zeroizing::new(Vec::with_capacity(max + 1));
-    let file = checked!(File::open(path));
-    checked!(file.take((max + 1) as u64).read_to_end(&mut buf));
-    if buf.len() > max {
-        return Err("input exceeds its format limit".into());
+    read_limited(checked!(File::open(path)), max)
+}
+
+fn read_limited(mut input: impl Read, max: usize) -> CliResult<Zeroizing<Vec<u8>>> {
+    let mut bytes = Zeroizing::new(vec![0; max + 1]);
+    let mut len = 0;
+    while len <= max {
+        match input.read(&mut bytes[len..]) {
+            Ok(0) => {
+                bytes.truncate(len);
+                return Ok(bytes);
+            }
+            Ok(n) => len += n,
+            Err(e) if e.kind() == io::ErrorKind::Interrupted => {}
+            Err(e) => return Err(e.into()),
+        }
     }
-    Ok(buf)
+    Err("input exceeds its format limit".into())
+}
+
+#[cfg(unix)]
+fn read_passphrase_line(mut input: impl Read) -> CliResult<Zeroizing<Vec<u8>>> {
+    // Allow one extra byte for a CR before LF. Drain the rest of an
+    // overlong line into the same zeroizing byte while echo is still off.
+    let mut bytes = Zeroizing::new(Vec::with_capacity(MAX_PASSPHRASE_LEN + 1));
+    let mut byte = Zeroizing::new([0]);
+    let mut overlong = false;
+    loop {
+        match input.read_exact(&mut *byte) {
+            Ok(()) if byte[0] == b'\n' => {
+                if bytes.ends_with(b"\r") {
+                    let len = bytes.len() - 1;
+                    bytes[len..].zeroize();
+                    bytes.truncate(len);
+                }
+                break;
+            }
+            Ok(()) if bytes.len() <= MAX_PASSPHRASE_LEN => bytes.push(byte[0]),
+            Ok(()) => overlong = true,
+            Err(e) if e.kind() == io::ErrorKind::UnexpectedEof => break,
+            Err(e) => return Err(e.into()),
+        }
+    }
+    if overlong || bytes.len() > MAX_PASSPHRASE_LEN {
+        return Err(PASSPHRASE_LENGTH_ERROR.into());
+    }
+    checked!(std::str::from_utf8(&bytes));
+    Ok(bytes)
 }
 
 #[cfg(unix)]
@@ -213,52 +258,60 @@ fn prompt() -> CliResult<Zeroizing<Vec<u8>>> {
     }
     checked!(tty.write_all(b"Passphrase: "));
     checked!(tty.flush());
-    let mut bytes = Zeroizing::new(Vec::with_capacity(1027));
-    let count = BufReader::new((&tty).take(1027)).read_until(b'\n', &mut bytes);
+    let bytes = read_passphrase_line(&tty);
     drop(restore);
     checked!(tty.write_all(b"\n"));
-    checked!(count);
-    if bytes.last() == Some(&b'\n') {
-        bytes.pop();
-        if bytes.last() == Some(&b'\r') {
-            bytes.pop();
-        }
-    }
-    checked!(std::str::from_utf8(&bytes));
-    Ok(bytes)
+    bytes
 }
 
 #[cfg(windows)]
 fn prompt() -> CliResult<Zeroizing<Vec<u8>>> {
+    use std::process::{Command, Stdio};
+
     const READ: &str = r#"
 $ErrorActionPreference='Stop'
 [Console]::Error.Write('Passphrase: ')
 $value=New-Object System.Security.SecureString
-while ($true) {
-    $k=[Console]::ReadKey($true)
-    if ($k.Key -eq 'Enter') {break}
-    if ($k.Key -eq 'Backspace') {if($value.Length -gt 0){$value.RemoveAt($value.Length-1)}}
-    elseif ($k.KeyChar -ne [char]0) {$value.AppendChar($k.KeyChar)}
-    if ($value.Length -gt 1024) {exit 1}
-}
-[Console]::Error.WriteLine()
-$p=[Runtime.InteropServices.Marshal]::SecureStringToBSTR($value)
+$p=[IntPtr]::Zero
+$chars=$null
+$bytes=$null
 try {
-    $b=[Text.Encoding]::UTF8.GetBytes([Runtime.InteropServices.Marshal]::PtrToStringBSTR($p))
-    [Console]::OpenStandardOutput().Write($b,0,$b.Length)
-    [Array]::Clear($b,0,$b.Length)
-} finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($p); $value.Dispose() }
+    while ($true) {
+        $k=[Console]::ReadKey($true)
+        if ($k.Key -eq 'Enter') {break}
+        if ($k.Key -eq 'Backspace') {if($value.Length -gt 0){$value.RemoveAt($value.Length-1)}}
+        elseif ($k.KeyChar -ne [char]0) {$value.AppendChar($k.KeyChar)}
+        if ($value.Length -gt 1024) {exit 1}
+    }
+    [Console]::Error.WriteLine()
+    $p=[Runtime.InteropServices.Marshal]::SecureStringToBSTR($value)
+    $chars=[char[]]::new($value.Length)
+    [Runtime.InteropServices.Marshal]::Copy($p,$chars,0,$chars.Length)
+    $bytes=[Text.Encoding]::UTF8.GetBytes($chars)
+    [Console]::OpenStandardOutput().Write($bytes,0,$bytes.Length)
+} finally {
+    if ($null -ne $bytes) {[Array]::Clear($bytes,0,$bytes.Length)}
+    if ($null -ne $chars) {[Array]::Clear($chars,0,$chars.Length)}
+    if ($p -ne [IntPtr]::Zero) {[Runtime.InteropServices.Marshal]::ZeroFreeBSTR($p)}
+    $value.Dispose()
+}
 "#;
-    let out = checked!(
-        std::process::Command::new("powershell.exe")
+    // Give ReadKey the console input handle even when stdin carries payload.
+    let console = checked!(File::open("CONIN$"));
+    let mut child = checked!(
+        Command::new("powershell.exe")
             .args(["-NoProfile", "-Command", READ])
-            .stderr(std::process::Stdio::inherit())
-            .output()
+            .stdin(Stdio::from(console))
+            .stdout(Stdio::piped())
+            .stderr(Stdio::inherit())
+            .spawn()
     );
-    if !out.status.success() {
+    let stdout = child.stdout.take().expect("PowerShell stdout pipe");
+    let bytes = read_limited(stdout, MAX_PASSPHRASE_LEN);
+    if !checked!(child.wait()).success() {
         return Err("cannot read passphrase from the console".into());
     }
-    Ok(Zeroizing::new(out.stdout))
+    bytes
 }
 #[cfg(not(any(unix, windows)))]
 fn prompt() -> CliResult<Zeroizing<Vec<u8>>> {
@@ -267,11 +320,11 @@ fn prompt() -> CliResult<Zeroizing<Vec<u8>>> {
 
 fn read_password(path: Option<&str>) -> CliResult<Zeroizing<Vec<u8>>> {
     let bytes = match path {
-        Some(p) => checked!(limited(Path::new(p), 1024)),
+        Some(p) => checked!(limited(Path::new(p), MAX_PASSPHRASE_LEN)),
         None => checked!(prompt()),
     };
-    if bytes.is_empty() || bytes.len() > 1024 {
-        return Err("passphrase must contain 1 to 1024 bytes".into());
+    if bytes.is_empty() || bytes.len() > MAX_PASSPHRASE_LEN {
+        return Err(PASSPHRASE_LENGTH_ERROR.into());
     }
     Ok(bytes)
 }
@@ -507,8 +560,16 @@ fn decrypt(opts: &Options) -> CliResult<()> {
 
 fn reprotect_metadata(path: &Path) -> CliResult<fs::Metadata> {
     let metadata = checked!(fs::symlink_metadata(path));
+    checked!(check_reprotect_metadata(&metadata));
+    Ok(metadata)
+}
+
+fn check_reprotect_metadata(metadata: &fs::Metadata) -> CliResult<()> {
     if metadata.file_type().is_symlink() {
         return Err("cannot reprotect a symbolic link".into());
+    }
+    if !metadata.is_file() {
+        return Err("cannot reprotect a non-regular file".into());
     }
     #[cfg(unix)]
     {
@@ -517,7 +578,27 @@ fn reprotect_metadata(path: &Path) -> CliResult<fs::Metadata> {
             return Err("cannot reprotect a key file with multiple hard links".into());
         }
     }
-    Ok(metadata)
+    Ok(())
+}
+
+fn check_reprotect_identity(opened: &fs::Metadata, named: &fs::Metadata) -> CliResult<()> {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt;
+        if (opened.dev(), opened.ino()) != (named.dev(), named.ino()) {
+            return Err("key file changed during reprotect".into());
+        }
+    }
+    #[cfg(not(unix))]
+    let _ = (opened, named);
+    Ok(())
+}
+
+fn check_reprotect_path(file: &File, path: &Path) -> CliResult<()> {
+    let opened = checked!(file.metadata());
+    checked!(check_reprotect_metadata(&opened));
+    let named = checked!(reprotect_metadata(path));
+    check_reprotect_identity(&opened, &named)
 }
 
 fn reprotect(opts: &Options) -> CliResult<()> {
@@ -526,30 +607,34 @@ fn reprotect(opts: &Options) -> CliResult<()> {
     };
     let name = PathBuf::from(format!("{path}.partial"));
     let path = Path::new(path);
-    let original = checked!(reprotect_metadata(path));
+    let named = checked!(reprotect_metadata(path));
+    let original = checked!(File::open(path));
+    let opened = checked!(original.metadata());
+    checked!(check_reprotect_metadata(&opened));
+    checked!(check_reprotect_identity(&opened, &named));
     let mut private = Stage {
         file: checked!(private_file(&name)),
         temp: Some(name.clone()),
         destination: None,
     };
-    let bytes = checked!(limited(path, MAX_SECRET_FILE_LEN));
+    let bytes = checked!(read_limited(&original, MAX_SECRET_FILE_LEN));
     let (sk, protection) = checked!(unlock(&bytes, opts));
     let password = checked!(read_password(opts.new_password.as_deref()));
     let wrapped = checked!(sk.lock(&password, protection));
     checked!(private.stage(&wrapped));
     checked!(private.flush());
-    let current = checked!(reprotect_metadata(path));
+    checked!(check_reprotect_path(&private.file, &name));
+    checked!(check_reprotect_path(&original, path));
+    checked!(fs::rename(&name, path));
+    private.temp = None;
+    checked!(check_reprotect_path(&private.file, path));
     #[cfg(unix)]
     {
         use std::os::unix::fs::MetadataExt;
-        if (original.dev(), original.ino()) != (current.dev(), current.ino()) {
-            return Err("key file changed during reprotect".into());
+        if checked!(original.metadata()).nlink() != 0 {
+            return Err("original key file still has a link after reprotect".into());
         }
     }
-    #[cfg(not(unix))]
-    let _ = (original, current);
-    checked!(fs::rename(&name, path));
-    private.temp = None;
     Ok(())
 }
 
@@ -592,5 +677,24 @@ fn main() -> ExitCode {
             eprintln!("qum: {e}");
             ExitCode::FAILURE
         }
+    }
+}
+
+#[cfg(all(test, unix))]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn passphrase_line_strips_ending_and_drains_overflow() {
+        let max = vec![b'x'; MAX_PASSPHRASE_LEN];
+        let line = [&max[..], b"\r\n"].concat();
+        assert_eq!(*read_passphrase_line(&line[..]).unwrap(), max);
+        assert_eq!(&*read_passphrase_line(&b"pass\r"[..]).unwrap(), b"pass\r");
+        assert_eq!(&*read_passphrase_line(&b"\n"[..]).unwrap(), b"");
+
+        let long = [&max[..], b"toolong\nnext\n"].concat();
+        let mut input = &long[..];
+        assert!(read_passphrase_line(&mut input).is_err());
+        assert_eq!(input, b"next\n");
     }
 }

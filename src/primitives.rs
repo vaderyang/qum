@@ -67,7 +67,9 @@ pub(crate) fn try_reserve_private(x: &mut Vec<u8>, additional: usize) -> bool {
     // Reserve in an empty buffer so the allocator never moves live secrets.
     let mut next = Vec::new();
     let target = needed.max(capacity.saturating_mul(2).min(isize::MAX as usize));
-    if next.try_reserve_exact(target).is_err() {
+    if next.try_reserve_exact(target).is_err()
+        && (target == needed || next.try_reserve_exact(needed).is_err())
+    {
         return false;
     }
     next.extend_from_slice(x);
@@ -83,4 +85,41 @@ pub(crate) fn wipe_lanes<const N: usize>(lanes: &mut [u64; N]) {
 #[cfg(feature = "alloc")]
 pub(crate) fn wipe_words(words: &mut [u32; 16]) {
     words.zeroize()
+}
+
+#[cfg(all(test, feature = "alloc", target_os = "linux"))]
+#[test]
+fn private_reservation_retries_without_doubling() {
+    use std::{env, process::Command, string::String};
+
+    const CHILD: &str = "QUM_TEST_PRIVATE_RESERVATION_CHILD";
+    if env::var_os(CHILD).is_some() {
+        let mut bytes = Vec::with_capacity(16 * 1024 * 1024);
+        bytes.extend_from_slice(b"staged bytes");
+        let needed = bytes.capacity() + 1;
+        let additional = needed - bytes.len();
+        assert!(try_reserve_private(&mut bytes, additional));
+        assert!(bytes.capacity() >= needed);
+        assert_eq!(bytes, b"staged bytes");
+        return;
+    }
+
+    // Both vectors are live during growth. A 48 MiB limit leaves room
+    // for the existing 16 MiB and the exact request, and rules out doubling.
+    let result = Command::new("sh")
+        .args([
+            "-c",
+            r#"ulimit -c 0 && ulimit -v 49152 && exec "$0" --exact primitives::private_reservation_retries_without_doubling --test-threads=1"#,
+        ])
+        .arg(env::current_exe().unwrap())
+        .env(CHILD, "1")
+        .env("MALLOC_ARENA_MAX", "1")
+        .output()
+        .unwrap();
+    assert!(
+        result.status.success(),
+        "{}\n{}",
+        String::from_utf8_lossy(&result.stdout),
+        String::from_utf8_lossy(&result.stderr)
+    );
 }

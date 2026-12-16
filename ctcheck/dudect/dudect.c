@@ -2,7 +2,7 @@
 #define DUDECT_IMPLEMENTATION
 #include "dudect.h"
 
-struct trial { uint8_t coins[64]; size_t index; };
+struct trial { uint8_t coins[64]; size_t index; uint8_t class; };
 extern void prepare(void *, const struct trial *, size_t);
 extern uint8_t compute(const void *, const struct trial *);
 static void *bench;
@@ -17,6 +17,7 @@ void prepare_inputs(dudect_config_t *c, uint8_t *data, uint8_t *classes) {
         if (!classes[i])
             memset(trials[i].coins, 0, sizeof(trials[i].coins));
         trials[i].index = i;
+        trials[i].class = classes[i];
     }
     if (!control)
         prepare(bench, trials, c->number_measurements);

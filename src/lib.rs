@@ -36,6 +36,7 @@ mod format;
 #[forbid(unsafe_code)]
 pub mod frodokem;
 #[cfg(feature = "alloc")]
+#[forbid(unsafe_code)]
 mod frodokem_alloc;
 #[forbid(unsafe_code)]
 pub mod hybrid;
@@ -130,7 +131,7 @@ pub enum Error {
     Rng,
     #[cfg(feature = "std")]
     Io(std::io::Error),
-    /// Could not reserve space for the staged plaintext.
+    /// Could not allocate memory for staged plaintext or key derivation.
     Allocation,
 }
 
@@ -143,7 +144,7 @@ impl core::fmt::Display for Error {
             Error::Rng => write!(f, "system random number generator failed"),
             #[cfg(feature = "std")]
             Error::Io(e) => write!(f, "I/O error: {e}"),
-            Error::Allocation => f.write_str("plaintext allocation failed"),
+            Error::Allocation => f.write_str("memory allocation failed"),
         }
     }
 }

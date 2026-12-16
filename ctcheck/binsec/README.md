@@ -26,72 +26,72 @@ A completed row requires the expected endpoints on every path, a secure result, 
 
 The v3 regions cover the full masked 32-byte selector and two 32-stanza scans. The scanner substitutes secret candidate bytes and a private mask at the fixed-width open boundary. It checks control flow and memory addresses of every actual selection and asserts the exact count of compatible opens.
 
-The QUM 0.10.0 baseline has 39 completed regions, two detection controls and the known AVX-512 decoder stop. Two clean locked builds reproduce the four ELF hashes, and both runs pass `compare.py`. Memcheck and the cross-target disassembly inventory cover the marked v3 SLH-DSA signing paths. [QUM 0.9.0 release binary audit](AUDIT-2026-11-30.md) · [Cross-target review](../TARGETS.md)
+The baseline uses the QUM 0.10.1 manifest version and has 39 completed regions, two detection controls and the known AVX-512 decoder stop. Two clean locked builds reproduce the four ELF hashes, and both runs pass `compare.py`. The commit field identifies the checkout base. The ELF hashes identify the artifacts qualified from the working sources. Memcheck and the cross-target disassembly inventory cover the marked v3 SLH-DSA signing paths. [QUM 0.9.0 release binary audit](AUDIT-2026-11-30.md) · [Cross-target review](../TARGETS.md)
 
 | ELF | SHA-256 |
 |---|---|
-| `qum` | `61e5817b4a457519d5f7ea41a8fe2a6352c94d0f50c9b47d280661611b3e4616` |
-| `binsec_mlkem1024` | `107dd7d4ea3fabc63f531451f1a949fd029a88f277dce9d493bb34a9275a0371` |
-| `binsec_mldsa` | `31f98e876b3de0fa1b25938149bf3a713649439e7b83f74311dacc951e64cc2f` |
-| `binsec_frodokem` | `3522879f6efd7da626aafe172e2227820eb061e7730c096772e5ad06095cca5f` |
+| `qum` | `49349daface6b5cdcfe1684d2a4a64a83d29a143c89c5a11d17d452fd0f78623` |
+| `binsec_mlkem1024` | `25283b427c5ae493d23498904754a46b461c9a7edf98a0739ce6e3bf4d2f2026` |
+| `binsec_mldsa` | `f7e1970ad67bd73a8276ea1d1a7014591b874dd81c3b6b3b8844fc48354f71a4` |
+| `binsec_frodokem` | `e167791ec7b0d77f7f175244c653e14a5ccf6e498dd36b8158e42ece61bee0f2` |
 
-The recorded builds use rustc 1.96.0 (`ac68faa20`, LLVM 22.1.2), x86_64-unknown-linux-gnu, opt-level 3, the ordinary Cargo release profile and no extra rustflags. The global target features are fxsr, sse and sse2. AVX2 and AVX-512 code comes from function-level runtime dispatch. Counts are dynamic BINSEC checks passed/attempted. Times are checker seconds in the baseline. Refresh the lockfile and script digests and audit the ELFs and their instruction layouts when rerunning qualification. [Baseline](baseline.json) · [Layout ledger](layouts.json)
+The recorded builds use rustc 1.96.0 (`ac68faa20`, LLVM 22.1.2), x86_64-unknown-linux-gnu, opt-level 3, the ordinary Cargo release profile and no extra rustflags. The global target features are fxsr, sse and sse2. The runtime dispatcher defaults to AVX2 on capable hosts and generic code otherwise. AVX-512 selection is test-only. Its function-level NTT specialization remains available to the symbolic probe. Counts are dynamic BINSEC checks passed/attempted. Times are checker seconds in the baseline. Refresh the lockfile and script digests and audit the ELFs and their instruction layouts when rerunning qualification. [Baseline](baseline.json) · [Layout ledger](layouts.json)
 
 | Region | Result | Paths completed | Control | Memory | Seconds |
 |---|---|---:|---:|---:|---:|
-| keccak | completed | 1 | 25/25 | 2168/2168 | 0.170 |
-| ntt-avx2 | completed | 1 | 9/9 | 1320/1320 | 0.131 |
-| ntt-avx512 | unknown | 0 | 0/0 | 0/0 | 0.035 |
-| tag-prefix | completed | 1 | 0/0 | 8/8 | 0.063 |
-| tag-verdict | finding | 2 | 0/1 | 8/8 | 0.115 |
-| leaky-control | finding | 2 | 0/1 | 0/0 | 0.052 |
-| ct-select | completed | 1 | 18/18 | 285/285 | 0.044 |
-| x25519-cswap | completed | 1 | 0/0 | 32/32 | 0.087 |
-| x25519-ladder-step | completed | 1 | 0/0 | 914/914 | 0.813 |
-| poly1305-avx2 | completed | 1 | 29/29 | 111/111 | 0.163 |
-| poly1305-generic | completed | 1 | 28/28 | 101/101 | 0.171 |
-| chacha-batch-avx2 | completed | 1 | 28/28 | 5572/5572 | 1.389 |
-| chacha-batch-generic | completed | 1 | 540/540 | 6310/6310 | 0.253 |
-| ntt-reductions | completed | 1 | 1980/1980 | 4838/4838 | 0.174 |
-| compress-1 | completed | 1 | 65/65 | 394/394 | 0.052 |
-| compress-4 | completed | 1 | 97/97 | 586/586 | 0.070 |
-| compress-10 | completed | 1 | 97/97 | 608/608 | 0.092 |
-| ct-select-1024 | completed | 1 | 26/26 | 405/405 | 0.046 |
-| compress-5 | completed | 1 | 97/97 | 586/586 | 0.071 |
-| compress-11 | completed | 1 | 97/97 | 608/608 | 0.077 |
-| mldsa-ntt | completed | 1 | 2567/2567 | 12079/12079 | 0.119 |
-| mldsa-ntt-inv | completed | 1 | 3847/3847 | 11533/11533 | 0.133 |
+| keccak | completed | 1 | 25/25 | 2168/2168 | 0.134 |
+| ntt-avx2 | completed | 1 | 9/9 | 1320/1320 | 0.099 |
+| ntt-avx512 | unknown | 0 | 0/0 | 0/0 | 0.036 |
+| tag-prefix | completed | 1 | 0/0 | 8/8 | 0.074 |
+| tag-verdict | finding | 2 | 0/1 | 8/8 | 0.129 |
+| leaky-control | finding | 2 | 0/1 | 0/0 | 0.057 |
+| ct-select | completed | 1 | 18/18 | 285/285 | 0.045 |
+| x25519-cswap | completed | 1 | 0/0 | 32/32 | 0.093 |
+| x25519-ladder-step | completed | 1 | 0/0 | 914/914 | 0.803 |
+| poly1305-avx2 | completed | 1 | 29/29 | 112/112 | 0.164 |
+| poly1305-generic | completed | 1 | 28/28 | 88/88 | 0.162 |
+| chacha-batch-avx2 | completed | 1 | 28/28 | 5572/5572 | 1.341 |
+| chacha-batch-generic | completed | 1 | 540/540 | 6310/6310 | 0.259 |
+| ntt-reductions | completed | 1 | 1980/1980 | 4838/4838 | 0.191 |
+| compress-1 | completed | 1 | 65/65 | 394/394 | 0.061 |
+| compress-4 | completed | 1 | 97/97 | 586/586 | 0.083 |
+| compress-10 | completed | 1 | 97/97 | 608/608 | 0.081 |
+| ct-select-1024 | completed | 1 | 26/26 | 405/405 | 0.051 |
+| compress-5 | completed | 1 | 97/97 | 586/586 | 0.092 |
+| compress-11 | completed | 1 | 97/97 | 608/608 | 0.130 |
+| mldsa-ntt | completed | 1 | 2567/2567 | 12079/12079 | 0.127 |
+| mldsa-ntt-inv | completed | 1 | 3847/3847 | 11533/11533 | 0.132 |
 | mldsa-matrix-y | completed | 1 | 1807/1807 | 14336/14336 | 0.104 |
-| mldsa-product-s1 | completed | 1 | 258/258 | 1281/1281 | 0.056 |
-| mldsa-product-s2 | completed | 1 | 257/257 | 1283/1283 | 0.078 |
+| mldsa-product-s1 | completed | 1 | 258/258 | 1281/1281 | 0.057 |
+| mldsa-product-s2 | completed | 1 | 257/257 | 1283/1283 | 0.055 |
 | mldsa-product-t0 | completed | 1 | 256/256 | 1280/1280 | 0.052 |
-| mldsa-power2round | completed | 1 | 256/256 | 2048/2048 | 0.051 |
-| mldsa-highbits-44 | completed | 1 | 64/64 | 268/268 | 0.044 |
-| mldsa-highbits-65-87 | completed | 1 | 64/64 | 268/268 | 0.043 |
+| mldsa-power2round | completed | 1 | 256/256 | 2048/2048 | 0.052 |
+| mldsa-highbits-44 | completed | 1 | 64/64 | 268/268 | 0.045 |
+| mldsa-highbits-65-87 | completed | 1 | 64/64 | 268/268 | 0.044 |
 | mldsa-norm-z | completed | 1 | 256/256 | 1282/1282 | 0.053 |
-| mldsa-hints-44 | completed | 1 | 256/256 | 6149/6149 | 1.252 |
-| mldsa-hints-65-87 | completed | 1 | 256/256 | 6149/6149 | 1.311 |
-| mldsa-verdict-prefix | completed | 1 | 352/352 | 2818/2818 | 0.152 |
-| mldsa-ball-44 | completed | 1 | 26872/26872 | 95219/95219 | 4.327 |
-| mldsa-ball-65 | completed | 1 | 33272/33272 | 118639/118639 | 5.228 |
-| mldsa-ball-87 | completed | 1 | 40081/40081 | 143939/143939 | 5.978 |
-| v3-select | completed | 1 | 1/1 | 13/13 | 0.043 |
-| v3-scan-xwing | completed | 1 | 290/290 | 1645/1645 | 0.072 |
-| v3-scan-mixed | completed | 1 | 210/210 | 1101/1101 | 0.072 |
-| frodo-cdf | completed | 1 | 1/1 | 13/13 | 0.053 |
-| frodo-row-mac | completed | 1 | 43/43 | 1009/1009 | 0.049 |
-| frodo-compare-select | completed | 1 | 673/673 | 24265/24265 | 0.358 |
+| mldsa-hints-44 | completed | 1 | 256/256 | 6149/6149 | 1.267 |
+| mldsa-hints-65-87 | completed | 1 | 256/256 | 6149/6149 | 1.328 |
+| mldsa-verdict-prefix | completed | 1 | 352/352 | 2818/2818 | 0.163 |
+| mldsa-ball-44 | completed | 1 | 26872/26872 | 95219/95219 | 4.465 |
+| mldsa-ball-65 | completed | 1 | 33272/33272 | 118639/118639 | 5.347 |
+| mldsa-ball-87 | completed | 1 | 40081/40081 | 143939/143939 | 6.101 |
+| v3-select | completed | 1 | 1/1 | 13/13 | 0.040 |
+| v3-scan-xwing | completed | 1 | 290/290 | 1645/1645 | 0.075 |
+| v3-scan-mixed | completed | 1 | 210/210 | 1101/1101 | 0.077 |
+| frodo-cdf | completed | 1 | 1/1 | 13/13 | 0.057 |
+| frodo-row-mac | completed | 1 | 43/43 | 1009/1009 | 0.076 |
+| frodo-compare-select | completed | 1 | 673/673 | 24265/24265 | 0.377 |
 
 - **Keccak and ML-KEM NTT.** The full Keccak-f[1600] leaf takes 200 secret bytes. AVX2 NTT-domain multiplication takes two secret 512-byte polynomials. The forward generic NTT covers all seven layers and their inlined reciprocal reductions on a secret 512-byte polynomial. The ML-KEM implementation uses a reciprocal multiply and shift in `div_q` and `modq`.
 - **ML-KEM select and codec.** Each checked selector runs from entry through return. The 768 scan reads 17 groups of 64 bytes from each ciphertext. The 1024 scan reads 24 groups of 64 bytes and a 32-byte tail. The received ciphertexts are symbolic public inputs, and both recomputed ciphertexts and candidate keys are secret. The final masks, candidate-key loads and writes of the selected 32 bytes are in scope. The five regions follow the specialized compression calls through all 256 coefficients. Widths 4, 5, 10 and 11 include the preceding addition with both inputs secret. All five include the scratch wipe before compression.
 - **FrodoKEM.** The CDF sampler takes a symbolic secret 16-bit draw. The row kernel runs all 1,344 updates with symbolic secret row, accumulator and scalar. The comparison scans all 21,632 received matrix bytes and the two secret reconstructed matrices, and selects between two secret 32-byte keys before returning. The final SHAKE256 and the complete API calls are outside these regions. [Selector entry state](#frodokem-selector-entry-state)
 - **X25519.** Two nested prefixes of a single ladder iteration start at the scalar-byte load setup. The public bit index ranges from 0 to 254. The frame, private limbs, swap state and scalar bytes are symbolic secret. The shorter check ends after the two inlined coordinate swaps. The longer includes the field arithmetic and decrement up to the loop-back branch. Final swaps after the loop, inversion, encoding and the full scalar multiplication remain open.
-- **Poly1305.** Both regions cover all updates, the length block and finish with arbitrary one-time key, 32 bytes of AAD and 17 ciphertext bytes. The generic region starts at the dispatch arm and ends at its join. The AVX2 region covers the selected closure through return. Other length schedules remain open.
+- **Poly1305.** Both regions cover all updates, the length block and finish with arbitrary one-time key, 32 bytes of AAD and 17 ciphertext bytes. The guards trace `aead_open+0x38` and `aead_seal+0x55` to the same scalar tag body. Both regions start at `tag+0x41`, just after the counter-zero ChaCha20 block. The arbitrary one-time key occupies `rsp+0x90`, the output pointer is in `rsp+0x38`, the AAD pointer and its length are in `rsp+0x48` and `r12`, and the ciphertext pointer and its length are in `rsp+0x40` and `rsp+0x110`. The `poly1305-generic` region stops at `tag+0x5b8` after the result and accumulator wipes. The `poly1305-avx2` region follows the same scalar code through the one-time-key wipe and return. It asserts that the entire 64-byte key slot is zero at `tag+0x5f1`. Other length schedules remain open.
 - **ChaCha20.** Each inlined region starts after allocation, copying and scratch zeroing, with a secret 64-byte base state and 1024 secret message bytes. It covers initialization, ten double rounds and XOR serialization for one full batch. Allocation, partial batches, tails and composition with tag generation remain open.
 - **AEAD release and control.** The comparison starts with a secret computed tag and symbolic public received tag. At the release instruction it asserts ZF equals equality of both entire 128-bit operands. Including the branch with the verdict still secret must produce exactly one finding. The separate deliberately leaky assembly function must also trigger a control-flow finding. Inverting the equality assertion in a scratch run produced one failed assertion. Cutting Keccak at depth five produced one discontinued path. Changing the control's test operand triggered a layout rejection.
 - **ML-DSA.** The probe checks the two full transforms, the seven-column matrix product row and the products with `s1_hat`, `s2_hat` and `t0_hat`, including the shift-and-mask folds modulo 8380417. It checks one full Power2Round row in key generation and one full HighBits row for each `gamma2` in signing. The `z` norm and fused LowBits, residual norm and MakeHint loops process all 256 coefficients of a row. The attempt-verdict prefix checks the accumulated norm, hint weight and sampler predicates before release. SampleInBall covers every scan and insertion for each supported `tau`, starting at the secret SHAKE output and ending after the byte wipe. Full signing and microarchitectural timing remain open. [Signing entry states and endpoints](#ml-dsa-signing-entry-states)
 - **v3 lookup.** The full selector uses two symbolic secret keys and an arbitrary secret byte mask. The two scanner regions execute the production iteration, compatibility check, selector, index and count updates, and candidate wipes. They model independent secret primitive outputs for each of 32 or 16 compatible opens and assert that call count at return. [Entry states](regions.py)
-- **AVX-512.** The NTT probe stops at an uninterpreted EVEX `vmovups [rdi+0x1c0],zmm0` at entry `+0x4`. It completes zero paths. AVX-512 qualification remains unknown, including ChaCha20 and Poly1305. Full KEM/stream paths, alternate layouts, other targets and microarchitectural timing are outside this ledger. The dedicated-host timing screen runs separately. [Statistical screen](../dudect/README.md)
+- **AVX-512.** The NTT probe stops at an uninterpreted EVEX `vmovups [rdi+0x1c0],zmm0` at entry `+0x4`. It completes zero paths. The AVX-512 NTT and ChaCha20 paths remain outside completed BINSEC coverage. Full KEM/stream paths, alternate layouts, other targets and microarchitectural timing are outside this ledger. The dedicated-host timing screen runs separately. [Statistical screen](../dudect/README.md)
 
 ### ML-DSA signing entry states
 

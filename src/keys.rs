@@ -39,7 +39,8 @@ impl wire::Derive for Argon2id {
                 wipe_vec(&mut tag);
                 Ok(key)
             }
-            Err(_) => Err(Error::InvalidKey),
+            Err(kdf::Error::Allocation) => Err(Error::Allocation),
+            Err(kdf::Error::InvalidParameters) => Err(Error::InvalidKey),
         }
     }
 }

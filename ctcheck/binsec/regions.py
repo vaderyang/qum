@@ -151,29 +151,33 @@ r8 := 0x300000
         return block(f, 0x1c0, end, "\n".join(inputs))
     if case.startswith("poly1305-"):
         img.function("qum::poly1305::load")
+        # Seal and open both call the same scalar tag body. Begin after the
+        # counter-zero block with arbitrary secret bytes in its output slot.
+        caller = img.function("qum::chacha::aead_seal" if case == "poly1305-avx2"
+                              else "qum::chacha::aead_open")
+        f = img.callee(caller, 0x55 if case == "poly1305-avx2" else 0x38, TAG, TAG)
         # 32-byte AAD, 17-byte ciphertext including a partial last block.
-        # Arbitrary r/s and arbitrary message bytes (stronger confidentiality).
+        # Treat both message inputs as secret as well as the one-time key.
         data = """
-@[0x600000, 64] := secret as otk
+r14 := rsp + 0x90
+r15 := 0x00000fffffffffff
+rbx := 0
+r12 := 32
+@[rsp + 0x38, 8] := 0x700000
+@[rsp + 0x40, 8] := 0x400000
+@[rsp + 0x48, 8] := 0x500000
+@[rsp + 0x90, 64] := secret as otk
+@[rsp + 0x110, 8] := 17
 @[0x500000, 32] := secret as aad
 @[0x400000, 17] := secret as ciphertext"""
         if case == "poly1305-avx2":
-            return leaf(img.specialization(TAG, "avx2"), data + """
-rdi := 0x700000
-rsi := 0x300000
-@[rsi, 8] := 0x0000000000600000
-@[rsi + 8, 8] := 0x0000000000500000
-@[rsi + 16, 8] := 0x0000000000000020
-@[rsi + 24, 8] := 0x0000000000400000
-@[rsi + 32, 8] := 0x0000000000000011""")
-        return block(img.function(TAG), 0xef, 0x69a, data + """
-r14 := 0x700000
-rcx := 17
-@[rsp + 0x80, 64] := @[0x600000, 64]
-@[rsp + 0x28, 8] := 0x0000000000500000
-@[rsp + 0x8, 8] := 0x0000000000000020
-@[rsp + 0x20, 8] := 0x0000000000400000
-@[rsp + 0x110, 8] := 0x0000000000000011""")
+            # The seal case continues through the one-time key wipe and
+            # the six callee-save restores to the synthetic return address.
+            return Region(f.pc(0x41), [RETURN], data + f"""
+@[rsp + 0xd8, 48] := secret as saved_registers
+@[rsp + 0x108, 8] := {RETURN:#x}
+at {f.pc(0x5f1):#x} assert @[rsp - 0x78, 64] = 0""")
+        return block(f, 0x41, 0x5b8, data)
     if case.startswith("chacha-batch-"):
         data = "@[0x700000, 1024] := secret as message\n"
         # Entry just after scratch zeroing. The 64-byte base state includes

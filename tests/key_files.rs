@@ -175,3 +175,43 @@ fn kdf_work_bounds_and_exact_framing() {
     assert!(SecretKey::unlock(&good, &[]).is_err());
     assert!(SecretKey::unlock(&good, &[1; 1025]).is_err());
 }
+
+#[cfg(target_os = "linux")]
+#[test]
+fn unlock_reports_argon2id_allocation_failure() {
+    use std::{env, process::Command};
+
+    const CHILD: &str = "QUM_TEST_QSK_ALLOCATION_CHILD";
+    if env::var_os(CHILD).is_some() {
+        let params = Protection::default();
+        let mut file = secret_header(Algorithm::XWing, params);
+        file.resize(52 + Algorithm::XWing.seed_len() + 16, 0);
+        assert_eq!(
+            secret_parameters(&file).unwrap(),
+            (Algorithm::XWing, params)
+        );
+        assert!(matches!(
+            SecretKey::unlock(&file, b"passphrase"),
+            Err(qum::Error::Allocation)
+        ));
+        return;
+    }
+
+    // The key's 64 MiB Argon2id matrix exceeds the child's address-space limit.
+    let result = Command::new("sh")
+        .args([
+            "-c",
+            r#"ulimit -c 0 && ulimit -v 49152 && exec "$0" --exact unlock_reports_argon2id_allocation_failure --test-threads=1"#,
+        ])
+        .arg(env::current_exe().unwrap())
+        .env(CHILD, "1")
+        .env("MALLOC_ARENA_MAX", "1")
+        .output()
+        .unwrap();
+    assert!(
+        result.status.success(),
+        "{}\n{}",
+        String::from_utf8_lossy(&result.stdout),
+        String::from_utf8_lossy(&result.stderr)
+    );
+}

@@ -5,6 +5,7 @@ use std::hint::black_box;
 struct Trial {
     coins: [u8; 64],
     index: usize,
+    class: u8,
 }
 
 enum Api {
@@ -85,7 +86,13 @@ extern "C" fn prepare(b: &mut Bench, data: *const Trial, len: usize) {
                     &input[..1024],
                 );
                 input[1024..].copy_from_slice(&tag);
-                input[1039] ^= u8::from(!valid);
+                if !valid {
+                    if t.class == 0 {
+                        input[1039] ^= 1;
+                    } else {
+                        input[1024] ^= 0x80;
+                    }
+                }
                 input
             }));
         }

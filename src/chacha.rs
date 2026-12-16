@@ -214,10 +214,7 @@ fn crypt_dispatched(k: &[u8; 32], n: &[u8; 12], m: &[u8]) -> Vec<u8> {
 
 fn tag(k: &[u8; 32], n: &[u8; 12], aad: &[u8], c: &[u8]) -> [u8; 16] {
     let mut otk = block(k, n, 0);
-    let tag = crate::simd::dispatch(
-        #[inline(always)]
-        || poly1305::authenticate(&otk, aad, c),
-    );
+    let tag = poly1305::authenticate(&otk, aad, c);
     wipe_bytes(&mut otk);
     tag
 }

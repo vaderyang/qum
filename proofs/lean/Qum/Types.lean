@@ -52,10 +52,6 @@ structure blake2b.Hasher where
 def chacha.crypt_dispatched.closure :=
   Array Std.U8 32#usize × Array Std.U8 12#usize × Slice Std.U8
 
-/-- [qum::chacha::tag::{closure}]
-    Source: 'src/chacha.rs', lines 219:8-219:47 -/
-def chacha.tag.closure := Array Std.U8 64#usize × Slice Std.U8 × Slice Std.U8
-
 /-- [qum::keys::wire::Algorithm]
     Source: 'src/keys/wire.rs', lines 29:0-38:1
     Visibility: public -/
@@ -107,7 +103,7 @@ structure keccak.Sha3State where
   used : Std.Usize
 
 /-- [qum::Error]
-    Source: 'src/lib.rs', lines 122:0-135:1
+    Source: 'src/lib.rs', lines 123:0-136:1
     Visibility: public -/
 @[discriminant isize]
 inductive Error where

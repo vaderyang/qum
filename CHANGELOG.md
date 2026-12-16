@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.10.1 (2026-12-16)
+
+- The default x86-64 dispatcher selects AVX2 when available and generic code otherwise. AVX-512 remains available to tests. Poly1305 authenticates directly in scalar code.
+- `qum reprotect` reads the original key through one open handle and checks the original and staged file identities around replacement on Unix. The CLI documents the remaining pathname race.
+- The Unix prompt reads into bounded zeroizing storage and drains overlong input before restoring echo. The Windows prompt uses a console input handle and clears the mutable passphrase buffers used for UTF-8 conversion and transfer.
+- Staged plaintext growth retries an exact reservation if the larger allocation fails. QSK protection and unlock report Argon2id allocation failures as `Error::Allocation`.
+- The v3 standard reader reports impossible read counts as `Error::Io` with `InvalidData`. `frodokem_alloc` forbids unsafe code.
+- The dudect invalid-tag screen varies the mismatch across timing classes. The v3 fuzz target checks plaintext recovery for intact envelopes and private rejection of invalid signature trailers. The verification records qualify the updated binary regions and document the proof and target-scan boundaries.
+
 ## 0.10.0 (2026-12-08)
 
 ### Breaking changes

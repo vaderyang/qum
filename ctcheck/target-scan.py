@@ -217,7 +217,9 @@ def check_required(artifact, functions):
     required[KEY_UNLOCK] = 1
     required["qum::v3::encrypt_bytes_derand_with_composite_hedging"] = 1
     if artifact == "x86_64":
-        required.update({"qum::chacha::tag": 1, "qum::simd::x86::avx2": 3, "qum::simd::x86::avx512": 3})
+        # ChaCha20 and NTT multiplication have separate specializations.
+        # Poly1305 runs in the shared scalar tag body.
+        required.update({"qum::chacha::tag": 1, "qum::simd::x86::avx2": 2, "qum::simd::x86::avx512": 2})
         required["qum::v3::encrypt_bytes"] = 1
     else:
         required["qum::poly1305::authenticate"] = 1
